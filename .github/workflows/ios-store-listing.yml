@@ -16,7 +16,7 @@ on:
       task:
         description: "listing = metin+görsel yükle; submit = incelemeye gönder; status = durum; release_pending = onaylı sürümü yayınla"
         type: choice
-        options: [listing, submit, status, release_pending]
+        options: [listing, store_setup, submit, status, release_pending]
         default: listing
 
 jobs:
@@ -62,7 +62,7 @@ jobs:
         if: inputs.task != 'listing'
         run: |
           pip3 install -q pyjwt cryptography requests
-          ASC_KEY_PATH="$RUNNER_TEMP/keys/key.p8" python3 scripts/asc.py "${{ inputs.task }}" "${{ inputs.version }}" "${{ inputs.build }}"
+          if [ "${{ inputs.task }}" = "store_setup" ]; then ASC_KEY_PATH="$RUNNER_TEMP/keys/key.p8" python3 scripts/asc_store.py "${{ inputs.version }}"; else ASC_KEY_PATH="$RUNNER_TEMP/keys/key.p8" python3 scripts/asc.py "${{ inputs.task }}" "${{ inputs.version }}" "${{ inputs.build }}"; fi
       - name: Remove API key
         if: always()
         run: rm -rf "$RUNNER_TEMP/keys"
