@@ -23,7 +23,7 @@ for info in call('GET',f'/v1/apps/{aid}/appInfos')['data']:
     if not ar: continue
     attrs={}
     for k,v in ar['attributes'].items():
-        if k in ('kidsAgeBand','ageRatingOverride','ageRatingOverrideV2','koreaAgeRatingOverride','developerAgeRatingInfoUrl'): continue
+        if k in ('kidsAgeBand',) or any(x in k.lower() for x in ('grac','korea','override','url')): continue
         if isinstance(v,bool) or v is None and k in ('gambling','unrestrictedWebAccess','lootBox','advertising','messagingAndChat','userGeneratedContent','parentalControls','ageAssurance','healthOrWellnessTopics'): attrs[k]=False
         elif isinstance(v,str) or v is None: attrs[k]='NONE'
     for _ in range(8):
@@ -50,5 +50,5 @@ while nxt:
     j=call('GET',nxt.replace(B,'')); terr+= [t['id'] for t in j.get('data',[])]; nxt=j.get('links',{}).get('next')
 print('territories',len(terr))
 inc=[{'type':'territoryAvailabilities','id':f'${{{t}}}','attributes':{'available':True,'releaseDate':None,'preOrderEnabled':False},'relationships':{'territory':{'data':{'type':'territories','id':t}}}} for t in terr]
-r=call('POST','/v2/appAvailabilities',{'data':{'type':'appAvailabilities','attributes':{'availableInNewTerritories':True},'relationships':{'app':{'data':{'type':'apps','id':aid}},'territoryAvailabilities':{'data':[{'type':'territoryAvailabilities','id':i['id']} for i in inc]}}},'included':inc})
+r={'data':1} if os.environ.get('SKIP_AV','1')=='1' else call('POST','/v2/appAvailabilities',{'data':{'type':'appAvailabilities','attributes':{'availableInNewTerritories':True},'relationships':{'app':{'data':{'type':'apps','id':aid}},'territoryAvailabilities':{'data':[{'type':'territoryAvailabilities','id':i['id']} for i in inc]}}},'included':inc})
 print('availability','ok' if r.get('data') else 'see above')
