@@ -27,6 +27,7 @@ for i in range(40):
     vers={x['id']:x['attributes']['version'] for x in b.get('included',[])}
     rows=[(vers.get(x['relationships']['preReleaseVersion']['data']['id']),x['attributes']['version'],x['attributes']['processingState']) for x in b['data']]
     print('builds',rows)
+    if not b.get('data'): time.sleep(45); continue
     top=b['data'][0]
     if top['attributes']['processingState']!='PROCESSING':
         bid=top['id']
