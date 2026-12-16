@@ -3,9 +3,19 @@
   "appName": "Tek Sezon",
   "webDir": "www",
   "backgroundColor": "#0b1a12",
-  "ios": { "backgroundColor": "#0b1a12", "contentInset": "never", "scrollEnabled": false },
+  "ios": {
+    "backgroundColor": "#0b1a12",
+    "contentInset": "never"
+  },
   "plugins": {
-    "SplashScreen": { "launchAutoHide": false, "backgroundColor": "#0b1a12", "showSpinner": false },
-    "StatusBar": { "overlaysWebView": true, "style": "DARK" }
+    "SplashScreen": {
+      "launchAutoHide": false,
+      "backgroundColor": "#0b1a12",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "overlaysWebView": true,
+      "style": "DARK"
+    }
   }
 }
