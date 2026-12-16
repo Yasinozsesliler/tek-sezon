@@ -1,0 +1,68 @@
+name: iOS store listing (metadata + screenshots)
+
+# fastlane/metadata metinlerini ve store/screenshots görsellerini App Store Connect'e yükler.
+# İsteğe bağlı olarak sürümü Apple incelemesine gönderir.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "App Store sürümü, örn. 1.0.0"
+        required: true
+        default: "1.0.0"
+      build:
+        description: "İncelemeye gönderilecek build numarası (boş = en son)"
+        required: false
+        default: ""
+      task:
+        description: "listing = metin+görsel yükle; submit = incelemeye gönder; status = durum; release_pending = onaylı sürümü yayınla"
+        type: choice
+        options: [listing, submit, status, release_pending]
+        default: listing
+
+jobs:
+  listing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+      - name: Install fastlane
+        if: inputs.task == 'listing'
+        run: gem install fastlane --no-document
+      - name: Prepare API key and screenshots
+        env:
+          P8_RAW: ${{ secrets.ASC_KEY_P8_BASE64 }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/keys"
+          KEYFILE="$RUNNER_TEMP/keys/key.p8"
+          if printf '%s' "$P8_RAW" | grep -q "BEGIN PRIVATE KEY"; then printf '%s\n' "$P8_RAW" | tr -d '\r' > "$KEYFILE"; else printf '%s' "$P8_RAW" | tr -d ' \r\n\t' | base64 --decode > "$KEYFILE"; fi
+          openssl pkey -in "$KEYFILE" -noout
+          ruby -rjson -e 'puts JSON.generate({key_id: ENV["ASC_KEY_ID"], issuer_id: ENV["ASC_ISSUER_ID"], key: File.read(ARGV[0]), in_house: false})' "$KEYFILE" > "$RUNNER_TEMP/keys/api_key.json"
+          for L in tr en-US; do mkdir -p "fastlane/screenshots/$L"; cp store/screenshots/$L/*.png "fastlane/screenshots/$L/"; done
+      - name: Upload listing
+        if: inputs.task == 'listing'
+        run: |
+          fastlane deliver \
+            --api_key_path "$RUNNER_TEMP/keys/api_key.json" \
+            --app_identifier com.ozsstudio.teksezon \
+            --app_version "${{ inputs.version }}" \
+            --metadata_path fastlane/metadata \
+            --screenshots_path fastlane/screenshots \
+            --skip_binary_upload true \
+            --overwrite_screenshots true \
+            --force true \
+            --run_precheck_before_submit false \
+            --submit_for_review false
+      - name: App Store Connect API task
+        if: inputs.task != 'listing'
+        run: |
+          pip3 install -q pyjwt cryptography requests
+          ASC_KEY_PATH="$RUNNER_TEMP/keys/key.p8" python3 scripts/asc.py "${{ inputs.task }}" "${{ inputs.version }}" "${{ inputs.build }}"
+      - name: Remove API key
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/keys"
