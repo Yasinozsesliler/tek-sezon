@@ -52,3 +52,16 @@ print('territories',len(terr))
 inc=[{'type':'territoryAvailabilities','id':f'${{{t}}}','attributes':{'available':True,'releaseDate':None,'preOrderEnabled':False},'relationships':{'territory':{'data':{'type':'territories','id':t}}}} for t in terr]
 r={'data':1} if os.environ.get('SKIP_AV','1')=='1' else call('POST','/v2/appAvailabilities',{'data':{'type':'appAvailabilities','attributes':{'availableInNewTerritories':True},'relationships':{'app':{'data':{'type':'apps','id':aid}},'territoryAvailabilities':{'data':[{'type':'territoryAvailabilities','id':i['id']} for i in inc]}}},'included':inc})
 print('availability','ok' if r.get('data') else 'see above')
+# 6) Çin anakarasını kapat (güvenlik değerlendirmesi / AIGC beyanı istemeden yayın için)
+av=call('GET',f'/v1/apps/{aid}/appAvailabilityV2').get('data')
+if av:
+    nxt=f"/v2/appAvailabilities/{av['id']}/territoryAvailabilities?limit=200&include=territory"
+    while nxt:
+        j=call('GET',nxt.replace(B,''))
+        for ta in j.get('data',[]):
+            t=(ta.get('relationships',{}).get('territory',{}).get('data') or {}).get('id')
+            if t=='CHN' and ta['attributes'].get('available'):
+                r=call('PATCH',f"/v1/territoryAvailabilities/{ta['id']}",{'data':{'type':'territoryAvailabilities','id':ta['id'],'attributes':{'available':False}}})
+                print('CHN available ->',r.get('data',{}).get('attributes',{}).get('available'))
+            elif t=='CHN': print('CHN already off')
+        nxt=j.get('links',{}).get('next')

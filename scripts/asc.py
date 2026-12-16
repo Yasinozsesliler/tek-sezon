@@ -5,7 +5,7 @@ API='https://api.appstoreconnect.apple.com/v1'
 def tok(): return jwt.encode({'iss':ISS,'iat':int(time.time()),'exp':int(time.time())+1100,'aud':'appstoreconnect-v1'},KEY,algorithm='ES256',headers={'kid':KID,'typ':'JWT'})
 def call(m,path,body=None,params=None):
     r=requests.request(m,API+path,headers={'Authorization':'Bearer '+tok(),'Content-Type':'application/json'},json=body,params=params)
-    if r.status_code>=400: print('HTTP',r.status_code,m,path,r.text[:800])
+    if r.status_code>=400: print('HTTP',r.status_code,m,path,r.text[:6000])
     return r.json() if r.text else {}
 app=call('GET','/apps',params={'filter[bundleId]':'com.ozsstudio.teksezon'})['data'][0]; aid=app['id']
 print('apple_id',aid,'https://apps.apple.com/tr/app/id'+aid)
@@ -55,7 +55,7 @@ if cmd=='submit':
     items=call('GET',f'/reviewSubmissions/{sid}/items',params={'include':'appStoreVersion'}).get('data',[])
     if not any((i.get('relationships',{}).get('appStoreVersion',{}).get('data') or {}).get('id')==vid for i in items):
         r=call('POST','/reviewSubmissionItems',{'data':{'type':'reviewSubmissionItems','relationships':{'reviewSubmission':{'data':{'type':'reviewSubmissions','id':sid}},'appStoreVersion':{'data':{'type':'appStoreVersions','id':vid}}}}})
-        print('item',json.dumps(r)[:1500])
+        print('item',json.dumps(r))
     # hazır uygulama içi etkinlikleri aynı incelemeye ekle
     have={(i.get('relationships',{}).get('appEvent',{}).get('data') or {}).get('id') for i in call('GET',f'/reviewSubmissions/{sid}/items',params={'include':'appEvent'}).get('data',[])}
     for e in call('GET',f'/apps/{aid}/appEvents',params={'limit':50}).get('data',[]):
