@@ -26,7 +26,17 @@ for info in call('GET',f'/v1/apps/{aid}/appInfos')['data']:
         if k in ('kidsAgeBand','ageRatingOverride','ageRatingOverrideV2','koreaAgeRatingOverride','developerAgeRatingInfoUrl'): continue
         if isinstance(v,bool) or v is None and k in ('gambling','unrestrictedWebAccess','lootBox','advertising','messagingAndChat','userGeneratedContent','parentalControls','ageAssurance','healthOrWellnessTopics'): attrs[k]=False
         elif isinstance(v,str) or v is None: attrs[k]='NONE'
-    r=call('PATCH',f"/v1/ageRatingDeclarations/{ar['id']}",{'data':{'type':'ageRatingDeclarations','id':ar['id'],'attributes':attrs}})
+    for _ in range(8):
+        rr=requests.patch(B+f"/v1/ageRatingDeclarations/{ar['id']}",headers={'Authorization':'Bearer '+tok(),'Content-Type':'application/json'},json={'data':{'type':'ageRatingDeclarations','id':ar['id'],'attributes':attrs}})
+        if rr.status_code<400: r=rr.json(); break
+        fixed=0
+        for e in rr.json().get('errors',[]):
+            k=(e.get('source') or {}).get('pointer','').split('/')[-1]; d=e.get('detail','')
+            if 'Expected a BOOLEAN' in d: attrs[k]=False; fixed=1
+            elif 'Expected a STRING' in d or 'Expected' in d: attrs[k]='NONE'; fixed=1
+            elif k in attrs: attrs.pop(k); fixed=1
+        print('retry fix', rr.text[:300] if not fixed else 'ok')
+        if not fixed: r={}; break
     print('ageRating',json.dumps(r.get('data',{}).get('attributes',{}))[:600])
 # 4) fiyat: ücretsiz
 pp=call('GET',f'/v1/apps/{aid}/appPricePoints',params={'filter[territory]':'USA','limit':5})['data']
