@@ -3,15 +3,14 @@
 import { Capacitor } from "@capacitor/core";
 import { Preferences } from "@capacitor/preferences";
 import { Haptics } from "@capacitor/haptics";
-import { AdMob } from "@capacitor-community/admob";
-import { Purchases } from "@revenuecat/purchases-capacitor";
 import { SplashScreen } from "@capacitor/splash-screen";
 import { StatusBar, Style } from "@capacitor/status-bar";
 import { App } from "@capacitor/app";
 
 const isNative = Capacitor.isNativePlatform();
 if (isNative) {
-  window.TS_NATIVE = { AdMob, Purchases, Haptics, Preferences, platform: Capacitor.getPlatform() };
+  window.TS_NATIVE = { Haptics, Preferences, platform: Capacitor.getPlatform() };
+  /* 1.0: reklam (AdMob) ve satın alma (RevenueCat) eklentileri pakette yok; güncellemede geri eklenecek */
 
   /* Kayıt yedeği: localStorage'a yazılan oyun kayıtları Preferences'a da yazılır (iOS depolamayı temizlerse geri gelir). */
   const KEYS = /^(teksezon_|ts_)/;
