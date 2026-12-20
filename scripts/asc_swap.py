@@ -2,7 +2,7 @@
 import os, sys, time, jwt, requests
 KID=os.environ['ASC_KEY_ID']; ISS=os.environ['ASC_ISSUER_ID']; KEY=open(os.environ['ASC_KEY_PATH']).read()
 B='https://api.appstoreconnect.apple.com'; BUNDLE='com.ozsstudio.teksezon'
-NEWV=sys.argv[1]; BUILD=sys.argv[2]
+NEWV=sys.argv[1]; BUILD=sys.argv[2]; ONLYCANCEL=BUILD=='cancel'
 def tok(): return jwt.encode({'iss':ISS,'iat':int(time.time()),'exp':int(time.time())+1100,'aud':'appstoreconnect-v1'},KEY,algorithm='ES256',headers={'kid':KID,'typ':'JWT'})
 def call(m,path,body=None,params=None):
     r=requests.request(m,B+'/v1'+path if not path.startswith('/v2') else B+path,headers={'Authorization':'Bearer '+tok(),'Content-Type':'application/json'},json=body,params=params)
@@ -22,6 +22,7 @@ for i in range(40):
     if stt not in ('WAITING_FOR_REVIEW','IN_REVIEW'):break
     time.sleep(15)
 print('version state',stt)
+if ONLYCANCEL: sys.exit(0)
 # 2) sürüm numarası
 call('PATCH',f'/appStoreVersions/{vid}',{'data':{'type':'appStoreVersions','id':vid,'attributes':{'versionString':NEWV}}})
 # 3) sürüm notları
