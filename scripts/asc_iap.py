@@ -1,0 +1,74 @@
+# Uygulama içi satın almaları (tüketilmeyen) App Store Connect'te oluşturur/günceller:
+# ad, açıklamalar (tr, en-US), fiyat (taban: ABD), tüm ülkeler (Çin hariç), inceleme ekran görüntüsü ve notu.
+import os, sys, time, json, hashlib, jwt, requests
+KID=os.environ['ASC_KEY_ID']; ISS=os.environ['ASC_ISSUER_ID']; KEY=open(os.environ['ASC_KEY_PATH']).read()
+B='https://api.appstoreconnect.apple.com'; BUNDLE='com.ozsstudio.teksezon'
+def tok(): return jwt.encode({'iss':ISS,'iat':int(time.time()),'exp':int(time.time())+1100,'aud':'appstoreconnect-v1'},KEY,algorithm='ES256',headers={'kid':KID,'typ':'JWT'})
+def call(m,path,body=None,params=None,ok404=False):
+    r=requests.request(m,B+path,headers={'Authorization':'Bearer '+tok(),'Content-Type':'application/json'},json=body,params=params)
+    if r.status_code>=400 and not (ok404 and r.status_code==404): print('HTTP',r.status_code,m,path,r.text[:1200])
+    return r.json() if r.text else {}
+def allpages(path,params=None):
+    out=[];p=dict(params or {});url=path
+    while url:
+        r=requests.get(url if url.startswith('http') else B+url,headers={'Authorization':'Bearer '+tok()},params=p if not url.startswith('http') else None).json()
+        out+=r.get('data',[]);url=(r.get('links') or {}).get('next');p=None
+    return out
+
+aid=call('GET','/v1/apps',params={'filter[bundleId]':BUNDLE})['data'][0]['id']; print('app',aid)
+SHOT='store/iap/pass.png'
+NOTE=("Open the main menu > SEZON 1 PASS (or the Pass banner on the career home screen). "
+      "The purchase buttons are in the 'PASS'I AÇ' card. Rewards unlock immediately on the Pass reward track. "
+      "Restore Purchases: Menu > Settings > SATIN ALIMLARI GERİ YÜKLE.")
+PRODUCTS=[
+ {'pid':'tek_sezon_pass_s1','name':'Sezon 1 Pass','usd':'2.99',
+  'loc':{'tr':('Sezon 1 Pass','50 seviyelik ödül yolunun Pass ödüllerini açar.'),
+         'en-US':('Season 1 Pass','Unlocks the Pass rewards on the 50-tier reward track.')}},
+ {'pid':'tek_sezon_pass_s1_plus','name':'Sezon 1 Pass Plus','usd':'5.99',
+  'loc':{'tr':('Sezon 1 Pass+','Sezon 1 Pass ödülleri ve anında 10 seviye atlama.'),
+         'en-US':('Season 1 Pass+','Season 1 Pass rewards plus an instant 10-tier boost.')}},
+]
+existing={x['attributes']['productId']:x for x in allpages(f'/v1/apps/{aid}/inAppPurchasesV2',{'limit':200})}
+print('existing',{k:v['attributes'].get('state') for k,v in existing.items()})
+terr=[t['id'] for t in allpages('/v1/territories',{'limit':200}) if t['id']!='CHN']
+for P in PRODUCTS:
+    pid=P['pid']
+    if pid in existing: iid=existing[pid]['id']
+    else:
+        r=call('POST','/v2/inAppPurchases',{'data':{'type':'inAppPurchases','attributes':{'name':P['name'],'productId':pid,'inAppPurchaseType':'NON_CONSUMABLE','reviewNote':NOTE,'familySharable':False},'relationships':{'app':{'data':{'type':'apps','id':aid}}}}})
+        iid=r['data']['id']
+    call('PATCH',f'/v2/inAppPurchases/{iid}',{'data':{'type':'inAppPurchases','id':iid,'attributes':{'reviewNote':NOTE}}})
+    print('iap',pid,iid)
+    # yerelleştirmeler
+    locs={l['attributes']['locale']:l for l in call('GET',f'/v2/inAppPurchases/{iid}/inAppPurchaseLocalizations').get('data',[])}
+    for lc,(n,d) in P['loc'].items():
+        if lc in locs: call('PATCH',f"/v1/inAppPurchaseLocalizations/{locs[lc]['id']}",{'data':{'type':'inAppPurchaseLocalizations','id':locs[lc]['id'],'attributes':{'name':n,'description':d}}})
+        else: call('POST','/v1/inAppPurchaseLocalizations',{'data':{'type':'inAppPurchaseLocalizations','attributes':{'locale':lc,'name':n,'description':d},'relationships':{'inAppPurchaseV2':{'data':{'type':'inAppPurchases','id':iid}}}}})
+    # fiyat
+    pps=allpages(f'/v2/inAppPurchases/{iid}/pricePoints',{'filter[territory]':'USA','limit':200})
+    pp=[x for x in pps if x['attributes'].get('customerPrice')==P['usd']]
+    if pp:
+        r=call('POST','/v1/inAppPurchasePriceSchedules',{'data':{'type':'inAppPurchasePriceSchedules','relationships':{'inAppPurchase':{'data':{'type':'inAppPurchases','id':iid}},'baseTerritory':{'data':{'type':'territories','id':'USA'}},'manualPrices':{'data':[{'type':'inAppPurchasePrices','id':'${p0}'}]}}},
+            'included':[{'type':'inAppPurchasePrices','id':'${p0}','attributes':{'startDate':None},'relationships':{'inAppPurchasePricePoint':{'data':{'type':'inAppPurchasePricePoints','id':pp[0]['id']}}}}]})
+        print(' price', P['usd'], 'ok' if r.get('data') else 'FAIL')
+    else: print(' price point not found',P['usd'],len(pps))
+    # ülkeler
+    r=call('POST','/v1/inAppPurchaseAvailabilities',{'data':{'type':'inAppPurchaseAvailabilities','attributes':{'availableInNewTerritories':True},'relationships':{'inAppPurchase':{'data':{'type':'inAppPurchases','id':iid}},'availableTerritories':{'data':[{'type':'territories','id':t} for t in terr]}}}})
+    print(' availability', 'ok' if r.get('data') else 'see above')
+    # inceleme ekran görüntüsü
+    cur=call('GET',f'/v2/inAppPurchases/{iid}/appStoreReviewScreenshot',ok404=True).get('data')
+    if cur and cur['attributes'].get('assetDeliveryState',{}).get('state') in ('COMPLETE','UPLOAD_COMPLETE'):
+        print(' screenshot exists')
+    else:
+        if cur: call('DELETE',f"/v1/inAppPurchaseAppStoreReviewScreenshots/{cur['id']}")
+        data=open(SHOT,'rb').read()
+        r=call('POST','/v1/inAppPurchaseAppStoreReviewScreenshots',{'data':{'type':'inAppPurchaseAppStoreReviewScreenshots','attributes':{'fileName':'pass.png','fileSize':len(data)},'relationships':{'inAppPurchaseV2':{'data':{'type':'inAppPurchases','id':iid}}}}})
+        sid=r['data']['id']
+        for op in r['data']['attributes']['uploadOperations']:
+            h={x['name']:x['value'] for x in op['requestHeaders']}
+            requests.request(op['method'],op['url'],headers=h,data=data[op['offset']:op['offset']+op['length']]).raise_for_status()
+        call('PATCH',f'/v1/inAppPurchaseAppStoreReviewScreenshots/{sid}',{'data':{'type':'inAppPurchaseAppStoreReviewScreenshots','id':sid,'attributes':{'uploaded':True,'sourceFileChecksum':hashlib.md5(data).hexdigest()}}})
+        print(' screenshot uploaded')
+time.sleep(5)
+for x in allpages(f'/v1/apps/{aid}/inAppPurchasesV2',{'limit':200}):
+    print('STATE',x['attributes']['productId'],x['attributes'].get('state'))
