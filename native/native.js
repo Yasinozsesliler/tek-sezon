@@ -1,6 +1,6 @@
 /* Tek Sezon — yerel köprü (Capacitor). Oyun window.TS_NATIVE üzerinden eklentilere ulaşır.
    Tarayıcıda hiçbir şey yapmaz. scripts/build-web.mjs bunu www/native.js olarak paketler. */
-import { Capacitor } from "@capacitor/core";
+import { Capacitor, registerPlugin } from "@capacitor/core";
 import { Preferences } from "@capacitor/preferences";
 import { Haptics } from "@capacitor/haptics";
 import { SplashScreen } from "@capacitor/splash-screen";
@@ -11,7 +11,9 @@ import { AdMob } from "@capacitor-community/admob";
 
 const isNative = Capacitor.isNativePlatform();
 if (isNative) {
-  window.TS_NATIVE = { Haptics, Preferences, NativePurchases, AdMob, platform: Capacitor.getPlatform() };
+  /* Puan isteme: yerel eklenti ios/App/App/InAppReviewPlugin.swift (StoreKit). */
+  const InAppReview = registerPlugin("InAppReview");
+  window.TS_NATIVE = { Haptics, Preferences, NativePurchases, AdMob, InAppReview, platform: Capacitor.getPlatform() };
   /* Satın almalar: StoreKit 2 (@capgo/native-purchases). Reklamlar: AdMob + Unity Ads (uyumlulaştırma). */
 
   /* Kayıt yedeği: localStorage'a yazılan oyun kayıtları Preferences'a da yazılır (iOS depolamayı temizlerse geri gelir). */

@@ -2129,6 +2129,7 @@ function home(msg){
  if(!S&&captainCheck())return;
  const _nm=movesNew();if(_nm.length)setTimeout(()=>mvModal(_nm),400);
  else if(run.season===1&&run.week===3&&!(meta.po&&meta.po.n&&meta.po.n.welcome))setTimeout(()=>premOffer('welcome'),700);
+ else if(meta.rv&&meta.rv.p)setTimeout(rateTry,1500);
  run.lgs=run.lgs||[];if(!run.lgs.includes(run.lid))run.lgs.push(run.lid);meta.lgs=meta.lgs||[];if(!meta.lgs.includes(run.lid)){meta.lgs.push(run.lid);save()}
  const L=LG(run.lid);const opp=oppOf(run.lid,run.week,run.club);const pd=pending();
  const avgR=run.ratings.length?avg(run.ratings).toFixed(2):'—';
@@ -3061,7 +3062,7 @@ const MON=(()=>{
     try{hs.push(A.addListener('interstitialAdDismissed',fin));hs.push(A.addListener('interstitialAdFailedToShow',fin))}catch(e){}
     A.showInterstitial().catch(fin);setTimeout(fin,90000)});
    lastInt=Date.now();meta.nInt=(meta.nInt||0)+1;save();if(!off()&&!iapOff())setTimeout(()=>noAdsNudge(),350)}catch(e){}}
- return {init,buy,restore,rewarded,inter,isPrem,price:()=>price||'$2.99',refresh,buyProduct,priceOf:id=>PRICES[id]||'',storeOn:()=>!iapOff(),premOn:()=>!off()&&!iapOff()};
+ return {lastAd:()=>Math.max(lastInt||0,lastRew||0),init,buy,restore,rewarded,inter,isPrem,price:()=>price||'$2.99',refresh,buyProduct,priceOf:id=>PRICES[id]||'',storeOn:()=>!iapOff(),premOn:()=>!off()&&!iapOff()};
 })();
 setTimeout(()=>{try{MON.init()}catch(e){}},400);
 function noAdsNudge(){if(MON.isPrem()||document.querySelector('.nan'))return;const n=meta.nInt||0;
@@ -3497,7 +3498,16 @@ function tourHub(done){const T=run.tour,N=NAT[natC()];const next=!T.out&&!T.won&
    else{if(r.win){T.st++;if(T.st===6)tourWin()}else{T.out=true;T.note=`${['','','','Çeyrek finalde','Yarı finalde','Finalde'][T.st]} elendik.`}}
    saveRun();tourHub(done)}));
  go('td',()=>{tourClose();done()})}
-function troAdd(id){meta.tro=meta.tro||{};meta.tro[id]=(meta.tro[id]||0)+1;run.tro=(run.tro||[]).concat(id);save()}
+/* Puan isteme: mutlu anda işaretlenir, bir sonraki sakin ana ekranda Apple/Google penceresi açılır. */
+function rateMark(why){if(window.__bot)return;meta.rv=meta.rv||{n:0,last:0,p:0};meta.rv.p=Date.now();meta.rv.why=why;save()}
+function rateTry(){try{const RV=window.TS_NATIVE&&window.TS_NATIVE.InAppReview;const R=meta.rv;if(!RV||!R||!R.p||window.__bot||S)return;
+ const now=Date.now();if(now-R.p>3*864e5){R.p=0;save();return}
+ if(Math.max(meta.mplayed||0,(run&&run.ratings||[]).length)<5)return;
+ if(R.last&&now-R.last<30*864e5){R.p=0;save();return}
+ if(now-MON.lastAd()<20000)return;
+ if(document.querySelector('.pof,.mo,.gala,.nn,[role=dialog]'))return;
+ R.p=0;R.last=now;R.n=(R.n||0)+1;save();RV.requestReview().catch(()=>{})}catch(e){}}
+function troAdd(id){rateMark('tro:'+id);meta.tro=meta.tro||{};meta.tro[id]=(meta.tro[id]||0)+1;run.tro=(run.tro||[]).concat(id);save()}
 function tourWin(){const T=run.tour,N=NAT[natC()];T.won=true;const id=T.kind==='eu'?'N_eu':'N_wc';troAdd(id);run.ntro=(run.ntro||[]).concat(id);ch('fan',15);ch('moral',15);
  news(`${N.n}, ${T.n} şampiyonu! ${run.first} ${run.last} turnuvada ${T.g} gol attı`);gramPost('goal',`${T.n} ŞAMPİYONUYUZ! 🏆 ${N.n}`,{score:'🏆'})}
 function tourClose(){const T=run.tour;if(!T)return;if(T.g>=4)troAdd('N_top');run.tour=null;saveRun()}
@@ -3681,7 +3691,7 @@ function motmAward(rt){SFX.play('fanfare');vib([40,60,40,60,120]);const n=run.mo
   <div><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v6a5 5 0 01-10 0z" fill="#ffd23f"/><path d="M7 5H3c0 4 2 6 5 6M17 5h4c0 4-2 6-5 6" fill="none" stroke="#ffd23f" stroke-width="1.8"/><path d="M10.5 14h3v4h-3zM7 22l2-4h6l2 4z" fill="#ffd23f"/></svg>${M.us}-${M.them}</b><small>SKOR</small></div></div>
  <p class="mo-cnt">${LAU}<span><svg viewBox="0 0 24 30" aria-hidden="true"><path d="M6 1h5l3 9H9zM18 1h-5l-3 9h5z" fill="#3b82f6"/><circle cx="12" cy="19" r="9" fill="#f2c14e" stroke="#9b6a12" stroke-width="1.5"/><path d="M12 14l1.5 3 3.3.4-2.4 2.3.6 3.3-3-1.6-3 1.6.6-3.3-2.4-2.3 3.3-.4z" fill="#9b6a12"/></svg> Kariyerindeki <b>${n}.</b> Maçın Adamı ödülü</span>${LAU.replace('class="mo-lau"','class="mo-lau r"')}</p>
  <button class="mo-ok" id="mook">HARİKA! <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l12 8-12 8z" fill="currentColor"/></svg></button></div>`;
- document.body.appendChild(d);const close=()=>{d.remove();if([1,3,7,15].includes(n))setTimeout(()=>premOffer('motm'),500)};d.querySelector('#mook').onclick=close;d.querySelector('#mook').focus();ch('fan',2)}
+ document.body.appendChild(d);const close=()=>{d.remove();if([1,3,7,15].includes(n))setTimeout(()=>premOffer('motm'),500);else if(rt>=8.5)rateMark('motm')};d.querySelector('#mook').onclick=close;d.querySelector('#mook').focus();ch('fan',2)}
 function motmTag(rt){return rt>=8?'<span class="fut-motm">MAÇIN ADAMI</span>':''}
 function portrait(k){const sk=hex(run.skin),hr=hex(run.hair);return `<svg viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="pg" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
  <path d="M14 120 C16 92 34 82 60 82 C86 82 104 92 106 120Z" fill="${hex(k[0])}" stroke="rgba(0,0,0,.25)"/><path d="M48 82 L60 96 L72 82" fill="none" stroke="${hex(k[1])}" stroke-width="4"/><text x="60" y="116" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="20" fill="${hex(k[1])}">${run.num}</text>
@@ -3891,7 +3901,7 @@ function captainCheck(){if(run.cap||run.capAsk===run.season||run.week!==0)return
  setView(`<div class="lke cap"><span class="chip acc">🎗️ KAPTANLIK</span><h2>Takım seni kaptan seçti!</h2><p class="lead">Hoca ve takım arkadaşların oylarını verdi. Kol bandı senin. ${ld?esc(ld.n)+' de sana destek verdi.':''}</p>
  <button class="ch" data-c="0"><span><b>🎗️ Bandı tak</b><small>Her hafta moral +2 ve ün +1 · Soyunma odasında sözün geçer</small></span></button>
  <button class="ch" data-c="1"><span><b>🤝 Bandı tecrübeliye bırak</b><small>Takım uyumu +10 · Bütün takım arkadaşlarınla ilişki +10</small></span></button></div>`);
- app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{if(+b.dataset.c===0){run.cap=true;ch('fan',5);ch('moral',8);news(`${run.first} ${run.last} ${run.club}'ın yeni kaptanı`)}else{uyum(10);matesOf().forEach(m=>m.rel=clamp(m.rel+10,0,100))}saveRun();SFX.play('fanfare');home()});
+ app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{if(+b.dataset.c===0){run.cap=true;rateMark('cap');ch('fan',5);ch('moral',8);news(`${run.first} ${run.last} ${run.club}'ın yeni kaptanı`)}else{uyum(10);matesOf().forEach(m=>m.rel=clamp(m.rel+10,0,100))}saveRun();SFX.play('fanfare');home()});
  return true}
 function lockerWeekly(notes){matesOf();if(run.cap){ch('moral',2);ch('fan',1);uyum(1);if(run.hoca<40){run.cap=false;notes.push('Hoca kaptanlık bandını senden aldı.');ch('moral',-8)}}
  const avgRel=matesOf().reduce((a,m)=>a+m.rel,0)/4;uyum(avgRel>=60?1:avgRel<40?-1:0)}
