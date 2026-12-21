@@ -21,6 +21,10 @@ NOTE=("Open the main menu > SEZON 1 PASS (or the Pass banner on the career home 
       "The purchase buttons are in the 'PASS'I AÇ' card. Rewards unlock immediately on the Pass reward track. "
       "Restore Purchases: Menu > Settings > SATIN ALIMLARI GERİ YÜKLE.")
 PRODUCTS=[
+ {'pid':'tek_sezon_premium','name':'Tek Sezon Premium','usd':'3.99','shot':'store/iap/premium.png',
+  'note':"Main menu > PREMIUM (also shown after some matches). Premium removes interstitial ads, grants rewards without watching ads, adds +500 EP and unlocks the Futbolpedia page. Restore: Menu > Settings > SATIN ALIMLARI GERİ YÜKLE.",
+  'loc':{'tr':('Tek Sezon Premium','Reklamsız oyun, +500 EP ve Futbolpedia sayfan. Tek seferlik.'),
+         'en-US':('Tek Sezon Premium','Ad-free play, +500 EP and your Futbolpedia page. One-time.')}},
  {'pid':'tek_sezon_pass_s1','name':'Sezon 1 Pass','usd':'2.99',
   'loc':{'tr':('Sezon 1 Pass','50 seviyelik ödül yolunun Pass ödüllerini açar.'),
          'en-US':('Season 1 Pass','Unlocks the Pass rewards on the 50-tier reward track.')}},
@@ -32,12 +36,12 @@ existing={x['attributes']['productId']:x for x in allpages(f'/v1/apps/{aid}/inAp
 print('existing',{k:v['attributes'].get('state') for k,v in existing.items()})
 terr=[t['id'] for t in allpages('/v1/territories',{'limit':200}) if t['id']!='CHN']
 for P in PRODUCTS:
-    pid=P['pid']
+    pid=P['pid'];SHOT=P.get('shot','store/iap/pass.png');PNOTE=P.get('note',NOTE)
     if pid in existing: iid=existing[pid]['id']
     else:
-        r=call('POST','/v2/inAppPurchases',{'data':{'type':'inAppPurchases','attributes':{'name':P['name'],'productId':pid,'inAppPurchaseType':'NON_CONSUMABLE','reviewNote':NOTE,'familySharable':False},'relationships':{'app':{'data':{'type':'apps','id':aid}}}}})
+        r=call('POST','/v2/inAppPurchases',{'data':{'type':'inAppPurchases','attributes':{'name':P['name'],'productId':pid,'inAppPurchaseType':'NON_CONSUMABLE','reviewNote':PNOTE,'familySharable':False},'relationships':{'app':{'data':{'type':'apps','id':aid}}}}})
         iid=r['data']['id']
-    call('PATCH',f'/v2/inAppPurchases/{iid}',{'data':{'type':'inAppPurchases','id':iid,'attributes':{'reviewNote':NOTE}}})
+    call('PATCH',f'/v2/inAppPurchases/{iid}',{'data':{'type':'inAppPurchases','id':iid,'attributes':{'reviewNote':PNOTE}}})
     print('iap',pid,iid)
     # yerelleştirmeler
     locs={l['attributes']['locale']:l for l in call('GET',f'/v2/inAppPurchases/{iid}/inAppPurchaseLocalizations').get('data',[])}
@@ -62,7 +66,7 @@ for P in PRODUCTS:
     else:
         if cur: call('DELETE',f"/v1/inAppPurchaseAppStoreReviewScreenshots/{cur['id']}")
         data=open(SHOT,'rb').read()
-        r=call('POST','/v1/inAppPurchaseAppStoreReviewScreenshots',{'data':{'type':'inAppPurchaseAppStoreReviewScreenshots','attributes':{'fileName':'pass.png','fileSize':len(data)},'relationships':{'inAppPurchaseV2':{'data':{'type':'inAppPurchases','id':iid}}}}})
+        r=call('POST','/v1/inAppPurchaseAppStoreReviewScreenshots',{'data':{'type':'inAppPurchaseAppStoreReviewScreenshots','attributes':{'fileName':os.path.basename(SHOT),'fileSize':len(data)},'relationships':{'inAppPurchaseV2':{'data':{'type':'inAppPurchases','id':iid}}}}})
         sid=r['data']['id']
         for op in r['data']['attributes']['uploadOperations']:
             h={x['name']:x['value'] for x in op['requestHeaders']}

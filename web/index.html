@@ -2957,18 +2957,21 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 const PREM_EP=500;
 const MON=(()=>{
  const CFG={product:'tek_sezon_premium',entitlement:'premium',
-  ad:{ios:{rew:'ca-app-pub-3940256099942544/1712485313',int:'ca-app-pub-3940256099942544/4411468910'},android:{rew:'ca-app-pub-3940256099942544/5224354917',int:'ca-app-pub-3940256099942544/1033173712'}},
-  testAds:true,
+  ad:{ios:{rew:'ca-app-pub-6387108639379747/7563234478',int:'ca-app-pub-6387108639379747/8281740577'},android:{rew:'ca-app-pub-3940256099942544/5224354917',int:'ca-app-pub-3940256099942544/1033173712'}},
+  testAds:false,
   iap:true /* App Store satın almaları (Pass, Pass+) */,
-  live:false /* reklamlar: AdMob hazır olunca true; Premium (reklamsız) de o zaman satışa çıkar */};
+  live:true /* reklamlar açık (AdMob + Unity Ads); Premium reklamsız oynatır */};
  const C=window.Capacitor;const nat=()=>!!(C&&C.isNativePlatform&&C.isNativePlatform());const plat=()=>C&&C.getPlatform?C.getPlatform():'web';
  const PL=n=>nat()&&((window.TS_NATIVE&&window.TS_NATIVE[n])||(C.Plugins&&C.Plugins[n]));
- const PRICES={};let price='',lastInt=Date.now(),lastRew=0,nMatch=0,inited=false;
+ const PRICES={};let price='',lastInt=Date.now(),lastRew=0,nMatch=0,inited=false,adsOK=false;
  const off=()=>nat()&&!CFG.live;const iapOff=()=>nat()&&!CFG.iap;const isPrem=()=>!!(meta&&meta.prem)||off();
  const IDS=()=>[CFG.product,PASS.prod.pass,PASS.prod.plus];
  const NP=()=>PL('NativePurchases');
  async function init(){if(inited)return;inited=true;if(!nat())return;
-  if(!off()){const A=PL('AdMob');if(A){try{await A.initialize({initializeForTesting:CFG.testAds});try{await A.requestTrackingAuthorization()}catch(e){}}catch(e){}}}
+  if(!off()){const A=PL('AdMob');if(A){try{await A.initialize({initializeForTesting:CFG.testAds});
+    try{const info=await A.requestConsentInfo();if(info&&info.isConsentFormAvailable&&info.status==='REQUIRED')await A.showConsentForm()}catch(e){}
+    try{const s=await A.trackingAuthorizationStatus();if(s&&s.status==='notDetermined')await A.requestTrackingAuthorization()}catch(e){}
+    adsOK=true}catch(e){}}}
   if(iapOff())return;const P=NP();if(!P)return;
   try{const r=await P.getProducts({productIdentifiers:IDS(),productType:'inapp'});(r.products||[]).forEach(x=>{PRICES[x.identifier]=x.priceString;if(x.identifier===CFG.product)price=x.priceString})}catch(e){}
   try{if(P.addListener)P.addListener('transactionUpdated',tx=>{if(tx&&tx.productIdentifier)applyIds([tx.productIdentifier],true)})}catch(e){}
@@ -3002,7 +3005,13 @@ const MON=(()=>{
  async function rewarded(why){if(isPrem())return true;if(window.__bot)return true;
   const A=PL('AdMob');
   if(!A)return fakeAd('Reklam (test)','Gerçek uygulamada burada ödüllü video oynar.',3).then(ok=>{if(ok)rwTick();return ok});
-  try{const id=CFG.ad[plat()]||CFG.ad.ios;await A.prepareRewardVideoAd({adId:id.rew,isTesting:CFG.testAds});const r=await A.showRewardVideoAd();lastRew=Date.now();if(r)rwTick();return !!r}catch(e){toast('Şu an reklam yok, biraz sonra tekrar dene.');return false}}
+  if(!adsOK){try{await init()}catch(e){}}
+  const id=CFG.ad[plat()]||CFG.ad.ios;
+  try{await A.prepareRewardVideoAd({adId:id.rew,isTesting:CFG.testAds})}catch(e){toast('Şu an reklam yok, biraz sonra tekrar dene.');return false}
+  const ok=await new Promise(res=>{let got=false,done=false;const hs=[];const fin=v=>{if(done)return;done=true;hs.forEach(h=>{try{h.then?h.then(x=>x.remove()):h.remove()}catch(e){}});res(v)};
+   try{hs.push(A.addListener('onRewardedVideoAdReward',()=>{got=true}));hs.push(A.addListener('onRewardedVideoAdDismissed',()=>setTimeout(()=>fin(got),300)));hs.push(A.addListener('onRewardedVideoAdFailedToShow',()=>fin(false)))}catch(e){}
+   A.showRewardVideoAd().then(r=>{if(r)got=true}).catch(()=>fin(false));setTimeout(()=>fin(got),120000)});
+  lastRew=Date.now();if(ok)rwTick();else toast('Ödül için reklamı sonuna kadar izlemelisin.');return ok}
  async function inter(kind){if(isPrem()||window.__bot)return;nMatch++;const A=PL('AdMob');if(!A)return;
   const played=(meta.mplayed=(meta.mplayed||0)+1);if(played<=3||nMatch%3!==0||Date.now()-lastInt<180000||Date.now()-lastRew<60000)return;
   try{const id=CFG.ad[plat()]||CFG.ad.ios;await A.prepareInterstitial({adId:id.int,isTesting:CFG.testAds});await A.showInterstitial();lastInt=Date.now()}catch(e){}}

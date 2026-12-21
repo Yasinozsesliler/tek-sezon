@@ -7,11 +7,12 @@ import { SplashScreen } from "@capacitor/splash-screen";
 import { StatusBar, Style } from "@capacitor/status-bar";
 import { App } from "@capacitor/app";
 import { NativePurchases } from "@capgo/native-purchases";
+import { AdMob } from "@capacitor-community/admob";
 
 const isNative = Capacitor.isNativePlatform();
 if (isNative) {
-  window.TS_NATIVE = { Haptics, Preferences, NativePurchases, platform: Capacitor.getPlatform() };
-  /* Satın almalar: StoreKit 2 (@capgo/native-purchases). Reklam (AdMob) henüz pakette yok. */
+  window.TS_NATIVE = { Haptics, Preferences, NativePurchases, AdMob, platform: Capacitor.getPlatform() };
+  /* Satın almalar: StoreKit 2 (@capgo/native-purchases). Reklamlar: AdMob + Unity Ads (uyumlulaştırma). */
 
   /* Kayıt yedeği: localStorage'a yazılan oyun kayıtları Preferences'a da yazılır (iOS depolamayı temizlerse geri gelir). */
   const KEYS = /^(teksezon_|ts_)/;

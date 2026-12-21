@@ -9,6 +9,7 @@
     "ios": "npm run sync && npx cap open ios"
   },
   "dependencies": {
+    "@capacitor-community/admob": "^8.3.0",
     "@capacitor/app": "^8.1.2",
     "@capacitor/core": "^8.6.0",
     "@capacitor/device": "^8.0.3",
