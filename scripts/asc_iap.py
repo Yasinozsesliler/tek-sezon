@@ -21,7 +21,7 @@ NOTE=("Open the main menu > SEZON 1 PASS (or the Pass banner on the career home 
       "The purchase buttons are in the 'PASS'I AÇ' card. Rewards unlock immediately on the Pass reward track. "
       "Restore Purchases: Menu > Settings > SATIN ALIMLARI GERİ YÜKLE.")
 PRODUCTS=[
- {'pid':'tek_sezon_premium','name':'Tek Sezon Premium','usd':'3.99','shot':'store/iap/premium.png',
+ {'pid':'tek_sezon_premium','name':'Tek Sezon Premium','usd':'2.99','shot':'store/iap/premium.png',
   'note':"Main menu > PREMIUM (also shown after some matches). Premium removes interstitial ads, grants rewards without watching ads, adds +500 EP and unlocks the Futbolpedia page. Restore: Menu > Settings > SATIN ALIMLARI GERİ YÜKLE.",
   'loc':{'tr':('Tek Sezon Premium','Reklamsız oyun, +500 EP ve Futbolpedia sayfan.'),
          'en-US':('Tek Sezon Premium','Ad-free play, +500 EP and your Futbolpedia page.')}},

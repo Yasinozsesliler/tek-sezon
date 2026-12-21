@@ -3061,7 +3061,7 @@ const MON=(()=>{
     try{hs.push(A.addListener('interstitialAdDismissed',fin));hs.push(A.addListener('interstitialAdFailedToShow',fin))}catch(e){}
     A.showInterstitial().catch(fin);setTimeout(fin,90000)});
    lastInt=Date.now();meta.nInt=(meta.nInt||0)+1;save();if(!off()&&!iapOff())setTimeout(()=>noAdsNudge(),350)}catch(e){}}
- return {init,buy,restore,rewarded,inter,isPrem,price:()=>price||'$3.99',refresh,buyProduct,priceOf:id=>PRICES[id]||'',storeOn:()=>!iapOff(),premOn:()=>!off()&&!iapOff()};
+ return {init,buy,restore,rewarded,inter,isPrem,price:()=>price||'$2.99',refresh,buyProduct,priceOf:id=>PRICES[id]||'',storeOn:()=>!iapOff(),premOn:()=>!off()&&!iapOff()};
 })();
 setTimeout(()=>{try{MON.init()}catch(e){}},400);
 function noAdsNudge(){if(MON.isPrem()||document.querySelector('.nan'))return;const n=meta.nInt||0;
