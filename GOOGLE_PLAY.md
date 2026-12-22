@@ -81,13 +81,13 @@ Dosyaları yeniden üretmek için: `python3 scripts/play-feature.py && python3 s
 Mağaza ayarları (elle):
 - Kategori: **Oyun → Spor**
 - E-posta: `yasinozsesliler@icloud.com`
-- Web sitesi: `https://ozsstudio.vercel.app/tek-sezon/support.html`
+- Web sitesi: `https://ozsstudio.dev/tek-sezon/support.html`
 
 ## 7. Uygulama içeriği beyanları (Play Console → Politika → Uygulama içeriği)
 
 | Bölüm | Cevap |
 |---|---|
-| Gizlilik politikası | `https://ozsstudio.vercel.app/tek-sezon/privacy.html` |
+| Gizlilik politikası | `https://ozsstudio.dev/tek-sezon/privacy.html` |
 | Uygulama erişimi | Tüm işlevler özel erişim gerekmeden kullanılabilir |
 | Reklamlar | **Evet, uygulamam reklam içeriyor** (AdMob; Unity Ads arabuluculuğu) |
 | İçerik derecelendirmesi | Kategori: **Oyun**. Şiddet, cinsellik, küfür, uyuşturucu: Hayır. Kumar: Hayır. Kullanıcılar etkileşim kuruyor mu: Hayır (oyundaki sosyal medya kurgusal). Dijital ürün satın alma: **Evet**. Konum paylaşımı: Hayır. |
