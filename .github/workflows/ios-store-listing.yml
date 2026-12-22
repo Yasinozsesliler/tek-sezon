@@ -16,7 +16,7 @@ on:
       task:
         description: "listing = metin+görsel yükle; submit = incelemeye gönder; status = durum; release_pending = onaylı sürümü yayınla"
         type: choice
-        options: [listing, store_setup, submit, status, release_pending, iap, swap, price]
+        options: [listing, store_setup, submit, status, release_pending, iap, swap, price, cancel]
         default: listing
 
 jobs:
