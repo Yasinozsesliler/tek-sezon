@@ -58,10 +58,14 @@ def listings(p):
             out.append({'languageCode': lang, 'title': title[:55], 'description': desc[:200]})
     return out
 
+REGVER = '2022/02'
+
 def region_configs(p):
     conv, code = call('POST', '/pricing:convertRegionPrices', {'price': money('USD', p['usd'])}, quiet=True)
     if code >= 400:
         return None, None
+    global REGVER
+    REGVER = (conv.get('regionVersion') or {}).get('version') or REGVER
     cfgs = []
     for region, v in sorted(conv.get('convertedRegionPrices', {}).items()):
         price = v['price']
@@ -84,7 +88,7 @@ def sync_new_api(p):
         opt['newRegionsConfig'] = new_regions
     body = {'packageName': PKG, 'productId': p['pid'], 'listings': listings(p), 'purchaseOptions': [opt]}
     params = {'updateMask': 'listings,purchaseOptions', 'allowMissing': 'true',
-              'regionsVersion.version': '2022/02', 'latencyTolerance': 'PRODUCT_UPDATE_LATENCY_TOLERANCE_LATENCY_TOLERANT'}
+              'regionsVersion.version': REGVER, 'latencyTolerance': 'PRODUCT_UPDATE_LATENCY_TOLERANCE_LATENCY_TOLERANT'}
     _, code = call('PATCH', f"/onetimeproducts/{p['pid']}", body, params)
     if code >= 400:
         return False
