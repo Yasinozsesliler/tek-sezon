@@ -1,9 +1,6 @@
-Tek Sezon 1.2.1 is here!
+Tek Sezon 1.3.0 is here!
 
-• Klip and Tribune: your goals become videos with real match footage, everyone talks about you.
-• Career Mode: your career never ends, play until 38.
-• Second Chance: save a career that's about to end.
-• Save your goals to your phone and share them.
-• Golden Ball night, European cups, contract talks, surgery decisions and captaincy.
-• Counter attacks, tight angles, rebounds: every match brings different chances.
-• Starter Bundle and many improvements.
+• Daily Challenge: a new chance every day. Collect 3 stars and grow your streak.
+• Cup Weekend: a 4-round knockout cup every weekend. Champions win Retry Tickets!
+• Retry Tickets: replay a missed chance. New players get 3 free tickets, Premium owners get 1 free ticket every day.
+• Improvements and bug fixes.
