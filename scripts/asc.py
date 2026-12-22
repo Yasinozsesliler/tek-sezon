@@ -64,3 +64,9 @@ if cmd=='submit':
             print('event item',e['attributes'].get('referenceName'),json.dumps(r)[:600])
     r=call('PATCH',f'/reviewSubmissions/{sid}',{'data':{'type':'reviewSubmissions','id':sid,'attributes':{'submitted':True}}})
     print('submitted', json.dumps(r.get('data',{}).get('attributes',{})))
+if cmd=='cancel':
+    subs=call('GET','/reviewSubmissions',params={'filter[app]':aid,'filter[state]':'WAITING_FOR_REVIEW,IN_REVIEW'}).get('data',[])
+    for sb in subs:
+        r=call('PATCH',f"/reviewSubmissions/{sb['id']}",{'data':{'type':'reviewSubmissions','id':sb['id'],'attributes':{'canceled':True}}})
+        print('canceled', sb['id'], json.dumps(r.get('data',{}).get('attributes',{}))[:300])
+    if not subs: print('no active submission')
