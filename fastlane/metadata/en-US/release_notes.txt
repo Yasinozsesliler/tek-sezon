@@ -1,9 +1,4 @@
-Tek Sezon 1.2.1 is here!
+Tek Sezon 1.2.2
 
-• Klip and Tribune: your goals become videos with real match footage, everyone talks about you.
-• Career Mode: your career never ends, play until 38.
-• Second Chance: save a career that's about to end.
-• Save your goals to your phone and share them.
-• Golden Ball night, European cups, contract talks, surgery decisions and captaincy.
-• Counter attacks, tight angles, rebounds: every match brings different chances.
-• Starter Bundle and many improvements.
+• If no rewarded ad is available, you now get the reward anyway.
+• Bug fixes and improvements.
