@@ -29,7 +29,21 @@ if cmd=='auto_release':
     print('releaseType now',r.get('data',{}).get('attributes',{}).get('releaseType'),r.get('data',{}).get('attributes',{}).get('appStoreState'))
 if cmd=='submit':
     ver=sys.argv[2] if len(sys.argv)>2 else None
-    v=[x for x in vers if x['attributes']['versionString']==ver][0]; vid=v['id']
+    vv=[x for x in vers if x['attributes']['versionString']==ver]
+    if not vv:
+        ed=[x for x in vers if x['attributes']['appStoreState'] in ('PREPARE_FOR_SUBMISSION','DEVELOPER_REJECTED','REJECTED','METADATA_REJECTED')]
+        if ed:
+            r=call('PATCH',f"/appStoreVersions/{ed[0]['id']}",{'data':{'type':'appStoreVersions','id':ed[0]['id'],'attributes':{'versionString':ver}}}); print('renamed',ed[0]['attributes']['versionString'],'->',ver)
+            vv=[r['data']]
+        else:
+            r=call('POST','/appStoreVersions',{'data':{'type':'appStoreVersions','attributes':{'platform':'IOS','versionString':ver,'releaseType':'AFTER_APPROVAL'},'relationships':{'app':{'data':{'type':'apps','id':aid}}}}}); print('created',ver); vv=[r['data']]
+    v=vv[0]; vid=v['id']
+    # sürüm notları (fastlane/metadata/<dil>/release_notes.txt)
+    LM={'tr':'tr','en-US':'en-US'}
+    for L in call('GET',f'/appStoreVersions/{vid}/appStoreVersionLocalizations')['data']:
+        loc=L['attributes']['locale'];fp=f'fastlane/metadata/{loc}/release_notes.txt'
+        if os.path.exists(fp):
+            r=call('PATCH',f"/appStoreVersionLocalizations/{L['id']}",{'data':{'type':'appStoreVersionLocalizations','id':L['id'],'attributes':{'whatsNew':open(fp).read().strip()}}}); print('whatsNew',loc,'ok' if 'data' in r else r)
     want=sys.argv[3] if len(sys.argv)>3 and sys.argv[3] else None
     if want:
         for i in range(40):
@@ -62,6 +76,11 @@ if cmd=='submit':
         if e['attributes'].get('eventState') in ('DRAFT','READY_FOR_REVIEW','REJECTED') and e['id'] not in have:
             r=call('POST','/reviewSubmissionItems',{'data':{'type':'reviewSubmissionItems','relationships':{'reviewSubmission':{'data':{'type':'reviewSubmissions','id':sid}},'appEvent':{'data':{'type':'appEvents','id':e['id']}}}}})
             print('event item',e['attributes'].get('referenceName'),json.dumps(r)[:600])
+    # incelemeye hazır uygulama içi satın almaları bu sürümle birlikte gönder
+    for ip in call('GET',f'/apps/{aid}/inAppPurchasesV2',params={'limit':50}).get('data',[]):
+        if ip['attributes'].get('state')=='READY_TO_SUBMIT':
+            r=call('POST','/inAppPurchaseSubmissions',{'data':{'type':'inAppPurchaseSubmissions','relationships':{'inAppPurchaseV2':{'data':{'type':'inAppPurchases','id':ip['id']}}}}})
+            print('iap submit',ip['attributes'].get('productId'),'ok' if 'data' in r else json.dumps(r)[:400])
     r=call('PATCH',f'/reviewSubmissions/{sid}',{'data':{'type':'reviewSubmissions','id':sid,'attributes':{'submitted':True}}})
     print('submitted', json.dumps(r.get('data',{}).get('attributes',{})))
 if cmd=='cancel':
