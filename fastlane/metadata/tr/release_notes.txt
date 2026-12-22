@@ -1,4 +1,9 @@
-Tek Sezon 1.2.2
+Tek Sezon 1.2.1 geldi!
 
-• Ödüllü reklam bulunamadığında ödülün artık hediye: hiçbir ödülü kaçırma.
-• Hata düzeltmeleri ve iyileştirmeler.
+• Klip ve Tribün: gollerin gerçek maç görüntüsüyle video olur, herkes seni konuşur.
+• Kariyer Modu: kariyerin bitmez, 38 yaşına kadar oyna.
+• İkinci Şans: biten kariyerini kurtar.
+• Golünü telefonuna kaydet ve paylaş.
+• Altın Top gecesi, Avrupa kupaları, sözleşme pazarlığı, ameliyat kararı ve kaptanlık.
+• Kontra atak, dar açı, dönen top: her maç farklı pozisyonlar.
+• Başlangıç Paketi ve birçok iyileştirme.
