@@ -85,10 +85,10 @@ def sync_new_api(p):
     body = {'packageName': PKG, 'productId': p['pid'], 'listings': listings(p), 'purchaseOptions': [opt]}
     params = {'updateMask': 'listings,purchaseOptions', 'allowMissing': 'true',
               'regionsVersion.version': '2022/02', 'latencyTolerance': 'PRODUCT_UPDATE_LATENCY_TOLERANCE_LATENCY_TOLERANT'}
-    _, code = call('PATCH', f"/oneTimeProducts/{p['pid']}", body, params)
+    _, code = call('PATCH', f"/onetimeproducts/{p['pid']}", body, params)
     if code >= 400:
         return False
-    _, code = call('POST', f"/oneTimeProducts/{p['pid']}/purchaseOptions:batchUpdateStates",
+    _, code = call('POST', f"/onetimeproducts/{p['pid']}/purchaseOptions:batchUpdateStates",
                    {'requests': [{'activatePurchaseOptionRequest': {'packageName': PKG, 'productId': p['pid'],
                                                                      'purchaseOptionId': 'standard',
                                                                      'latencyTolerance': 'PRODUCT_UPDATE_LATENCY_TOLERANCE_LATENCY_TOLERANT'}}]})
@@ -106,7 +106,7 @@ def sync_legacy(p):
     return code < 400
 
 def show():
-    d, code = call('GET', '/oneTimeProducts', params={'pageSize': 100}, quiet=True)
+    d, code = call('GET', '/onetimeproducts', params={'pageSize': 100}, quiet=True)
     for x in d.get('oneTimeProducts', []):
         states = [(o.get('purchaseOptionId'), o.get('state')) for o in x.get('purchaseOptions', [])]
         tr = next((c['price'] for o in x.get('purchaseOptions', []) for c in o.get('regionalPricingAndAvailabilityConfigs', []) if c.get('regionCode') == 'TR'), None)
