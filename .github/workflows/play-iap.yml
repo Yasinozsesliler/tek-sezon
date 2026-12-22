@@ -1,0 +1,31 @@
+name: Google Play in-app products
+
+# Creates/updates and activates the one-time in-app products on Google Play (scripts/play_iap.py).
+# Needs the PLAY_SERVICE_ACCOUNT_JSON secret (same as android-release.yml).
+
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "sync = ürünleri oluştur/güncelle ve etkinleştir; list = yalnızca listele"
+        type: choice
+        options: [sync, list]
+        default: sync
+
+jobs:
+  iap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Play in-app products
+        env:
+          PLAY_SECRET: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          pip install --quiet google-auth requests
+          printf '%s' "$PLAY_SECRET" > "$RUNNER_TEMP/play.json"
+          PLAY_JSON="$RUNNER_TEMP/play.json" python3 scripts/play_iap.py "${{ inputs.task }}"
+          rm -f "$RUNNER_TEMP/play.json"

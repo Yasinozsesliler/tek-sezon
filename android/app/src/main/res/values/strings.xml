@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Tek Sezon</string>
+    <string name="title_activity_main">Tek Sezon</string>
+    <string name="package_name">com.ozsstudio.teksezon</string>
+    <string name="custom_url_scheme">com.ozsstudio.teksezon</string>
+    <!-- AdMob Android uygulama kimliği (Tek Sezon: Futbolcu Kariyeri, Android) -->
+    <string name="admob_app_id">ca-app-pub-6387108639379747~1217175758</string>
+</resources>
