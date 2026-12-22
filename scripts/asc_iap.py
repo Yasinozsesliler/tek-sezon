@@ -45,7 +45,7 @@ PRODUCTS=[
   'note':"Consumable. Same as the 5-ticket pack, adds 40 Retry Tickets.",
   'loc':{'tr':('40 Tekrar Bileti','Kaçan pozisyonu tekrar oyna: 40 bilet.'),'en-US':('40 Retry Tickets','Replay a missed chance: 40 tickets.')}},
 ]
-existing=={x['attributes']['productId']:x for x in allpages(f'/v1/apps/{aid}/inAppPurchasesV2',{'limit':200})}
+existing={x['attributes']['productId']:x for x in allpages(f'/v1/apps/{aid}/inAppPurchasesV2',{'limit':200})}
 print('existing',{k:v['attributes'].get('state') for k,v in existing.items()})
 terr=[t['id'] for t in allpages('/v1/territories',{'limit':200}) if t['id']!='CHN']
 ONLY=[x for x in os.environ.get('ONLY','').split(',') if x.startswith('tek_')]
