@@ -10,13 +10,35 @@ import { NativePurchases } from "@capgo/native-purchases";
 import { AdMob } from "@capacitor-community/admob";
 import { Filesystem } from "@capacitor/filesystem";
 import { Share } from "@capacitor/share";
+import { Purchases, PURCHASES_ARE_COMPLETED_BY_TYPE, STOREKIT_VERSION } from "@revenuecat/purchases-capacitor";
 
 const isNative = Capacitor.isNativePlatform();
 if (isNative) {
   /* Puan isteme: yerel eklenti ios/App/App/InAppReviewPlugin.swift (StoreKit). */
   const InAppReview = registerPlugin("InAppReview");
   window.TS_NATIVE = { Haptics, Preferences, NativePurchases, AdMob, InAppReview, Filesystem, Share, platform: Capacitor.getPlatform() };
-  /* Satın almalar: StoreKit 2 (@capgo/native-purchases). Reklamlar: AdMob + Unity Ads (uyumlulaştırma). */
+  /* Satın almalar: StoreKit 2 / Google Play Billing (@capgo/native-purchases). Reklamlar: AdMob + Unity Ads (uyumlulaştırma). */
+
+  /* RevenueCat: yalnızca gözlemci (iOS ve Android). Satın almayı oyun kendisi yapar ve tamamlar; RevenueCat
+     satışları, iadeleri ve geliri raporlar. Hiçbir ürünü tüketmez ya da onaylamaz. Hata ve zaman aşımı sessizce yutulur. */
+  const RC_KEYS = { ios: "appl_SEggzaKVhIwmWdvOhExhsGwKGbq", android: "goog_LQiLNiQOBxFocdEAqlnFFNRQrPP" }; // açık SDK anahtarları (gizli değildir)
+  const plat = Capacitor.getPlatform();
+  let rcReady = false;
+  const rcQuick = (p) => Promise.race([p, new Promise((r) => setTimeout(r, 4000))]).catch(() => undefined);
+  if (RC_KEYS[plat]) {
+    Purchases.configure({
+      apiKey: RC_KEYS[plat],
+      purchasesAreCompletedBy: plat === "ios"
+        ? { type: PURCHASES_ARE_COMPLETED_BY_TYPE.MY_APP, storeKitVersion: STOREKIT_VERSION.STOREKIT_2 }
+        : { type: PURCHASES_ARE_COMPLETED_BY_TYPE.MY_APP },
+    }).then(() => { rcReady = true; setTimeout(() => window.TS_RC.sync(), 3000); }).catch(() => {});
+  }
+  window.TS_RC = {
+    /* Bir satın alma tamamlandığında: iOS işlemi bildirir, Android Play'deki satın almaları eşitler. */
+    record: (id) => (!rcReady ? undefined : plat === "ios" ? rcQuick(Purchases.recordPurchase({ productID: id })) : rcQuick(Purchases.syncPurchases())),
+    /* Açılışta ve geri yüklemede: geçmiş satın almaları RevenueCat'e eşitler. */
+    sync: () => (rcReady ? rcQuick(Purchases.syncPurchases()) : undefined),
+  };
 
   /* Kayıt yedeği: localStorage'a yazılan oyun kayıtları Preferences'a da yazılır (iOS depolamayı temizlerse geri gelir). */
   const KEYS = /^(teksezon_|ts_)/;

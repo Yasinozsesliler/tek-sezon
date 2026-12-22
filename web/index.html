@@ -3197,7 +3197,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 const PREM_EP=500;
 const MON=(()=>{
  const CFG={product:'tek_sezon_premium',entitlement:'premium',
-  ad:{ios:{rew:'ca-app-pub-6387108639379747/7563234478',int:'ca-app-pub-6387108639379747/8281740577'},android:{rew:'ca-app-pub-3940256099942544/5224354917',int:'ca-app-pub-3940256099942544/1033173712'}},
+  ad:{ios:{rew:'ca-app-pub-6387108639379747/7563234478',int:'ca-app-pub-6387108639379747/8281740577'},android:{rew:'ca-app-pub-6387108639379747/2402264913',int:'ca-app-pub-6387108639379747/9546082751'}},
   testAds:false,
   iap:true /* App Store satın almaları (Pass, Pass+) */,
   live:true /* reklamlar açık (AdMob + Unity Ads); Premium reklamsız oynatır */};
@@ -3208,6 +3208,7 @@ const MON=(()=>{
  const BUNDLE='tek_sezon_bundle_s1';
  const IDS=()=>[CFG.product,PASS.prod.pass,PASS.prod.plus,BUNDLE];
  const NP=()=>PL('NativePurchases');
+ const rc=(f,a)=>{try{const R=window.TS_RC;if(R&&R[f])R[f](a)}catch(e){}};
  async function init(){if(inited)return;inited=true;if(!nat())return;
   if(!off()){const A=PL('AdMob');if(A){try{await A.initialize({initializeForTesting:CFG.testAds});
     try{const info=await A.requestConsentInfo();if(info&&info.isConsentFormAvailable&&info.status==='REQUIRED')await A.showConsentForm()}catch(e){}
@@ -3215,7 +3216,7 @@ const MON=(()=>{
     adsOK=true}catch(e){}}}
   if(iapOff())return;const P=NP();if(!P)return;
   try{const r=await P.getProducts({productIdentifiers:IDS(),productType:'inapp'});(r.products||[]).forEach(x=>{PRICES[x.identifier]=x.priceString;if(x.identifier===CFG.product)price=x.priceString})}catch(e){}
-  try{if(P.addListener)P.addListener('transactionUpdated',tx=>{if(tx&&tx.productIdentifier)applyIds([tx.productIdentifier],true)})}catch(e){}
+  try{if(P.addListener)P.addListener('transactionUpdated',tx=>{if(tx&&tx.productIdentifier){applyIds([tx.productIdentifier],true);rc('record',tx.productIdentifier)}})}catch(e){}
   await refresh()}
  function applyIds(ids,silent){let any=false;if(ids.includes(BUNDLE)){ids=ids.concat([CFG.product,PASS.prod.pass])}if(ids.includes(CFG.product)){grant(silent);any=true}
   if(ids.includes(PASS.prod.pass)||ids.includes(PASS.prod.plus)){const p=pst();let ch=0;if(!p.prem){p.prem=1;ch=1}if(ids.includes(PASS.prod.plus)&&!p.plus){p.plus=1;p.xp=Math.min(p.xp+PASS.plusLv*PASS.xpl,PASS.max*PASS.xpl);ch=1}if(ch)save();any=true}
@@ -3223,7 +3224,7 @@ const MON=(()=>{
  async function owned(){const P=NP();if(!P)return[];try{const r=await P.getPurchases({productType:'inapp'});return (r.purchases||[]).filter(x=>!x.revocationDate&&x.isActive!==false).map(x=>x.productIdentifier)}catch(e){return[]}}
  async function refresh(){if(!nat()||iapOff())return;const ids=await owned();if(ids.length)applyIds(ids,true)}
  async function purchase(id){const P=NP();if(!P)return null;
-  try{const tx=await P.purchaseProduct({productIdentifier:id,productType:'inapp',quantity:1});if(tx&&(tx.productIdentifier===id||!tx.productIdentifier))return true;const ids=await owned();return ids.includes(id)}
+  try{const tx=await P.purchaseProduct({productIdentifier:id,productType:'inapp',quantity:1});if(tx&&(tx.productIdentifier===id||!tx.productIdentifier)){rc('record',id);return true}const ids=await owned();if(ids.includes(id)){rc('record',id);return true}return false}
   catch(e){const m=String((e&&(e.message||e.code))||e).toLowerCase();if(/cancel/.test(m))return false;if(/pending|deferred/.test(m)){toast('Satın alma onay bekliyor. Onaylanınca otomatik eklenecek.');return false}toast('Satın alma tamamlanamadı.');return false}}
  async function buyProduct(id,ent,label){if(!nat())return fakeAd('Test satın alma',label+' — uygulama mağazası burada açılacak. Web sürümünde satın alma taklit edilir.',1.2,'SATIN AL');
   if(iapOff()){toast('Satın alma şu an kapalı.');return false}
@@ -3235,7 +3236,7 @@ const MON=(()=>{
  async function buy(){if(!nat()){return new Promise(res=>{const d=fakeAd('Test satın alma','Uygulama mağazası burada açılacak. Web sürümünde satın alma taklit edilir.',1.2,'SATIN AL');d.then(ok=>{if(ok)grant();res(ok)})})}
   const ok=await buyProduct(CFG.product,CFG.entitlement,'Tek Sezon Premium');if(ok){grant();return true}return false}
  async function restore(){if(!nat()||iapOff()){toast(meta.prem?'Premium zaten aktif.':'Geri yüklenecek satın alma bulunamadı.');return}
-  const P=NP();try{await P.restorePurchases()}catch(e){}
+  const P=NP();try{await P.restorePurchases()}catch(e){}rc('sync');
   let ids=await owned();const hadPrem=!!meta.prem;const any=applyIds(ids,true);
   if(!any){toast('Geri yüklenecek satın alma bulunamadı.');return}
   if(ids.includes(BUNDLE)&&!ids.includes(CFG.product))ids=ids.concat([CFG.product,PASS.prod.pass]);const msg=[];if(ids.includes(CFG.product))msg.push(hadPrem?'Premium zaten aktif.':'Premium geri yüklendi.');if(ids.includes(PASS.prod.pass)||ids.includes(PASS.prod.plus))msg.push(ids.includes(PASS.prod.plus)?'Pass+ geri yüklendi.':'Sezon Pass geri yüklendi.');toast(msg.join(' '))}
