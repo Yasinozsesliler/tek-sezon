@@ -35,8 +35,17 @@ PRODUCTS=[
  {'pid':'tek_sezon_pass_s1_plus','name':'Sezon 1 Pass Plus','usd':'5.99',
   'loc':{'tr':('Sezon 1 Pass+','Sezon 1 Pass ödülleri ve anında 10 seviye atlama.'),
          'en-US':('Season 1 Pass+','Season 1 Pass rewards plus an instant 10-tier boost.')}},
+ {'pid':'tek_sezon_tix_5','name':'Tekrar Bileti 5','usd':'0.99','type':'CONSUMABLE','shot':'store/iap/tickets.png',
+  'note':"Consumable. Main menu > the BİLET button (bottom row), or tap TEKRAR · BİLET after a missed chance in a match, or retry the daily challenge (GÜNLÜK MEYDAN OKUMA). Each pack adds Retry Tickets to the balance shown on the BİLET button; one ticket is spent per retry.",
+  'loc':{'tr':('5 Tekrar Bileti','Kaçan pozisyonu tekrar oyna: 5 bilet.'),'en-US':('5 Retry Tickets','Replay a missed chance: 5 tickets.')}},
+ {'pid':'tek_sezon_tix_15','name':'Tekrar Bileti 15','usd':'2.49','type':'CONSUMABLE','shot':'store/iap/tickets.png',
+  'note':"Consumable. Same as the 5-ticket pack, adds 15 Retry Tickets.",
+  'loc':{'tr':('15 Tekrar Bileti','Kaçan pozisyonu tekrar oyna: 15 bilet.'),'en-US':('15 Retry Tickets','Replay a missed chance: 15 tickets.')}},
+ {'pid':'tek_sezon_tix_40','name':'Tekrar Bileti 40','usd':'4.99','type':'CONSUMABLE','shot':'store/iap/tickets.png',
+  'note':"Consumable. Same as the 5-ticket pack, adds 40 Retry Tickets.",
+  'loc':{'tr':('40 Tekrar Bileti','Kaçan pozisyonu tekrar oyna: 40 bilet.'),'en-US':('40 Retry Tickets','Replay a missed chance: 40 tickets.')}},
 ]
-existing={x['attributes']['productId']:x for x in allpages(f'/v1/apps/{aid}/inAppPurchasesV2',{'limit':200})}
+existing=={x['attributes']['productId']:x for x in allpages(f'/v1/apps/{aid}/inAppPurchasesV2',{'limit':200})}
 print('existing',{k:v['attributes'].get('state') for k,v in existing.items()})
 terr=[t['id'] for t in allpages('/v1/territories',{'limit':200}) if t['id']!='CHN']
 ONLY=[x for x in os.environ.get('ONLY','').split(',') if x.startswith('tek_')]
@@ -45,7 +54,7 @@ for P in PRODUCTS:
     pid=P['pid'];SHOT=P.get('shot','store/iap/pass.png');PNOTE=P.get('note',NOTE)
     if pid in existing: iid=existing[pid]['id']
     else:
-        r=call('POST','/v2/inAppPurchases',{'data':{'type':'inAppPurchases','attributes':{'name':P['name'],'productId':pid,'inAppPurchaseType':'NON_CONSUMABLE','reviewNote':PNOTE,'familySharable':False},'relationships':{'app':{'data':{'type':'apps','id':aid}}}}})
+        r=call('POST','/v2/inAppPurchases',{'data':{'type':'inAppPurchases','attributes':{'name':P['name'],'productId':pid,'inAppPurchaseType':P.get('type','NON_CONSUMABLE'),'reviewNote':PNOTE,'familySharable':False},'relationships':{'app':{'data':{'type':'apps','id':aid}}}}})
         iid=r['data']['id']
     call('PATCH',f'/v2/inAppPurchases/{iid}',{'data':{'type':'inAppPurchases','id':iid,'attributes':{'reviewNote':PNOTE}}})
     print('iap',pid,iid)
