@@ -62,7 +62,7 @@ jobs:
         if: inputs.task != 'listing'
         run: |
           pip3 install -q pyjwt cryptography requests
-          if [ "${{ inputs.task }}" = "price" ]; then ASC_KEY_PATH="$RUNNER_TEMP/keys/key.p8" python3 scripts/asc_price.py "${{ inputs.version }}" "${{ inputs.build }}"; elif [ "${{ inputs.task }}" = "swap" ]; then ASC_KEY_PATH="$RUNNER_TEMP/keys/key.p8" python3 scripts/asc_swap.py "${{ inputs.version }}" "${{ inputs.build }}"; elif [ "${{ inputs.task }}" = "iap" ]; then ASC_KEY_PATH="$RUNNER_TEMP/keys/key.p8" python3 scripts/asc_iap.py; elif [ "${{ inputs.task }}" = "store_setup" ]; then ASC_KEY_PATH="$RUNNER_TEMP/keys/key.p8" python3 scripts/asc_store.py "${{ inputs.version }}"; else ASC_KEY_PATH="$RUNNER_TEMP/keys/key.p8" python3 scripts/asc.py "${{ inputs.task }}" "${{ inputs.version }}" "${{ inputs.build }}"; fi
+          if [ "${{ inputs.task }}" = "price" ]; then ASC_KEY_PATH="$RUNNER_TEMP/keys/key.p8" python3 scripts/asc_price.py "${{ inputs.version }}" "${{ inputs.build }}"; elif [ "${{ inputs.task }}" = "swap" ]; then ASC_KEY_PATH="$RUNNER_TEMP/keys/key.p8" python3 scripts/asc_swap.py "${{ inputs.version }}" "${{ inputs.build }}"; elif [ "${{ inputs.task }}" = "iap" ]; then ONLY="${{ inputs.version }}" ASC_KEY_PATH="$RUNNER_TEMP/keys/key.p8" python3 scripts/asc_iap.py; elif [ "${{ inputs.task }}" = "store_setup" ]; then ASC_KEY_PATH="$RUNNER_TEMP/keys/key.p8" python3 scripts/asc_store.py "${{ inputs.version }}"; else ASC_KEY_PATH="$RUNNER_TEMP/keys/key.p8" python3 scripts/asc.py "${{ inputs.task }}" "${{ inputs.version }}" "${{ inputs.build }}"; fi
       - name: Remove API key
         if: always()
         run: rm -rf "$RUNNER_TEMP/keys"

@@ -28,6 +28,10 @@ PRODUCTS=[
  {'pid':'tek_sezon_pass_s1','name':'Sezon 1 Pass','usd':'2.99',
   'loc':{'tr':('Sezon 1 Pass','50 seviyelik ödül yolunun Pass ödüllerini açar.'),
          'en-US':('Season 1 Pass','Unlocks the Pass rewards on the 50-tier reward track.')}},
+ {'pid':'tek_sezon_bundle_s1','name':'Baslangic Paketi','usd':'4.99','shot':'store/iap/bundle.png',
+  'note':"Starter bundle: unlocks Tek Sezon Premium and Sezon 1 Pass together. It appears in the main menu (BAŞLANGIÇ PAKETİ) and at the top of the PREMIUM screen for 24 hours after the player's first career ends. Restore: Menu > Settings > SATIN ALIMLARI GERİ YÜKLE.",
+  'loc':{'tr':('Başlangıç Paketi','Premium ve Sezon 1 Pass birlikte, tek pakette.'),
+         'en-US':('Starter Bundle','Premium and Season 1 Pass together in one bundle.')}},
  {'pid':'tek_sezon_pass_s1_plus','name':'Sezon 1 Pass Plus','usd':'5.99',
   'loc':{'tr':('Sezon 1 Pass+','Sezon 1 Pass ödülleri ve anında 10 seviye atlama.'),
          'en-US':('Season 1 Pass+','Season 1 Pass rewards plus an instant 10-tier boost.')}},
@@ -35,7 +39,9 @@ PRODUCTS=[
 existing={x['attributes']['productId']:x for x in allpages(f'/v1/apps/{aid}/inAppPurchasesV2',{'limit':200})}
 print('existing',{k:v['attributes'].get('state') for k,v in existing.items()})
 terr=[t['id'] for t in allpages('/v1/territories',{'limit':200}) if t['id']!='CHN']
+ONLY=[x for x in os.environ.get('ONLY','').split(',') if x.startswith('tek_')]
 for P in PRODUCTS:
+    if ONLY and P['pid'] not in ONLY: continue
     pid=P['pid'];SHOT=P.get('shot','store/iap/pass.png');PNOTE=P.get('note',NOTE)
     if pid in existing: iid=existing[pid]['id']
     else:

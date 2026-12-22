@@ -8,12 +8,14 @@ import { StatusBar, Style } from "@capacitor/status-bar";
 import { App } from "@capacitor/app";
 import { NativePurchases } from "@capgo/native-purchases";
 import { AdMob } from "@capacitor-community/admob";
+import { Filesystem } from "@capacitor/filesystem";
+import { Share } from "@capacitor/share";
 
 const isNative = Capacitor.isNativePlatform();
 if (isNative) {
   /* Puan isteme: yerel eklenti ios/App/App/InAppReviewPlugin.swift (StoreKit). */
   const InAppReview = registerPlugin("InAppReview");
-  window.TS_NATIVE = { Haptics, Preferences, NativePurchases, AdMob, InAppReview, platform: Capacitor.getPlatform() };
+  window.TS_NATIVE = { Haptics, Preferences, NativePurchases, AdMob, InAppReview, Filesystem, Share, platform: Capacitor.getPlatform() };
   /* Satın almalar: StoreKit 2 (@capgo/native-purchases). Reklamlar: AdMob + Unity Ads (uyumlulaştırma). */
 
   /* Kayıt yedeği: localStorage'a yazılan oyun kayıtları Preferences'a da yazılır (iOS depolamayı temizlerse geri gelir). */

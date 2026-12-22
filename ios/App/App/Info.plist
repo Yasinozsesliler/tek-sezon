@@ -77,6 +77,8 @@
 	<true/>
 	<key>GADApplicationIdentifier</key>
 	<string>ca-app-pub-6387108639379747~9067887836</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Gol videolarını galerine kaydetmek için kullanılır. / Used to save your goal videos to your photo library.</string>
 	<key>NSUserTrackingUsageDescription</key>
 	<string>Reklam kimliğin sana daha alakalı reklamlar göstermek için kullanılır; izin vermesen de oyun aynı şekilde çalışır. / Your advertising identifier is used to show you more relevant ads. The game works the same if you decline.</string>
 	<key>SKAdNetworkItems</key>
