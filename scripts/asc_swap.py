@@ -9,6 +9,11 @@ def call(m,path,body=None,params=None):
     if r.status_code>=400: print('HTTP',r.status_code,m,path,r.text[:1200])
     return r.json() if r.text else {}
 aid=call('GET','/apps',params={'filter[bundleId]':BUNDLE})['data'][0]['id']
+if BUILD.startswith('b'):
+    vers=call('GET',f'/apps/{aid}/appStoreVersions',params={'limit':20})['data'];v=[x for x in vers if x['attributes']['versionString']==NEWV][0]
+    b=call('GET','/builds',params={'filter[app]':aid,'filter[version]':BUILD[1:],'filter[preReleaseVersion.version]':NEWV})['data']
+    call('PATCH',f"/appStoreVersions/{v['id']}/relationships/build",{'data':{'type':'builds','id':b[0]['id']}})
+    print('build set',BUILD[1:],call('GET',f"/appStoreVersions/{v['id']}/build").get('data',{}).get('attributes',{}).get('version'));sys.exit(0)
 if BUILD=='diag':
     import json
     for x in call('GET',f'/apps/{aid}/inAppPurchasesV2',params={'limit':50})['data']:
