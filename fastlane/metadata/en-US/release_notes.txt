@@ -1,7 +1,11 @@
-Tek Sezon 1.3.0 is here!
+Tek Sezon 1.3.1 is here!
 
-• Daily Challenge: a new chance every day. Collect 3 stars and grow your streak.
-• Cup Weekend: a 4-round knockout cup every weekend. Champions win Retry Tickets!
-• Retry Tickets: replay a missed chance. New players get 3 free tickets, Premium owners get 1 free ticket every day.
-• Upgraded graphics: patterned kits, shirt numbers, realistic grass and stadium lights.
+• New player model: a more realistic footballer, with beard and hairstyle options.
+• New player creation: locker room, your name on the back, contract signing and a licence card.
+• New main menu and career screen: see your whole week at a glance.
+• TV-style match screen: score bug, live commentary and goal banners.
+• Redesigned club crests.
+• Social media: press conferences, newspaper front pages, fan comments and a blue tick with Premium.
+• Special shots (Premium): Trivela, Knuckleball, Panenka.
+• Daily Challenge, Cup Weekend and Retry Tickets.
 • Improvements and bug fixes.

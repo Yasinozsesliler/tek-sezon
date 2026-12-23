@@ -1,7 +1,11 @@
-Tek Sezon 1.3.0 geldi!
+Tek Sezon 1.3.1 geldi!
 
-• Günlük Meydan Okuma: her gün yeni bir pozisyon, 3 yıldız topla, serini büyüt.
-• Kupa Haftası: her hafta sonu 4 turluk eleme kupası. Şampiyonlara Tekrar Bileti!
-• Tekrar Bileti: kaçan pozisyonu yeniden oyna. Yeni oyunculara 3 bilet hediye, Premium sahiplerine her gün 1 bilet bedava.
-• Yenilenen grafikler: desenli formalar, sırt numaraları, gerçekçi çim ve stadyum ışıkları.
+• Yeni oyuncu modeli: daha gerçekçi futbolcu, sakal ve saç stili seçimi.
+• Yeni oyuncu yaratma: soyunma odası, sırtında adın, sözleşme imzası ve lisans kartı.
+• Yeni ana menü ve kariyer ekranı: haftanı tek bakışta gör.
+• Maç ekranı TV yayını gibi: skor grafiği, spiker yorumları, gol bantları.
+• Yenilenen takım armaları.
+• Sosyal medya: basın toplantısı, gazete manşetleri, taraftar yorumları ve Premium ile mavi tik.
+• Özel vuruşlar (Premium): Trivela, Knuckleball, Panenka.
+• Günlük Meydan Okuma, Kupa Haftası ve Tekrar Biletleri.
 • İyileştirmeler ve hata düzeltmeleri.
