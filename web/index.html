@@ -5226,7 +5226,7 @@ function jxKick(A){jxInit();const pow=clamp(((A.spd||18)-12)/18,0,1);
 function jxResult(A,r){
  const b=E.ball.position;
  if(r==='gol'||r==='asist'){JX.net={x:b.x,y:Math.min(1.9,Math.max(.2,b.y)),t:0,amp:.35+(JX.pow||.5)*.45};SFX.play('net');
-  if(!jxQuiet()){E.hs=.09;jxShake(.16);E.slow=.9;E.ts=.3;jxFlash('rgba(255,236,170,.28)',260)}}
+  if(!jxQuiet()){const sp=A.tech&&A.tech!=='normal';E.hs=sp?.09:.05;jxShake(sp?.16:.1);if(sp){E.slow=.9;E.ts=.3;jxFlash('rgba(255,236,170,.28)',260)}}}
  else if(r==='direk'){if(!jxQuiet()){E.hs=.08;jxShake(.14);jxFlash('rgba(255,255,255,.18)',180)}}
  else if(r==='kurtardi'){if(!jxQuiet()){E.hs=.06;jxShake(.08)}jxDust(b,1,.3)}
  else if(r==='baraj'){if(!jxQuiet())jxShake(.07)}
