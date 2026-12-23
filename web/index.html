@@ -613,6 +613,30 @@ html:has(.tm),html:has(.tm) body{overflow:hidden;height:100%}
 .pc-fx{font-style:normal;font:700 12px Barlow;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.08);color:#c3cad1}
 .pc-fx.up{background:rgba(46,229,157,.15);color:#2ee59d}.pc-fx.dn{background:rgba(255,79,109,.15);color:#ff8a9c}
 .pc-n{text-align:center;color:#8a9aa8;font-size:13px;margin-top:14px}
+/* ---- Ana menü v3 ---- */
+.m3 .tm-menu,.m3 .tm-logo{background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-radius:0!important;padding-left:0!important;padding-right:0!important;margin-left:0!important;margin-right:0!important;width:auto!important;max-width:none!important;position:relative!important;transform:none!important;animation:none!important}.m3 .tm-menu::before,.m3 .tm-menu::after,.m3 .tm-logo::before,.m3 .tm-logo::after{display:none!important}
+.m3{position:relative;min-height:100vh;margin:-12px;color:#eef1f4}
+.m3-bg{position:fixed;inset:0;z-index:0;background:#05080c}.m3-bg .st3{position:absolute!important;inset:0;width:100%!important;height:100%!important;border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important;max-width:none!important}.m3-bg canvas{width:100%!important;height:100%!important;display:block}.m3-bg .camrot,.m3-bg .hud{display:none!important}
+.m3-sh{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(5,8,12,.75) 0,rgba(5,8,12,0) 22%,rgba(5,8,12,0) 34%,rgba(5,8,12,.82) 58%,#05080c 80%)}
+.m3-in{position:relative;z-index:2;max-width:560px;margin:0 auto;padding:12px 14px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;min-height:100vh;box-sizing:border-box}
+.m3-top{display:flex;align-items:center;gap:10px}.m3-top .tm-av{width:40px;height:40px;flex:0 0 40px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#1a1f25;border:1px solid rgba(255,255,255,.18)}.m3-top .tm-av svg{width:40px;height:40px}
+.m3-who{flex:1;display:grid;min-width:0}.m3-who b{font:700 15px Barlow;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.m3-who small{font:500 12px Barlow;color:#9aa4ae}
+.m3-ep{display:grid;text-align:right}.m3-ep small{font:600 10px Barlow;letter-spacing:.12em;text-transform:uppercase;color:#9aa4ae}.m3-ep b{font:800 22px/1 'Barlow Condensed'}
+.m3-pass{all:unset;cursor:pointer;display:grid;gap:5px;margin-top:10px;font:600 12px Barlow;color:#c9d0d7}.m3-pass em{font-style:normal;color:#ffd23f}.m3-pass i{display:block;height:3px;background:rgba(255,255,255,.15);border-radius:2px;overflow:hidden}.m3-pass i em{display:block;height:100%;background:#eef1f4}
+.m3-logo{margin-top:18px}.m3-logo h1{margin:0;font:800 34px/.9 'Barlow Condensed',sans-serif;letter-spacing:.02em;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.m3-nav{margin-top:auto;padding-top:42vh;display:grid;gap:10px}
+.m3-hero{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:10px;padding:16px;border-radius:12px;background:#eef1f4;color:#0d1115}
+.m3-hk{font:700 11px Barlow;letter-spacing:.14em;text-transform:uppercase;color:#5d6770}.m3-hm{display:flex;align-items:center;gap:10px}.m3-hm i{font:700 12px Barlow;font-style:normal;color:#5d6770}.m3-hm>span{display:grid;gap:2px;min-width:0}.m3-hm b{font:800 24px/1 'Barlow Condensed';letter-spacing:.01em}.m3-hm small{font:500 12.5px Barlow;color:#4c555e}
+.m3-go{display:flex;align-items:center;justify-content:center;gap:6px;padding:12px;border-radius:8px;background:#0d1115;color:#fff;font:800 16px Barlow;letter-spacing:.04em}.m3-go svg{width:18px}
+.m3-new{all:unset;cursor:pointer;text-align:center;padding:4px 0 2px}.m3-new small{font:600 12.5px Barlow;color:#9aa4ae;text-decoration:underline;text-underline-offset:3px}.m3-new.warn small{color:#ff8a80}
+.m3-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.m3-t{all:unset;box-sizing:border-box;cursor:pointer;position:relative;min-height:128px;padding:12px;border-radius:12px;background:#12171c;border:1px solid #232a31;display:grid;align-content:start;gap:1px;overflow:hidden}
+.m3-t>small{font:700 10px Barlow;letter-spacing:.14em;text-transform:uppercase;color:#7d8893}.m3-t>b{font:700 16px Barlow;color:#fff}.m3-t>em{font:500 12px/1.3 Barlow;font-style:normal;color:#8f99a3;margin-top:auto;padding-top:8px}
+.m3-tb{display:block;margin-top:8px;min-height:34px}.m3-tb svg{width:38px;height:38px}.m3-st i{font-style:normal;font-size:24px;color:#3a434c;margin-right:2px}.m3-st i.on{color:#ffd23f}.m3-num{font:800 30px/1 'Barlow Condensed';color:#fff}.m3-num small{font:700 14px Barlow;color:#7d8893}
+.m3-t.live{border-color:#e8ecf0}.m3-t.live::after{content:'CANLI';position:absolute;top:12px;right:12px;font:800 9.5px Barlow;letter-spacing:.12em;color:#0d1115;background:#e8ecf0;padding:2px 6px;border-radius:3px}
+.m3-l{display:grid;border-top:1px solid #1f262d}.m3-l button{all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 2px;border-bottom:1px solid #1f262d}.m3-l b{font:600 15px Barlow;color:#e8ecf0}.m3-l small{font:500 12.5px Barlow;color:#8f99a3;text-align:right}.m3-l .hl b{color:#ffd23f}
+.m3-mini{display:flex;flex-wrap:wrap;gap:8px;padding-top:4px}.m3-mini button{all:unset;cursor:pointer;font:600 12.5px Barlow;color:#aeb7c0;padding:8px 11px;border-radius:20px;border:1px solid #2a3139}
+
 /* ---- Oyuncu yaratma v2 ---- */
 .c2{max-width:min(560px,100vw);width:100%;min-width:0;margin:0 auto;padding-bottom:84px;color:#e8ecf0}.c2-stage{overflow:hidden;max-width:100vw}
 .c2-stage{position:relative;margin:0 -12px;background:#0b0d10}
@@ -5068,7 +5092,7 @@ function init3D(){
  document.addEventListener('keydown',e=>{if(!S)return;if(e.code==='Space'){e.preventDefault();kick()}if(e.code==='ArrowLeft'){E.tx=clamp(E.tx-1.2,-7.5,7.5);E.lastIn=performance.now()}if(e.code==='ArrowRight'){E.tx=clamp(E.tx+1.2,-7.5,7.5);E.lastIn=performance.now()}});
  return E;
 }
-function resize3D(){if(!E||!E.stage)return;const w=E.stage.clientWidth||320,h=Math.round(Math.min(w*(+E.stage.dataset.r||(w<520?1.15:.8)),window.innerHeight*.7));E.renderer.setSize(w,h);E.camera.aspect=w/h;E.camera.updateProjectionMatrix()}
+function resize3D(){if(!E||!E.stage)return;const FULL=!!E.stage.dataset.full;const w=FULL?window.innerWidth:(E.stage.clientWidth||320),h=FULL?window.innerHeight:Math.round(Math.min(w*(+E.stage.dataset.r||(w<520?1.15:.8)),window.innerHeight*.7));E.renderer.setSize(w,h);E.camera.aspect=w/h;E.camera.updateProjectionMatrix()}
 function camRotUI(el){if(el.querySelector('.camrot'))return;el.insertAdjacentHTML('beforeend','<div class="camrot"><button class="cr-b" data-d="1" aria-label="Kamerayı sola çevir">‹</button><span class="cr-t">Bakış</span><button class="cr-b" data-d="-1" aria-label="Kamerayı sağa çevir">›</button></div>');
  el.querySelectorAll('.cr-b').forEach(b=>{const d=+b.dataset.d;const on=e=>{e.preventDefault();e.stopPropagation();E.yawDir=d;b.classList.add('dn')},off=e=>{E.yawDir=0;b.classList.remove('dn')};b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointerleave',off);b.addEventListener('pointercancel',off)});
  el.querySelector('.cr-t').addEventListener('click',e=>{e.stopPropagation();E.yaw=0})}
@@ -5084,6 +5108,7 @@ function tick(now){
  for(let i=0;i<n&&S;i++)step(dt/n);
  for(const a of E.actors)if(a.o.visible)a.mixer.update(dt);
  E._hu=false;if(E.pv&&!S&&E.locker&&E.locker.visible){headUp();E._hu=true}
+ if(E.mo&&!S){E.moT+=dt;const a=Math.sin(E.moT*.12)*.28;E.cam.set(Math.sin(a-.3)*7.4,1.6+Math.sin(E.moT*.2)*.06,12-Math.cos(a-.3)*7.4);if(!E._hu){headUp();E._hu=true}}
  if(E.pose&&E.PA.bones){const B=E.PA.bones,q=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),E.pose.k*E.pose.a);B.la.quaternion.multiply(q);B.ra.quaternion.multiply(q)}
  if(E.conf.visible){const p=E.conf.geometry.attributes.position;for(let i=0;i<p.count;i++){E.cv2[i*3+1]-=dt*3.2;p.array[i*3]+=E.cv2[i*3]*dt;p.array[i*3+1]+=E.cv2[i*3+1]*dt;p.array[i*3+2]+=E.cv2[i*3+2]*dt}p.needsUpdate=true}
  if(E.bring.visible)E.bring.quaternion.copy(E.camera.quaternion);
@@ -5226,7 +5251,7 @@ function startSession(opt){
   app.innerHTML=`<h2>Stadyum hazırlanıyor…</h2><p class="lead">Oyuncu modelleri ve animasyonlar yükleniyor: <b id="ldp">${Math.round(E.prog*100)}%</b></p>`;
   E.loading.then(()=>startSession(opt));return;
  }
- closePhone();if(E.locker)E.locker.visible=false;S=Object.assign({i:0,goals:0,res:[],form:{hot:0,cold:0}},opt);
+ closePhone();E.mo=false;if(E.locker)E.locker.visible=false;S=Object.assign({i:0,goals:0,res:[],form:{hot:0,cold:0}},opt);
  applyKits(opt.opp,opt.kits);
  app.innerHTML=opt.head+stageHTML(opt.foot);
  const st=document.getElementById('st3');
@@ -6255,37 +6280,49 @@ function title(m){
   crown:`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 13l8 7 7-12 7 12 8-7-3 19H8z" fill="currentColor"/><path d="M8 34h24v3H8z" fill="currentColor"/></svg>`,
   slot:`<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="9" width="20" height="26" rx="3" fill="currentColor" opacity=".5"/><rect x="14" y="4" width="22" height="28" rx="3" fill="currentColor"/><path d="M21 18h8M25 14v8" stroke="#141a22" stroke-width="3" stroke-linecap="round"/></svg>`,
   clock:`<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="22" r="14" fill="none" stroke="currentColor" stroke-width="3"/><path d="M20 22v-8M20 22l6 4M15 4h10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>`};
- const row=(id,ic,t,s,cls='')=>`<button class="tm-b ${cls}" id="${id}">${ic?`<span class="tm-i ti-${ic}">${ico[ic]}</span>`:''}<span class="tm-t"><b>${t}</b>${s?`<small>${s}</small>`:''}</span></button>`;
- setView(`<div class="tm"><div class="tm-bg" aria-hidden="true"></div><div class="tm-rain" aria-hidden="true"></div>
- <div class="tm-in">
-  <header class="tm-logo">${crestLogo()}<div><h1 translate="no"><span>TEK</span><span>SEZON</span></h1><p>TEK KARİYER. TEK ŞANS.</p></div></header>
-  <aside class="tm-badge"><div class="tm-who">${r?avatarMini(r):`<span class="tm-av"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="15" r="8" fill="#c9d3dc"/><path d="M5 40c1-9 7-14 15-14s14 5 15 14z" fill="#c9d3dc"/></svg></span>`}<div><b>${r?'FUTBOLCU • SEZON '+r.season:'FUTBOLCU • YENİ KARİYER'}</b><i><em style="width:${r?Math.round((lvl+1)/11*100):4}%"></em></i></div></div>
-   <div class="tm-rec"><svg viewBox="0 0 64 56" aria-hidden="true"><defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a3"/><stop offset=".55" stop-color="#e0a92b"/><stop offset="1" stop-color="#9b6a12"/></linearGradient></defs><path d="M20 4h24v14a12 12 0 01-24 0z" fill="url(#tg)"/><path d="M20 8h-8c0 8 4 12 9 12M44 8h8c0 8-4 12-9 12" fill="none" stroke="url(#tg)" stroke-width="3"/><path d="M29 30h6v8h-6zM22 48c0-4 4-7 10-7s10 3 10 7z" fill="url(#tg)"/><path d="M6 18c0 14 8 24 20 30M58 18c0 14-8 24-20 30" fill="none" stroke="#c99a2e" stroke-width="2" stroke-dasharray="4 3"/></svg><small>REKOR</small><b>${meta.best} EP</b></div>${passBadgeHTML()}</aside>
-  <nav class="tm-menu">
-   ${row('nw','new','YENİ KARİYER BAŞLAT',r?'Kayıtlı kariyerin silinir':'Amatör Lig\'den Avrupa\'ya • Tek bir şans','gold')}
-   ${r?row('go','go','KARİYERE DEVAM ET',esc(r.first+' '+r.last)+' · '+esc(r.club)+'<br>'+cont):''}
-   ${row('dly','bolt','GÜNLÜK MEYDAN OKUMA',(()=>{const D=dlySt();return `${esc(dlyToday().n)} · ${[0,1,2].map(k=>k<D.best?'★':'☆').join('')} · Seri ${dlyStreak()} gün`})(),'dlyr')}
-   ${row('cupw','cup','KUPA HAFTASI',isWeekend()?(cupSt().won&&!cupSt().alive?'Bu hafta şampiyonsun 🏆':cupSt().alive?'Turnuva devam ediyor · '+esc(CUPR[cupSt().r+1].n):'Bu hafta sonu açık! · 4 tur · +2 bilet ödül'):'Cumartesi başlıyor · '+cupUntil(),isWeekend()?'cupr on':'cupr')}
-   ${row('lm','star','EFSANE ANLAR',`${lmStars()}/${LMC.reduce((a,c)=>a+c.L.length*3,0)} yıldız • Yıldızlı meydan okumalar`,'lmr')}
-   ${row('sc','sc','SENARYO MODU',`${ownP}/${allP} senaryo açık • Ekstrem başlangıçlar`)}
-   ${row('shop','bag','EFSANE MAĞAZASI',`${meta.ep} EP • ${ownU}/${UPG.length} yetenek`)}
-   ${row('hist','mus','MÜZE & REKORLAR',`${meta.runs} kariyer • Geçmiş sezonlar`)}
-   ${starterOn()?row('bnd','clock','BAŞLANGIÇ PAKETİ',`Premium + Sezon 1 Pass · ${esc(MON.priceOf(MON.BUNDLE)||'$4.99')} · <b class="bd-cd">${cdTxt()}</b>`,'prem'):''}
-   ${MON.premOn()?row('prem','crown',meta.prem?'PREMIUM AKTİF':'PREMIUM',meta.prem?'İkinci şans · Gol videoları · Reklamsız':`İkinci şans + gol videoları + reklamsız`,'prem'):''}
-   ${MON.premOn()?row('slot','slot',MON.isPrem()?`KARİYER ${meta.slot===1?2:1} AKTİF`:'2. KARİYER SLOTU',MON.isPrem()?`Kariyer ${meta.slot===1?1:2}'ye geçmek için dokun`:'Premium: iki kariyeri aynı anda sürdür'):''}
-   <div class="tm-mini">${row('tixb','',`🎟 BİLET ${tixN()}`)}${row('lig','','LİGLER')}${row('how','','NASIL OYNANIR')}${row('set','','AYARLAR')}</div>
+ const dS=dlySt(),cS=cupSt(),wk=isWeekend();const lmS=lmStars(),lmT=LMC.reduce((a,c)=>a+c.L.length*3,0);
+ let hero='';
+ if(r){let nx='',pos='';try{const keep=run;run=r;pos=myPos();nx=r.week<SEASON_LEN?oppOf(r.lid,r.week,r.club):'';run=keep}catch(e){}
+  hero=`<button class="m3-hero" id="go"><span class="m3-hk">Kariyere devam et</span>
+   <span class="m3-hm">${crest(r.lid,r.club,40)}${nx?`<i>vs</i>${crest(r.lid,nx,40)}`:''}<span><b>${esc(r.first+' '+r.last)}</b><small>${esc(r.club)}${nx?' · Sıradaki: '+esc(nx):''}</small><small>Sezon ${r.season} · Hafta ${roundNo(r.week)}/${ROUNDS}${pos?' · '+pos+'. sıra':''}</small></span></span>
+   <span class="m3-go">Devam <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l8 7-8 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span></button>
+   <button class="m3-new" id="nw"><small>Yeni kariyer başlat</small></button>`}
+ else hero=`<button class="m3-hero" id="nw"><span class="m3-hk">Tek kariyer. Tek şans.</span><span class="m3-hm"><span><b>Yeni kariyer</b><small>Amatör Lig'den Avrupa'ya. Kötü bir sezon her şeyi bitirebilir.</small></span></span><span class="m3-go">Başla <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l8 7-8 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span></button>`;
+ const tile=(id,k,t,big,sub,cls)=>`<button class="m3-t ${cls||''}" id="${id}"><small>${k}</small><b>${t}</b><span class="m3-tb">${big}</span><em>${sub}</em></button>`;
+ const pl=pst(),plv=passLv(),pin=pl.xp-plv*PASS.xpl,pcl=passClaimable();
+ setView(`<div class="m3"><div class="m3-bg" aria-hidden="true"><div class="st3" id="st3" data-full="1"></div></div><div class="m3-sh" aria-hidden="true"></div>
+ <div class="m3-in">
+  <header class="m3-top">${r?avatarMini(r):`<span class="tm-av"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="15" r="8" fill="#c9d3dc"/><path d="M5 40c1-9 7-14 15-14s14 5 15 14z" fill="#c9d3dc"/></svg></span>`}
+   <span class="m3-who"><b>${r?esc(r.first+' '+r.last):'Yeni futbolcu'}</b><small>${r?esc(LG(r.lid).n)+' · Sezon '+r.season:'Kariyer yok'}</small></span>
+   <span class="m3-ep"><small>Efsane Puanı</small><b>${meta.ep}</b></span></header>
+  <button class="m3-pass" id="psOpen"><span>Sezon ${PASS.s} Pass · Seviye ${plv}/${PASS.max}${pcl?` · <em>${pcl} ödül hazır</em>`:''}</span><i><em style="width:${plv>=PASS.max?100:Math.round(pin/PASS.xpl*100)}%"></em></i></button>
+  <div class="m3-logo tm-logo"><h1 translate="no">TEK SEZON</h1></div>
+  <nav class="m3-nav tm-menu">
+   ${hero}
+   <div class="m3-g">
+    ${tile('dly','Günlük','Meydan okuma',`<span class="m3-st">${[0,1,2].map(i=>`<i class="${i<dS.best?'on':''}">★</i>`).join('')}</span>`,`${esc(dlyToday().n)} · seri ${dlyStreak()} gün`)}
+    ${tile('cupw','Hafta sonu','Kupa haftası',trophySVG('cup',1),wk?(cS.won&&!cS.alive?'Bu hafta şampiyonsun':cS.alive?'Devam ediyor · '+esc(CUPR[cS.r+1].n):'Şimdi açık · 4 tur'):'Cumartesi · '+cupUntil(),wk?'live':'')}
+    ${tile('lm','Meydan okumalar','Efsane anlar',`<span class="m3-num">${lmS}<small>/${lmT}</small></span>`,'yıldız topladın')}
+    ${tile('shop','Mağaza','Efsane mağazası',`<span class="m3-num">${meta.ep}<small> EP</small></span>`,`${ownU}/${UPG.length} yetenek açık`)}
+   </div>
+   <div class="m3-l">
+    <button id="sc"><b>Senaryolar</b><small>${ownP}/${allP}</small></button>
+    <button id="hist"><b>Müze</b><small>${meta.runs} kariyer · rekor ${meta.best} EP</small></button>
+    ${starterOn()?`<button id="bnd" class="hl"><b>Başlangıç paketi</b><small>${esc(MON.priceOf(MON.BUNDLE)||'$4.99')} · <span class="bd-cd">${cdTxt()}</span></small></button>`:''}
+    ${MON.premOn()?`<button id="prem" class="${meta.prem?'':'hl'}"><b>${meta.prem?'Premium aktif':'Premium'}</b><small>${meta.prem?'Reklamsız · ikinci şans':'Reklamsız · ikinci şans · gol videoları'}</small></button>`:''}
+    ${MON.premOn()?`<button id="slot"><b>${MON.isPrem()?`Kariyer ${meta.slot===1?2:1} aktif`:'2. kariyer slotu'}</b><small>${MON.isPrem()?'Değiştirmek için dokun':'Premium'}</small></button>`:''}
+   </div>
+   <div class="m3-mini"><button id="tixb">🎟 ${tixN()} bilet</button><button id="lig">Ligler</button><button id="how">Nasıl oynanır</button><button id="set">Ayarlar</button></div>
   </nav>
   ${m?`<p class="tm-msg">${esc(m)}</p>`:''}
-  <aside class="tm-info"><div><span class="tm-ci g"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="22" r="13" fill="none" stroke="currentColor" stroke-width="3"/><path d="M20 22V14M16 4h8M20 4v5" stroke="currentColor" stroke-width="3" fill="none"/></svg></span><p><small>TEK SEZON:</small><b>TEK BİR ŞANS, GERİ DÖNÜŞ YOK.</b></p></div>
-   <div><span class="tm-ci r"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="22" r="13" fill="none" stroke="currentColor" stroke-width="3"/><path d="M20 22l6-5M16 4h8" stroke="currentColor" stroke-width="3" fill="none"/></svg></span><p><small>BUGÜNÜN MEYDAN OKUMASI:</small><b class="w">${ch}</b></p></div></aside>
- </div>
- <footer class="tm-foot">V1.0 • OYUN KAYDEDİLİYOR… • © 2026 TEK SEZON</footer></div>`);
+ </div></div>`);
+ menuScene(r);
  const newC=()=>{clearRun();draft=null;creation()};
  go('prem',()=>premiumView(()=>title()));
  go('bnd',()=>premiumView(()=>title(),'menu'));
  go('slot',()=>{if(!MON.isPrem())return premiumView(()=>title(),'slot');meta.slot=meta.slot===1?0:1;save();title(`Kariyer ${meta.slot===1?2:1} seçildi.`)});
  if(meta.prem&&meta.own&&!meta.own.b_royal){meta.own.b_royal=1;save()}
- go('nw',()=>{draft=null;const b=document.getElementById('nw');if(r&&!b.dataset.sure){b.dataset.sure=1;b.querySelector('small').textContent='Emin misin? Kayıtlı kariyer silinecek, tekrar dokun.';return}newC()});
+ go('nw',()=>{draft=null;const b=document.getElementById('nw');if(r&&!b.dataset.sure){b.dataset.sure=1;b.classList.add('warn');b.querySelector('small').textContent='Emin misin? Kayıtlı kariyerin silinir. Tekrar dokun.';return}E&&(E.mo=false);newC()});
  go('go',()=>{run=sv.run;usedEv=sv.usedEv||[];TAB='home';let mg='Tekrar hoş geldin!';if(!run.tables[run.lid]||run.tables[run.lid].length!==LG(run.lid).clubs.length){newSeasonTables();run.week=0;run.sg=0;run.sa=0;run.ratings=[];mg='Ligler 20 takıma çıktı! Sezon baştan başlıyor.'}home(mg);scrollTo(0,0)});
  go('dly',()=>dlyView());go('cupw',()=>cupView());go('tixb',()=>tixShop(()=>title()));
  go('sc',()=>legendShop('prof'));go('lm',()=>legendMoments());go('shop',()=>legendShop('pow'));go('hist',()=>history());
@@ -6308,6 +6345,13 @@ function settings(m){
  go('sndT',()=>{meta.snd=meta.snd===0?1:0;save();if(meta.snd)SFX.play('coin');settings()});go('rstP',()=>MON.restore());go('lngT',()=>I18N.set(I18N.L==='en'?'tr':'en'));go('ctrlT',()=>{meta.ctrl=DRAW()?'classic':'draw';save();settings(DRAW()?'Çizerek kontrol açık: sonraki maçta parmağını kaleye kaydırarak vur.':'Klasik kontrol açık.')});go('tutR',()=>{meta.tut={};save();settings('Öğretici yeniden açıldı. Sonraki maçta göreceksin.')});go('vibT',()=>{meta.vib=meta.vib===0?1:0;save();if(meta.vib)vib(30);settings()});
  go('rs',()=>{const b=document.getElementById('rs');if(!b.dataset.sure){b.dataset.sure=1;b.querySelector('small').textContent='Emin misin? Tekrar dokun.';return}meta={ep:0,runs:0,best:0,own:{normal:1,sbal:1,b0:1,arms:1},hist:[],boot:'b0',cele:'arms'};save();clearRun();title('İlerleme sıfırlandı.')});
 }
+function menuScene(r){const el=document.getElementById('st3');if(!el)return;const e=init3D();if(!e)return;
+ const doit=()=>{if(!el.isConnected)return;if(E.locker)E.locker.visible=false;E.wall.forEach(w=>w.visible=false);E.arc.visible=false;E.land.visible=false;E.org.visible=false;E.ret.visible=false;E.ball.position.set(.35,.11,11.55);
+  const k=r?CLUB(r.lid,r.club).k:[0xf2f2f2,0x1b1e22,0xf2f2f2];
+  setKit(E.PA,{shirt:k[0],shorts:k[1],socks:k[2],skin:r?r.skin:SKINS[2],hair:r?r.hair:HAIRS[0],num:r?r.num:10,name:r?(r.last||'').toLocaleUpperCase('tr'):'',beard:r?r.beard||0:1,hs:r?r.hs||0:0});
+  E.player.position.set(0,0,12);E.player.rotation.set(0,Math.PI+.35,0);play(E.PA,'idle',{fade:0,restart:true});E.spin=false;E.pv=null;
+  E.mo=true;E.moT=0;E.cam.set(-2.2,1.6,5);E.look.set(.4,.5,12);E.camera.position.copy(E.cam);E.lk=E.look.clone();E.fov=34;E.camera.fov=34;E.camera.updateProjectionMatrix();mount(el)};
+ if(E.ready)doit();else E.loading.then(doit)}
 function crestLogo(){return `<svg class="tm-crest" viewBox="0 0 120 140" aria-hidden="true"><defs><linearGradient id="cg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".45" stop-color="#d9a333"/><stop offset="1" stop-color="#7a5210"/></linearGradient><linearGradient id="cg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3442"/><stop offset="1" stop-color="#0d1218"/></linearGradient><radialGradient id="bl" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#d6dbe0"/><stop offset="1" stop-color="#8c949c"/></radialGradient></defs>
  <path d="M60 4l50 16v38c0 36-22 62-50 78C32 120 10 94 10 58V20z" fill="url(#cg1)"/><path d="M60 14l40 13v31c0 30-18 52-40 66C38 110 20 88 20 58V27z" fill="url(#cg2)"/>
  <path d="M48 20h24v102l-12 8-12-8z" fill="#b3141f"/><path d="M53 20h14v107l-7 4-7-4z" fill="#1a0f12" opacity=".55"/>
@@ -6677,7 +6721,7 @@ function licenseView(no){const D=draft;const L=LG(D.s);const pos=POS.find(p=>p.i
  d.querySelector('#lcgo').onclick=()=>{d.remove();if(E&&E.locker)E.locker.visible=false;newRun()}}
 function previewMount(el,after){
  const e=init3D();if(!e){el.innerHTML+='<p class="hm" style="font-size:16px">3D yüklenemedi</p>';return}
- const doit=()=>{if(!el.isConnected)return;if(E.locker)E.locker.visible=false;
+ const doit=()=>{if(!el.isConnected)return;E.mo=false;if(E.locker)E.locker.visible=false;
   E.wall.forEach(w=>w.visible=false);E.arc.visible=false;E.land.visible=false;E.org.visible=false;E.ret.visible=false;E.ball.position.set(0,-5,0);
   E.player.position.set(0,0,12);E.player.rotation.set(0,Math.PI,0);play(E.PA,'idle',{fade:0,restart:true});
   E.cam.set(0,1.35,8.6);E.look.set(0,1.05,12);E.camera.position.copy(E.cam);E.lk=E.look.clone();E.fov=40;E.camera.fov=40;E.camera.updateProjectionMatrix();E.spin=true;
