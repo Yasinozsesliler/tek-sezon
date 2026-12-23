@@ -49,12 +49,28 @@ items=call('GET',f'/reviewSubmissions/{sid}/items').get('data',[])
 print('items before',len(items))
 if not any((i.get('relationships',{}).get('appStoreVersion',{}).get('data') or {}).get('id')==vid for i in items):
     call('POST','/reviewSubmissionItems',{'data':{'type':'reviewSubmissionItems','relationships':{'reviewSubmission':{'data':{'type':'reviewSubmissions','id':sid}},'appStoreVersion':{'data':{'type':'appStoreVersions','id':vid}}}}})
-# 5) satın almalar
-iaps=call('GET',f'/apps/{aid}/inAppPurchasesV2',params={'limit':50})['data']
-for x in iaps:
-    if x['attributes'].get('state')=='READY_TO_SUBMIT':
-        r=call('POST','/inAppPurchaseSubmissions',{'data':{'type':'inAppPurchaseSubmissions','relationships':{'inAppPurchaseV2':{'data':{'type':'inAppPurchases','id':x['id']}}}}})
-        print('iap submit',x['attributes']['productId'],'ok' if r.get('data') else 'see above')
+# 5) satın almalar: yeni IAP sürümü (yerelleştirmeleri kopyala) ve aynı incelemeye ekle
+import json
+for x in call('GET',f'/apps/{aid}/inAppPurchasesV2',params={'limit':50})['data']:
+    if x['attributes'].get('state')!='READY_TO_SUBMIT':continue
+    pid=x['attributes']['productId'];vs=call('GET',f"/v2/inAppPurchases/{x['id']}/versions").get('data',[])
+    draft=[v for v in vs if v['attributes'].get('state') in ('PREPARE_FOR_SUBMISSION','READY_FOR_REVIEW')]
+    if draft: ivid=draft[0]['id']
+    else:
+        old=sorted(vs,key=lambda v:v['attributes'].get('version') or 0)[-1] if vs else None
+        r=call('POST','/v1/inAppPurchaseVersions',{'data':{'type':'inAppPurchaseVersions','relationships':{'inAppPurchase':{'data':{'type':'inAppPurchases','id':x['id']}}}}})
+        ivid=r.get('data',{}).get('id');print('iap version',pid,ivid)
+        if not ivid: continue
+        have={l['attributes']['locale'] for l in call('GET',f'/v1/inAppPurchaseVersions/{ivid}/localizations').get('data',[])}
+        if old:
+            for l in call('GET',f"/v1/inAppPurchaseVersions/{old['id']}/localizations").get('data',[]):
+                a=l['attributes']
+                if a['locale'] in have: continue
+                r=call('POST','/v2/inAppPurchaseLocalizations',{'data':{'type':'inAppPurchaseLocalizations','attributes':{'locale':a['locale'],'name':a.get('name'),'description':a.get('description')},'relationships':{'version':{'data':{'type':'inAppPurchaseVersions','id':ivid}}}}})
+                print(' loc',a['locale'],'ok' if r.get('data') else 'err')
+    r=call('POST','/reviewSubmissionItems',{'data':{'type':'reviewSubmissionItems','relationships':{'reviewSubmission':{'data':{'type':'reviewSubmissions','id':sid}},'inAppPurchaseVersion':{'data':{'type':'inAppPurchaseVersions','id':ivid}}}}})
+    print('iap item',pid,'ok' if r.get('data') else 'err')
+print('items now',len(call('GET',f'/reviewSubmissions/{sid}/items').get('data',[])))
 r=call('PATCH',f'/reviewSubmissions/{sid}',{'data':{'type':'reviewSubmissions','id':sid,'attributes':{'submitted':True}}})
 print('submitted',r.get('data',{}).get('attributes',{}).get('state'))
 time.sleep(10)
