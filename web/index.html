@@ -845,6 +845,11 @@ html:has(.tm),html:has(.tm) body{overflow:hidden;height:100%}
 .newsr{background:rgba(255,255,255,.05);border-left:3px solid var(--red);border-radius:8px;padding:8px 10px;font-size:14px;display:grid}
 .ph-t{font-size:13px}.ph-link{background:var(--acc);color:#1d1a05;font-weight:800}
 /* 3D stage */
+.tq{position:absolute;left:8px;right:96px;bottom:14px;z-index:7;display:flex;gap:5px;justify-content:flex-start;flex-wrap:wrap;pointer-events:auto}
+.tq-b{display:flex;align-items:center;gap:5px;background:rgba(8,14,22,.78);color:#fff;border:1.5px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 9px;font:700 12px 'Barlow Condensed',Barlow,sans-serif;letter-spacing:.4px;text-transform:uppercase;backdrop-filter:blur(4px)}
+.tq-b i{font-style:normal;font-size:14px}.tq-b em{font-style:normal;font-size:10px;background:#ffd23f;color:#141a22;border-radius:6px;padding:1px 5px;margin-left:2px}
+.tq-b.on{background:#ffd23f;color:#141a22;border-color:#ffd23f}.tq-b.on em{background:#141a22;color:#ffd23f}
+.hfw{position:absolute;left:8px;top:46px;z-index:5;pointer-events:none}.hf{display:inline-flex;flex-direction:column;background:rgba(8,14,22,.78);border-radius:10px;padding:4px 10px;font:800 14px 'Barlow Condensed',Barlow,sans-serif;letter-spacing:.5px}.hf small{font:600 10px Barlow,sans-serif;opacity:.85;letter-spacing:0}.hf.hot{color:#ffb03a;box-shadow:0 0 0 1.5px rgba(255,176,58,.6)}.hf.cold{color:#8fc3ff;box-shadow:0 0 0 1.5px rgba(143,195,255,.5)}
 .jx-fl{position:absolute;inset:0;pointer-events:none;z-index:1;opacity:1;transition:opacity 320ms ease-out;mix-blend-mode:screen}
 .st3{position:relative;border-radius:14px;overflow:hidden;background:#0a1622;touch-action:none;user-select:none;-webkit-user-select:none;min-height:200px}
 .st3 canvas{display:block;width:100%;cursor:crosshair}
@@ -4201,7 +4206,28 @@ const I18N=(()=>{
 "PREMIUM": "PREMIUM",
 "2. KARİYER SLOTU": "2ND CAREER SLOT",
 "Premium: iki kariyeri aynı anda sürdür": "Premium: run two careers at once",
-"KARİYER {0} AKTİF": "CAREER {0} ACTIVE"
+"KARİYER {0} AKTİF": "CAREER {0} ACTIVE",
+"Normal": "Normal",
+"Trivela": "Trivela",
+"Knuckleball": "Knuckleball",
+"Panenka": "Panenka",
+"Dış ayakla ters falso. Kaleci geç tepki verir.": "Outside-of-the-boot reverse curl. The keeper reacts late.",
+"Dönmeyen, havada oynayan top. Kalecinin uzanması kısalır.": "No spin, the ball dances in the air. The keeper's reach shrinks.",
+"Ortaya yavaş aşırtma. Kaleci yatarsa kesin gol.": "A slow chip down the middle. If the keeper dives, it's a sure goal.",
+"1 DENEME": "1 TRY",
+"Özel vuruşlar Premium'da. Bugünkü deneme hakkını kullandın.": "Special shots are Premium. You've used today's free try.",
+"Nişan daha sabit": "Steadier aim",
+"Nişan titriyor": "Shaky aim",
+"BASKI": "PRESSURE",
+"SERİ": "STREAK",
+"🔥 Formdasın! Nişan daha sabit.": "🔥 You're on fire! Your aim is steadier.",
+"😤 Baskı altındasın. Sakin kal, bir gol her şeyi değiştirir.": "😤 You're under pressure. Stay calm, one goal changes everything.",
+"golü!": "goal!",
+"Özel vuruşlar: Trivela, Knuckleball, Panenka": "Special shots: Trivela, Knuckleball, Panenka",
+"Günde 1 deneme": "1 try a day",
+"Sınırsız": "Unlimited",
+"Özel vuruşları sınırsız kullan": "Use special shots without limits",
+"Trivela, Knuckleball ve Panenka her pozisyonda senin. Günlük deneme sınırı yok.": "Trivela, Knuckleball and Panenka in every chance. No daily try limit."
 };
  const get=()=>{try{const s=localStorage.getItem('ts_lang');if(s==='tr'||s==='en')return s}catch(e){}return /^tr/i.test(navigator.language||'tr')?'tr':'en'};
  const L=get();
@@ -4838,7 +4864,7 @@ function hud(top,right,msg,sub,col){
  if(right!=null){const hr=q('#hR');hr.innerHTML=S&&S.mode==='match'?'':`<span class="sb"><em class="sb-g">${esc(right.toLocaleUpperCase('tr'))}</em></span>`}
  const m=q('#hM');m.innerHTML=msg?`<span style="color:${col||'#ffd23f'}">${esc(msg)}</span>${sub?`<small>${esc(sub)}</small>`:''}`:'';
 }
-function stageHTML(extra){return `<div class="st3" id="st3"><div class="hud"><div class="ht"><span id="hL"></span><span id="hR"></span></div><div class="tbar" id="tb"><i></i></div><div class="hcap" id="hc"></div><div class="hm" id="hM"></div><div class="hb"><span></span><button class="kick" id="kb"><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M4 8h9l2 7 13 3.5c3 .8 3 5 0 5H4z" fill="#fff"/><path d="M6 23.5v2.5M11 23.5v2.5M16 23.5v2.5M21 23.5v2.5" stroke="#fff" stroke-width="2"/><circle cx="32" cy="8" r="6" fill="#fff"/><path d="M32 4.6l2.6 1.9-1 3h-3.2l-1-3z" fill="#e0472f"/></svg><span id="kbt">VUR</span></button></div></div><div class="pbar" id="pb"><i></i><span class="pb-l">ZAMANLAMA<b>YEŞİL BÖLGEDE<br>VUR</b></span><span class="pb-p">PERFECT</span></div></div><p class="rehber"><b>💡 REHBER:</b> <small id="hH"></small></p>${extra||''}`}
+function stageHTML(extra){return `<div class="st3" id="st3"><div class="tq" id="tq" hidden></div><div class="hfw" id="hF"></div><div class="hud"><div class="ht"><span id="hL"></span><span id="hR"></span></div><div class="tbar" id="tb"><i></i></div><div class="hcap" id="hc"></div><div class="hm" id="hM"></div><div class="hb"><span></span><button class="kick" id="kb"><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M4 8h9l2 7 13 3.5c3 .8 3 5 0 5H4z" fill="#fff"/><path d="M6 23.5v2.5M11 23.5v2.5M16 23.5v2.5M21 23.5v2.5" stroke="#fff" stroke-width="2"/><circle cx="32" cy="8" r="6" fill="#fff"/><path d="M32 4.6l2.6 1.9-1 3h-3.2l-1-3z" fill="#e0472f"/></svg><span id="kbt">VUR</span></button></div></div><div class="pbar" id="pb"><i></i><span class="pb-l">ZAMANLAMA<b>YEŞİL BÖLGEDE<br>VUR</b></span><span class="pb-p">PERFECT</span></div></div><p class="rehber"><b>💡 REHBER:</b> <small id="hH"></small></p>${extra||''}`}
 /* ---- models & animation ---- */
 const CLIPS={run:'jog_forward',idle:'offensive_idle',sl:'jog_strafe_left',sr:'jog_strafe_right',strike:'strike_foward_jog',scissor:'scissor_kick',head:'header_soccerball',pen:'soccer_penalty_kick',gkIdle:'goalkeeper_idle',diveR:'goalkeeper_diving_save',diveL:'goalkeeper_diving_save_2',catch:'goalkeeper_catch_2'};
 const KEEPROOT={pen:1};
@@ -4902,7 +4928,7 @@ function startSession(opt){
   app.innerHTML=`<h2>Stadyum hazırlanıyor…</h2><p class="lead">Oyuncu modelleri ve animasyonlar yükleniyor: <b id="ldp">${Math.round(E.prog*100)}%</b></p>`;
   E.loading.then(()=>startSession(opt));return;
  }
- closePhone();S=Object.assign({i:0,goals:0,res:[]},opt);
+ closePhone();S=Object.assign({i:0,goals:0,res:[],form:{hot:0,cold:0}},opt);
  applyKits(opt.opp,opt.kits);
  app.innerHTML=opt.head+stageHTML(opt.foot);
  const st=document.getElementById('st3');
@@ -5094,15 +5120,16 @@ function kick(){
   const kx=E.keeper.position.x;
   let tx=far*F(2,3.1);if(Math.abs(kx-tx)<1)tx=-tx;
   let ty=HEADT[A.type]?F(.3,1):A.type==='uzak'?F(.4,1.9):ROLL[A.type]?F(.2,.8):F(.5,1.7);
-  A.e=e*.8*uMul('err',A.type);A.anim=anim;A.q=q;
+  A.e=e*.8*uMul('err',A.type)*formMul();A.anim=anim;A.q=q;
   A.spd=HEADT[A.type]?13+run.st.kafa/9:A.type==='uzak'?22+run.st.sut/6:ROLL[A.type]?17+run.st.sut/8:20+run.st.sut/6;
   E.ret.position.set(tx,HEADT[A.type]?.6:ROLL[A.type]?.5:1.1,.05);E.ret.visible=true;E.ret.material.color.set(0xffd23f);
   {const p=E.player.position;if(anim==='head')b.set(p.x,1.68,p.z-.12);else if(anim==='scissor')b.set(p.x,1.2,p.z-.15);else b.set(p.x+FOOT.x,.32,p.z+FOOT.z)}
-  A.phase='aimPick';A.t=0;A.aimT=3.5+uSum('aim')+lifeInfo().aim;E.wall.forEach(w=>{if(w.position.z>2&&w.position.z<E.player.position.z+1&&Math.abs(w.position.x-E.player.position.x)<4)w.visible=false});E.look.set(0,1.1,0);play(E.PA,'idle',{fade:.15});
+  A.phase='aimPick';A.t=0;A.aimT=(3.5+uSum('aim')+lifeInfo().aim)*(S.form&&S.form.hot>=2?1.15:S.form&&S.form.cold>=2?.88:1);E.wall.forEach(w=>{if(w.position.z>2&&w.position.z<E.player.position.z+1&&Math.abs(w.position.x-E.player.position.x)<4)w.visible=false});E.look.set(0,1.1,0);play(E.PA,'idle',{fade:.15});
   cap('NEREYE VURACAKSIN?','Kalede bir yere dokun ya da nişan alıp ŞUT');kbLabel('ŞUT');tbar(1);tutShow(A,'aim');
  }else{A.res='iska';A.phase='flightwait';A.t=0}
 }
 function shootPicked(A){
+ techApply(A);if(A.tri){const sx=Math.sign(E.ret.position.x)||1;A.ca=-sx*6.5}
  const r=E.ret.position;A.tx=r.x+gauss()*A.e*.7;A.ty=Math.max(.12,r.y+gauss()*A.e*.38);
  E.ret.visible=false;tbar(0);cap('');kbLabel('VUR');E.fov=52;
  play(E.PA,A.anim,{once:true,fade:.06,start:Math.max(0,TC[A.anim]-.09)});A.delay=.08;A.phase='windup';A.t=0;
@@ -5113,12 +5140,14 @@ function tbar(f){const e=document.getElementById('tb');if(!e)return;e.style.disp
 function aimFromPointer(e){const cv=E.renderer.domElement,r=cv.getBoundingClientRect();const v=new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);
  const rc=new THREE.Raycaster();rc.setFromCamera(v,E.camera);const pl=new THREE.Plane(new THREE.Vector3(0,0,1),-.05);const hit=new THREE.Vector3();if(rc.ray.intersectPlane(pl,hit)){E.ret.position.set(clamp(hit.x,-4.3,4.3),clamp(hit.y,.12,2.9),.05);return true}return false}
 function setShot(A){
- const s=run.st.duran;let e=(100-s)/55;if(has('frikikci'))e*=.7;
+ const s=run.st.duran;let e=(100-s)/55*formMul();if(has('frikikci'))e*=.7;A.e=e;techApply(A);e=A.e;
  A.tx=A.ax+gauss()*e*.55;A.ty=Math.max(.12,A.ay+gauss()*e*.35);
  A.spd=A.type==='frikik'?15+s/10:20+s/7;
  document.getElementById('pb').style.display='none';E.ret.visible=false;
  A.kicked=true;
- if(A.type==='penalti'){const wrong=Math.random()<(.38+(has('frikikci')?.15:0));const sides=[-2.6,0,2.6];const near=sides.reduce((a,b)=>Math.abs(b-A.tx)<Math.abs(a-A.tx)?b:a);A.dive=wrong?pick(sides.filter(x=>x!==near)):clamp(A.tx,-3.2,3.2)}
+ if(A.tri){A.ca=-(Math.sign(A.tx)||1)*6.5}
+ if(A.tech==='panenka'){A.pan=1;A.tx=clamp(A.ax*.25+gauss()*.2,-.8,.8);A.ty=1.25;A.spd=8.5;const stay=Math.random()<.22;A.dive=stay?A.tx:pick([-2.6,2.6])}
+ else if(A.type==='penalti'){const wrong=Math.random()<(.38+(has('frikikci')?.15:0));const sides=[-2.6,0,2.6];const near=sides.reduce((a,b)=>Math.abs(b-A.tx)<Math.abs(a-A.tx)?b:a);A.dive=wrong?pick(sides.filter(x=>x!==near)):clamp(A.tx,-3.2,3.2)}
  play(E.PA,'pen',{once:true,fade:.12});A.delay=TC.pen;A.phase='windup';A.t=0;
 }
 function launch(A){
@@ -5129,11 +5158,12 @@ function launch(A){
  const d=S.d;A.kd=clamp(.42-d/360,.12,.42)*(has('soguk')?1.3:1)*uProd('keeper');if(A.type==='penalti')A.kd=.08;if(A.type==='frikik')A.kd*=1.4;if(A.type==='uzak')A.kd*=.8;
  A.ks=4+d/16;A.kr=.62+d/185;
  if(A.type!=='penalti')A.dive=clamp(A.tx+gauss()*(.9-d/130),-3.3,3.3);
+ A.kd*=A.kdMul||1;A.kr*=A.krMul||1;if(A.pan){A.kd=.05;A.kr=.55}
 }
 const RES={gol:['GOL!','#ffd23f'],asist:['ASİST!','#6ee7a0'],kurtardi:['KURTARDI','#ff6b5e'],direk:['DİREK!','#ff6b5e'],aut:['AUT','#ff6b5e'],baraj:['BARAJA ÇARPTI','#ff6b5e'],iska:['ISKA','#ff6b5e'],kacti:['TOP KAÇTI','#ff6b5e'],temiz:['DEFANS UZAKLAŞTIRDI','#ff6b5e']};
 function endAttempt(A,r){
  A.res=r;if(r==='gol')recGoal();else if(!REC.keep)recDrop();A.phase='result';A.t=0;E.ts=1;E.bring.visible=false;
- jxResult(A,r);
+ jxResult(A,r);formNote(r);if((r==='gol')&&A.tech&&A.tech!=='normal'){const t=TECH.find(x=>x.id===A.tech);setTimeout(()=>toast('🎯 '+t.n+' golü!'),300);meta.techGoal=(meta.techGoal||0)+1}
  if(r==='gol'||r==='asist')celeStart(A,r);
  if(r!=='gol'&&r!=='asist')retryOffer(A);
  {const sn=r==='gol'||r==='asist'?'goal':r==='kurtardi'?'save':r==='direk'?'post':'ooh';SFX.play(sn);vib(sn==='goal'?[70,50,160]:sn==='post'?[30,30,30]:sn==='save'?35:0)}
@@ -5143,6 +5173,38 @@ function endAttempt(A,r){
  S.onResult&&S.onResult(A,r);
  const L=S.label(A);hud(L[0],L[1],m,S.resSub?S.resSub(A,r):'',c);
 }
+/* ==== özel vuruşlar (Premium; günde 1 bedava deneme) ==== */
+const TECH=[{id:'normal',n:'Normal',ic:'⚽',ok:()=>true},
+ {id:'trivela',n:'Trivela',ic:'↪',d:'Dış ayakla ters falso. Kaleci geç tepki verir.',ok:t=>!HEADT[t]&&t!=='rovasata'&&t!=='penalti'},
+ {id:'knuck',n:'Knuckleball',ic:'〰',d:'Dönmeyen, havada oynayan top. Kalecinin uzanması kısalır.',ok:t=>t==='uzak'||t==='frikik'},
+ {id:'panenka',n:'Panenka',ic:'🌙',d:'Ortaya yavaş aşırtma. Kaleci yatarsa kesin gol.',ok:t=>t==='penalti'}];
+function techFree(){return meta.techTry!==trDay()}
+function techOpen(id){return id==='normal'||MON.isPrem()||techFree()}
+function techUI(A){const el=E&&E.stage&&E.stage.querySelector('#tq');if(!el)return;
+ const ph=A&&(A.phase==='aimPick'||A.phase==='aimX'||A.phase==='aimY');const L=ph?TECH.filter(x=>x.ok(A.type)):[];
+ if(L.length<2||window.__bot){el.innerHTML='';el.hidden=true;return}
+ A.tech=A.tech||'normal';const P=MON.isPrem(),fr=techFree();
+ el.hidden=false;el.innerHTML=L.map(x=>`<button class="tq-b${A.tech===x.id?' on':''}${x.id!=='normal'&&!P?' pr':''}" data-tq="${x.id}"><i>${x.ic}</i>${esc(x.n)}${x.id!=='normal'&&!P?`<em>${fr?'1 DENEME':'👑'}</em>`:''}</button>`).join('');
+ el.querySelectorAll('[data-tq]').forEach(b=>b.onclick=e=>{e.stopPropagation();const id=b.dataset.tq;
+  if(!techOpen(id)){meta.techNag=1;save();toast('👑 Özel vuruşlar Premium\'da. Bugünkü deneme hakkını kullandın.');SFX.play('bad');return}
+  A.tech=id;SFX.play('click');const t=TECH.find(x=>x.id===id);if(t&&t.d)cap(t.n.toLocaleUpperCase('tr'),t.d);techUI(A)});
+ ['pointerdown','pointerup'].forEach(ev=>el.addEventListener(ev,e=>e.stopPropagation()))}
+function techApply(A){const t=A.tech||'normal';if(t==='normal')return;
+ if(!MON.isPrem()){if(!techFree()){A.tech='normal';return}meta.techTry=trDay();meta.techNag=1;save()}
+ meta.techUse=(meta.techUse||0)+1;
+ if(t==='trivela'){A.tri=1;A.kdMul=1.4;A.e=(A.e||0)*1.08}
+ if(t==='knuck'){A.knuck=7+Math.random()*3;A.kph=Math.random()*6;A.krMul=.8;A.e=(A.e||0)*1.12}}
+/* ==== maç içi form: seri ve baskı ==== */
+function formMul(){const f=S&&S.form;if(!f)return 1;let m=1;if(f.hot)m*=Math.pow(.84,Math.min(3,f.hot));if(f.cold)m*=1+.1*Math.min(3,f.cold);
+ if(S.mode==='match'&&S.i>=3&&run&&run.st&&run.st.fiz<55)m*=1.08;return m}
+function formHUD(){const el=E&&E.stage&&E.stage.querySelector('#hF');if(!el||!S)return;const f=S.form||{};
+ if(f.hot>=2)el.innerHTML=`<span class="hf hot">🔥 SERİ ×${f.hot}<small>Nişan daha sabit</small></span>`;
+ else if(f.cold>=2)el.innerHTML=`<span class="hf cold">😤 BASKI<small>Nişan titriyor</small></span>`;
+ else el.innerHTML=''}
+function formNote(r){if(!S)return;const f=S.form=S.form||{hot:0,cold:0};const ok=r==='gol'||r==='asist';
+ if(ok){f.hot++;f.cold=0;if(f.hot===2)setTimeout(()=>toast('🔥 Formdasın! Nişan daha sabit.'),600)}
+ else if(r!=='temiz'){f.cold++;f.hot=0;if(f.cold===2)setTimeout(()=>toast('😤 Baskı altındasın. Sakin kal, bir gol her şeyi değiştirir.'),600)}
+ formHUD()}
 /* ==== vuruş hissi: donma, kamera sarsıntısı, top izi, çim parçacıkları, file dalgası, ağır çekim, flaş ==== */
 const JX={trail:null,pts:[],dust:null,dv:null,dl:0,net:null};
 function jxInit(){if(JX.trail||!E)return;const sc=E.scene;
@@ -5190,6 +5252,7 @@ function physBall(A,dt){
  const b=E.ball.position,v=A.v;
  if(!A.roll)v.y-=GRAV*dt;
  if(A.ca&&!A.roll&&A.phase==='flight')v.x+=A.ca*dt;
+ if(A.knuck&&A.phase==='flight'){v.x+=Math.sin(A.t*17+A.kph)*A.knuck*dt;v.y+=Math.cos(A.t*13+A.kph)*A.knuck*.45*dt}
  b.addScaledVector(v,dt);
  if(b.y<.11){b.y=.11;if(v.y<0){v.y=-v.y*.55;if(v.y<.6)v.y=0;}v.x*=.985;v.z*=.985}
  E.ball.rotation.x-=v.z*dt*8;E.ball.rotation.z+=v.x*dt*8;
@@ -5197,6 +5260,7 @@ function physBall(A,dt){
 function step(dt){
  const A=S.A;if(!A)return;
  if(DRAW()&&A.phase!==A._lp){A._lp=A.phase;drawCap(A)}
+ if(A.phase!==A._tqp){A._tqp=A.phase;techUI(A);if(A.phase==='intro')formHUD()}
  if(A.paused)return;
  A.t+=dt;
  const P=E.player,K=E.keeper,b=E.ball.position,TA=E.TA;
@@ -5463,6 +5527,7 @@ function shell(content,tab){
 function home(msg){
  if(run&&run.resPend&&!S){run.resPend=0;saveRun();return endCareer('Maçta ağır sakatlandın. Doktorlar futbolu bırakman gerektiğini söyledi.',false,()=>{run.inj=Math.max(run.inj||0,3);st('fiz',-3);msgIn('Takım doktoru','Ameliyat başarılı geçti! 3 maç sonra sahadasın. Bu ikinci şansı iyi değerlendir.');saveRun();home('İkinci şans! Kariyerin devam ediyor.')})}
  if(run&&run._hatO&&!S){run._hatO=0;setTimeout(()=>premOffer('hat'),1200)}
+ else if(meta.techNag&&!S&&!MON.isPrem()){meta.techNag=0;save();setTimeout(()=>premOffer('tech'),1200)}
  saveRun();
  if(run.injDec&&!S)return surgeryView(msg);
  if(!S&&captainCheck())return;
@@ -6454,7 +6519,8 @@ const PTRIG={
  trophy:['Kupayı kaldırdın!','Bu anı Futbolpedia sayfana yaz. Premium ile kupaların ansiklopedide sergilensin.'],
  ep:['Efsane Puanı mı lazım?','Premium ile anında +500 EP: yeteneklerini ve senaryolarını hemen aç.'],
  welcome:['Tek Sezon Premium','Reklamsız oyna, +500 EP kazan ve kariyerin Futbolpedia\'da yazılsın.'],
- menu:['Tek Sezon Premium','Bir kere al, sonsuza kadar senin.']};
+ menu:['Tek Sezon Premium','Bir kere al, sonsuza kadar senin.'],
+ tech:['Özel vuruşları sınırsız kullan','Trivela, Knuckleball ve Panenka her pozisyonda senin. Günlük deneme sınırı yok.']};
 function premOffer(trig,back){if(MON.isPrem()||window.__bot||S||document.querySelector('.ng-pat,.gl-env,.sg'))return false;
  meta.po=meta.po||{n:{},last:0,day:'',dn:0};const P0=meta.po,now=Date.now(),day=new Date().toDateString();
  if(P0.day!==day){P0.day=day;P0.dn=0}
@@ -6490,7 +6556,7 @@ function premiumView(back,trig){const P=MON.isPrem();const has=typeof run!=='und
  ${snip}
  ${P?'':bundleCard()}
  <table class="pv-t"><thead><tr><th></th><th>Ücretsiz</th><th>👑 Premium</th></tr></thead><tbody>
- ${[['🔁','Kariyer kurtarma (ikinci şans)','İlk sefer','Her kariyerde 1'],['🎟','Tekrar Bileti','—','Her gün 1 bedava'],['🎬','Gol videosunu kaydet ve paylaş','—','✓'],['🚫','Geçiş reklamları','Var','Yok'],['⚡','Ödüllü reklam ödülleri','Reklam izle','Anında'],['🏋️','Haftalık antrenman hakkı',String(meta.own&&meta.own.hak?4:3),String((meta.own&&meta.own.hak?4:3)+1)],['💾','Aynı anda kariyer kaydı','1','2'],['✔️','Mavi tik + Kraliyet kramponu','—','✓'],['⭐','Efsane Puanı','—','+'+PREM_EP],['📖','Futbolpedia sayfan','—','✓']].map(([i,n,a,b])=>`<tr><td><i>${i}</i>${esc(n)}</td><td>${esc(a)}</td><td><b>${esc(b)}</b></td></tr>`).join('')}
+ ${[['🔁','Kariyer kurtarma (ikinci şans)','İlk sefer','Her kariyerde 1'],['🎯','Özel vuruşlar: Trivela, Knuckleball, Panenka','Günde 1 deneme','Sınırsız'],['🎟','Tekrar Bileti','—','Her gün 1 bedava'],['🎬','Gol videosunu kaydet ve paylaş','—','✓'],['🚫','Geçiş reklamları','Var','Yok'],['⚡','Ödüllü reklam ödülleri','Reklam izle','Anında'],['🏋️','Haftalık antrenman hakkı',String(meta.own&&meta.own.hak?4:3),String((meta.own&&meta.own.hak?4:3)+1)],['💾','Aynı anda kariyer kaydı','1','2'],['✔️','Mavi tik + Kraliyet kramponu','—','✓'],['⭐','Efsane Puanı','—','+'+PREM_EP],['📖','Futbolpedia sayfan','—','✓']].map(([i,n,a,b])=>`<tr><td><i>${i}</i>${esc(n)}</td><td>${esc(a)}</td><td><b>${esc(b)}</b></td></tr>`).join('')}
  </tbody></table>
  ${P?'<p class="pv-ok">👑 Premium aktif</p>':`<div class="pv-price"><span class="pv-tag">TEK SEFERLİK</span><b>${esc(MON.price())}</b><small>Abonelik yok · sonsuza kadar senin</small></div>
  <button class="pv-buy" id="pmBuy"><span>PREMIUM'U AL</span></button>`}
