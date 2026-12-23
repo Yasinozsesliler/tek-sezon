@@ -614,6 +614,10 @@ html:has(.tm),html:has(.tm) body{overflow:hidden;height:100%}
 .pc-fx.up{background:rgba(46,229,157,.15);color:#2ee59d}.pc-fx.dn{background:rgba(255,79,109,.15);color:#ff8a9c}
 .pc-n{text-align:center;color:#8a9aa8;font-size:13px;margin-top:14px}
 
+.pstrip{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:11px;width:100%;margin:12px 0 0;padding:11px 12px;border-radius:12px;background:linear-gradient(160deg,rgba(46,36,12,.95),rgba(20,17,10,.95));border:1px solid rgba(233,185,60,.45)}
+.pstrip-c{width:34px;height:34px;border-radius:9px;background:rgba(233,185,60,.16);display:grid;place-items:center}.pstrip-c svg{width:22px;height:22px}
+.pstrip b{display:block;font:700 14.5px Barlow;color:#ffd86b}.pstrip small{display:block;font:500 12px/1.3 Barlow;color:#cdbf98}.pstrip em{font:800 15px 'Barlow Condensed';font-style:normal;color:#fff;padding:6px 10px;border-radius:8px;background:#e9b93c;color:#1a1406}
+.hs-pr{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:20px;background:#e9b93c;color:#1a1406;font:800 12px 'Barlow Condensed';letter-spacing:.06em}.hs-pr svg{width:14px;height:14px}
 /* ---- Kariyer ana ekranı v4 ---- */
 .h4-hero{position:relative;margin:0 0 12px;border-radius:14px;overflow:hidden;background:#0b0f13;border:1px solid rgba(255,255,255,.07)}
 .h4-hero .st3{border-radius:0!important;min-height:220px;touch-action:pan-y}.h4-hero .st3 .camrot,.h4-hero .st3 .hud{display:none!important}
@@ -775,6 +779,7 @@ html:has(.tm),html:has(.tm) body{overflow:hidden;height:100%}
 .tv-scr{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:#0c1118}
 .tv-wall{position:absolute;inset:-10px;display:grid;grid-template-columns:repeat(6,1fr);gap:8px 6px;align-items:center;justify-items:center;padding:10px;background:linear-gradient(180deg,#f4f4f2,#dcdcd8);filter:blur(.6px)}
 .tv-wall span{opacity:.85}.tv-wall em{font:800 10px 'Barlow Condensed',sans-serif;font-style:normal;color:var(--ka);letter-spacing:.04em;white-space:nowrap}
+.tv-pl{position:absolute;left:50%;bottom:22%;height:84%;transform:translateX(-50%);filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
 .tv-desk{position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(180deg,#22272e,#0d1014);border-top:2px solid #3a3f46}
 .tv-desk i{position:absolute;bottom:58%;width:3px;height:26%;background:#111;transform:rotate(-12deg)}.tv-desk i::after{content:'';position:absolute;top:-8px;left:-4px;width:10px;height:12px;border-radius:5px;background:#2a2a2a}
 .tv-desk i:nth-child(1){left:40%}.tv-desk i:nth-child(2){left:50%;transform:rotate(4deg)}.tv-desk i:nth-child(3){left:59%;transform:rotate(14deg)}
@@ -5180,6 +5185,13 @@ function tick(now){
  if(!E.active){E.raf=0;return}
  const k=1-Math.exp(-6*Math.min(dt,.1));
  if(E_CROWD){E.cT=(E.cT||0)+dt;const hype=S&&S.A&&(S.A.res==='goal'||S.A.phase==='cele');if(E.cT>(hype?.16:.42)){E.cT=0;E.cF=!E.cF;E_CROWD[0].map=E.cF?E_CROWD[2]:E_CROWD[1]}}
+ if(S&&S.A&&E.player&&app.classList.contains('mmode')){/* dikey ekranda oyuncu ve iniş noktası kadrajdan çıkmasın */
+  const c=E.cam,l=E.look,dx=l.x-c.x,dz=l.z-c.z,dist=Math.hypot(dx,dz);
+  if(dist>.5){const al=Math.atan2(dx,dz),hf=Math.atan(Math.tan(E.camera.fov*Math.PI/360)*E.camera.aspect)*.7;
+   const pts=[E.player.position];if(E.land&&E.land.visible)pts.push(E.land.position);
+   const ds=pts.map(p=>{const d=Math.atan2(p.x-c.x,p.z-c.z)-al;return Math.atan2(Math.sin(d),Math.cos(d))}).filter(d=>Math.abs(d)<1.4);
+   if(ds.length){const lo=Math.min(...ds),hi=Math.max(...ds);let sh=0;if(hi-lo>2*hf)sh=(hi+lo)/2;else if(hi>hf)sh=hi-hf;else if(lo<-hf)sh=lo+hf;
+    if(sh){const an=al+sh;l.x=c.x+Math.sin(an)*dist;l.z=c.z+Math.cos(an)*dist}}}}
  {const A=S&&S.A,pp=!!(A&&(A.phase==='pp'||A.phase==='vk1'));if(pp!==E.ppOn){E.ppOn=pp;const cr=E.stage&&E.stage.querySelector('.camrot');if(cr)cr.classList.toggle('on',pp);if(!pp)E.yawDir=0}
   if(pp&&E.yawDir)E.yaw=clamp((E.yaw||0)+E.yawDir*dt*1.5,-1.35,1.35);else if(!pp&&E.yaw)E.yaw*=Math.exp(-5*dt);
   if(Math.abs(E.yaw||0)>.002){const pv=E.player.position,c=Math.cos(E.yaw),s=Math.sin(E.yaw);const rot=(v,o)=>{const x=v.x-pv.x,z=v.z-pv.z;o.set(pv.x+x*c+z*s,v.y,pv.z-x*s+z*c);return o};E._cr=E._cr||new THREE.Vector3();E._lr=E._lr||new THREE.Vector3();rot(E.cam,E._cr);rot(E.look,E._lr);E.camera.position.lerp(E._cr,k);E.lk=E.lk||E.look.clone();E.lk.lerp(E._lr,k);E.camera.lookAt(E.lk)}
@@ -5950,7 +5962,7 @@ function shell(content,tab){
  setView(`<div class="shell hs hs-${TAB}">
  <div class="hs-bg" aria-hidden="true"></div>
  <header class="hs-top">
-  <div class="hs-me">${jersey(k,run.num,44)}<div><b>${esc((run.first+' '+run.last).toLocaleUpperCase('tr'))}</b><small>${esc(run.posName.toLocaleUpperCase('tr'))} • ${run.age} YAŞ ${flag(run.nat,14)}</small><em>Ün seviyesi: ${run.fan} • ${kfmt(followers())} takipçi</em></div></div>
+  <div class="hs-me">${jersey(k,run.num,44)}<div><b>${esc((run.first+' '+run.last).toLocaleUpperCase('tr'))}</b><small>${esc(run.posName.toLocaleUpperCase('tr'))} • ${run.age} YAŞ ${flag(run.nat,14)}</small><em>Ün seviyesi: ${run.fan} • ${kfmt(followers())} takipçi</em>${MON.premOn()&&!MON.isPrem()?`<button class="hs-pr" data-pv="home">${CROWN}PREMIUM AL</button>`:''}</div></div>
   <div class="hs-cash"><div><b><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="17" rx="8" ry="3" fill="#c99420"/><ellipse cx="12" cy="13" rx="8" ry="3" fill="#e0a92b"/><ellipse cx="12" cy="9" rx="8" ry="3" fill="#ffd86b"/></svg>${money(run.cash)}</b><small>SEZON ${run.season} • HAFTA ${roundNo(run.week)} / ${ROUNDS}</small></div><i></i><div class="hs-lg">${crest(run.lid,run.club,30)}<small>${esc(L.n.toLocaleUpperCase('tr'))}</small></div></div>
  </header>
  <div class="content" id="cnt">${content}</div>
@@ -5975,6 +5987,7 @@ function home(msg){
  const _nm=movesNew();if(_nm.length)setTimeout(()=>mvModal(_nm),400);
  else if(run.season===1&&run.week===3&&!(meta.po&&meta.po.n&&meta.po.n.welcome))setTimeout(()=>premOffer('welcome'),700);
  else if(meta.rv&&meta.rv.p)setTimeout(rateTry,1500);
+ else if(run.week>3&&run.week%4===2&&run._pw!==run.season+':'+run.week&&!S){run._pw=run.season+':'+run.week;setTimeout(()=>premOffer('week'),1100)}
  run.lgs=run.lgs||[];if(!run.lgs.includes(run.lid))run.lgs.push(run.lid);meta.lgs=meta.lgs||[];if(!meta.lgs.includes(run.lid)){meta.lgs.push(run.lid);save()}
  const L=LG(run.lid);const opp=oppOf(run.lid,run.week,run.club);const pd=pending();
  const avgR=run.ratings.length?avg(run.ratings).toFixed(2):'—';
@@ -6010,6 +6023,7 @@ shell(`${passOn()||passClaimable()?passBadgeHTML():''}
  <div class="h4-seg" role="tablist"><button data-hv="w" class="${HV==='w'?'on':''}">Bu hafta</button><button data-hv="p" class="${HV==='p'?'on':''}">Oyuncu</button></div>
  ${HV==='w'?`
  <div class="h4-gg">${gauge('Moral',run.moral,'%'+run.moral,run.moral<40?'#e5534b':'#3fb27f')}${gauge('Hoca güveni',run.hoca,'%'+run.hoca,run.hoca<25?'#e5534b':'#d99a2b')}${gauge('Ün',run.fan,''+run.fan,'#c9b27a')}</div>
+ ${premStrip('home')}
  <h2 class="h4-h">BU HAFTA NE YAPACAKSIN <span class="slots">${Array.from({length:SL()},(_,i)=>`<i class="${i<run.slots?'':'u'}"></i>`).join('')}</span></h2>
  <div class="h4-acts">${acts.map(a=>`<button class="h4-a ${a.id==='train'&&!run.trained?'must':''}" data-a="${a.id}" ${run.slots<=0&&a.id!=='post'||(a.id==='out'&&run.cash<L.out)||(a.id==='post'&&run.posted)?'disabled':''}><span class="h4-ai">${AIC[a.ic||a.id]}</span><span><b>${esc(a.n)}</b><small>${esc(a.d)}</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></button>`).join('')}</div>
  ${run.news&&run.news[0]?`<button class="h4-np" id="h4np"><small>FUTBOL HAFTASI · ${esc(run.news[0].w)}</small><b>${esc(run.news[0].t)}</b><span>Tüm haberler ›</span></button>`:''}
@@ -7120,6 +7134,8 @@ function noAdsNudge(){if(MON.isPrem()||document.querySelector('.nan'))return;con
 function adBtn(id,txt){return `<button class="adb" id="${id}">${MON.isPrem()?(MON.premOn()?'👑':'🎁'):'📺'} ${MON.isPrem()?'':'Reklam izle: '}${txt}${!MON.isPrem()&&MON.premOn()?'<i class="adb-p">👑 Premium\'da reklamsız, anında</i>':''}</button>`}
 const CROWN=`<svg viewBox="0 0 64 48" aria-hidden="true"><defs><linearGradient id="cg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".5" stop-color="#f5c542"/><stop offset="1" stop-color="#b9831a"/></linearGradient></defs><path d="M6 40L2 10l16 12L32 2l14 20 16-12-4 30z" fill="url(#cg1)" stroke="#8a5d0e" stroke-width="1.5" stroke-linejoin="round"/><rect x="6" y="40" width="52" height="6" rx="2" fill="#d9a12c" stroke="#8a5d0e" stroke-width="1.2"/><circle cx="32" cy="24" r="4" fill="#e23b3b"/><circle cx="17" cy="28" r="3" fill="#3b82f6"/><circle cx="47" cy="28" r="3" fill="#22c55e"/></svg>`;
 const PTRIG={
+ week:['Kariyerin hızlanıyor','Premium ile reklamsız oyna, kötü bir sezonda kariyerini kurtar, özel vuruşları sınırsız kullan.'],
+ goal:['Bu golü kaybetme!','Premium ile gol videolarını kaydet, özel vuruşları sınırsız kullan, reklamsız devam et.'],
  motm:['Bu performans tarihe geçmeli!','Maçın adamı oldun. Futbolpedia sayfanda her ödül, her gol kalıcı olarak yazılsın.'],
  ads:['Reklam beklemekten sıkıldın mı?','Premium ile ödülleri tek dokunuşla al: tekrar dene, prim, ekstra antrenman.'],
  season:['Sezonun ansiklopediye işlendi','Kulübün, gollerin, sıran ve kupaların Futbolpedia sayfanda seni bekliyor.'],
@@ -7135,10 +7151,10 @@ const PTRIG={
  menu:['Tek Sezon Premium','Bir kere al, sonsuza kadar senin.'],
  ver:['Mavi tik zamanı ✔️','Artık tanınan bir futbolcusun. Premium ile Futbolgram ve Tribün hesabın doğrulansın.'],
  tech:['Özel vuruşları sınırsız kullan','Trivela, Knuckleball ve Panenka her pozisyonda senin. Günlük deneme sınırı yok.']};
-function premOffer(trig,back){if(MON.isPrem()||window.__bot||S||document.querySelector('.ng-pat,.gl-env,.sg'))return false;
+function premOffer(trig,back,force){if(MON.isPrem()||window.__bot||S||document.querySelector('.ng-pat,.gl-env,.sg'))return false;
  meta.po=meta.po||{n:{},last:0,day:'',dn:0};const P0=meta.po,now=Date.now(),day=new Date().toDateString();
  if(P0.day!==day){P0.day=day;P0.dn=0}
- if(now-P0.last<20*60e3||P0.dn>=3)return false;
+ if(!force&&(now-P0.last<10*60e3||P0.dn>=5))return false;
  P0.last=now;P0.dn++;P0.n[trig]=(P0.n[trig]||0)+1;save();
  const [h,p]=PTRIG[trig]||PTRIG.menu;
  const d=document.createElement('div');d.className='pof';d.setAttribute('role','dialog');
@@ -7148,6 +7164,12 @@ function premOffer(trig,back){if(MON.isPrem()||window.__bot||S||document.querySe
  document.body.appendChild(d);SFX.play('coin');
  const close=()=>d.remove();d.querySelector('.pof-x').onclick=close;d.querySelector('.pof-no').onclick=close;d.addEventListener('click',e=>{if(e.target===d)close()});
  d.querySelector('.pof-go').onclick=()=>{close();if(PH)closePhone();premiumView(back||(()=>home()),trig)};return true}
+const PSTR={home:[['Reklamsız oyna','Kariyer kurtarma, sınırsız özel vuruş, her gün 1 bilet'],['Kariyerin tek seferlik değil','Kötü sezonda ikinci şans · 2. kariyer slotu'],['Mavi tik ve gol videoları','Ünlü olunca hesabın doğrulansın, gollerini kaydet']],
+ fx:[['Golünü kaydet','Premium ile gol videoların galerinde'],['Reklamsız devam et','Maç sonu reklamları Premium ile yok'],['Panenka, trivela, knuckleball','Premium ile her pozisyonda sınırsız']]};
+function premStrip(ctx){try{if(!MON.premOn()||MON.isPrem())return '';const L=PSTR[ctx]||PSTR.home;const t=L[(run?run.week:0)%L.length];
+ return `<button class="pstrip" data-pv="${ctx}"><span class="pstrip-c">${CROWN}</span><span><b>${esc(t[0])}</b><small>${esc(t[1])}</small></span><em>${esc(MON.price()||'')}</em></button>`}catch(e){return ''}}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-pv]');if(!b)return;e.preventDefault();const c=b.dataset.pv;
+ if(c==='fx')premOffer('goal',null,true);else premiumView(()=>home(),c==='home'?'week':'menu')});
 function starterOn(){try{return MON.premOn()&&!MON.isPrem()&&!pst().prem&&meta.st&&Date.now()<meta.st.u}catch(e){return false}}
 function starterOpen(){if(!MON.premOn()||MON.isPrem()||pst().prem||window.__bot)return false;const now=Date.now();meta.st=meta.st||{n:0,u:0};
  if(meta.st.n===0||(meta.st.n===1&&now>meta.st.u+6*864e5)){meta.st.n++;meta.st.u=now+864e5;save();return true}return false}
@@ -7382,10 +7404,27 @@ function frontPage(c,a,img,out,rep){const me=run.first+' '+run.last,L=LG(run.lid
   <div class="fp-col">${gAv(rep,0,26)}<span><small>${esc(rep.toLocaleUpperCase('tr'))} YAZDI:</small><b>${col}</b></span></div>
   <div class="fp-bar">${bar}</div></div>
  <p class="fp-pg">1</p></article>`}
+/* Basın toplantısı için oyuncunun bel üstü, arka planı şeffaf fotoğrafı */
+function pressShot(){try{if(!E||!E.ready||!E.PA||window.__bot)return null;
+ const sc=E.scene,P=E.player,PA=E.PA,vis=sc.children.map(o=>o.visible),bg=sc.background,fog=sc.fog;
+ const pp=P.position.clone(),pr=P.rotation.y;
+ sc.children.forEach(o=>{if(o!==P&&!o.isLight)o.visible=false});sc.background=new THREE.Color(0xff00ff);sc.fog=null;
+ const k=CLUB(run.lid,run.club).k;setKit(PA,{shirt:k[0],shorts:k[1],socks:k[2],skin:run.skin,hair:run.hair,num:run.num,name:(run.last||'').toLocaleUpperCase('tr'),beard:run.beard||0,hs:run.hs||0});
+ P.position.set(0,0,12);P.rotation.set(0,Math.PI,0);play(PA,'idle',{fade:0,restart:true,start:.4});PA.mixer.update(.001);headUp();P.updateMatrixWorld(true);
+ const R0=E.renderer,sz=new THREE.Vector2();R0.getSize(sz);const cp=E.camera.position.clone(),cq=E.camera.quaternion.clone(),f0=E.camera.fov,a0=E.camera.aspect;
+ const vo=E.camera.view&&E.camera.view.enabled?Object.assign({},E.camera.view):null;E.camera.clearViewOffset();
+ const W=360,H=420;R0.setSize(W,H,false);E.camera.aspect=W/H;E.camera.fov=30;E.camera.position.set(0,1.5,12-2.15);E.camera.lookAt(0,1.37,12);E.camera.updateProjectionMatrix();
+ R0.render(sc,E.camera);
+ const cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');g.drawImage(R0.domElement,0,0,W,H);
+ const id=g.getImageData(0,0,W,H),d=id.data;for(let i=0;i<d.length;i+=4){const r=d[i],gg=d[i+1],b=d[i+2];const m=Math.min(r,b)-gg;if(m>60){const a=clamp(1-(m-60)/120,0,1);d[i+3]=Math.round(a*255);if(a<1){d[i]=Math.min(r,gg+40);d[i+2]=Math.min(b,gg+40)}}}
+ g.putImageData(id,0,0);const url=cv.toDataURL('image/png');
+ sc.children.forEach((o,i)=>o.visible=vis[i]);sc.background=bg;sc.fog=fog;P.position.copy(pp);P.rotation.y=pr;
+ R0.setSize(sz.x,sz.y,false);E.camera.position.copy(cp);E.camera.quaternion.copy(cq);E.camera.fov=f0;E.camera.aspect=a0;if(vo)E.camera.setViewOffset(vo.fullWidth,vo.fullHeight,vo.offsetX,vo.offsetY,vo.width,vo.height);E.camera.updateProjectionMatrix();
+ return url}catch(e){return null}}
 function pressConf(c,done){const Q=pressQ(c);if(!Q)return done();const out=pick(PRESS_OUT),rep=pick(REPN);
  const kk=(CLUB(run.lid,run.club)||{k:[0x1c7ed6,0xffffff]}).k,ka=hex(kk[0]);
  const wall=Array.from({length:24},(_,i)=>`<span>${i%2?crest(run.lid,run.club,26):`<em>${esc(run.club.toLocaleUpperCase('tr'))}</em>`}</span>`).join('');
- setView(`<div class="tv"><div class="tv-scr" style="--ka:${ka}"><div class="tv-wall">${wall}</div><div class="tv-desk"><i></i><i></i><i></i></div>
+ setView(`<div class="tv"><div class="tv-scr" style="--ka:${ka}"><div class="tv-wall">${wall}</div>${(()=>{const u=pressShot();return u?`<img class="tv-pl" src="${u}" alt="">`:''})()}<div class="tv-desk"><i></i><i></i><i></i></div>
   <div class="tv-bug"><b>CANLI</b><span>${esc(out)}</span></div>
   <div class="tv-l3"><b>${esc((run.first+' '+run.last).toLocaleUpperCase('tr'))}</b><span>${esc(run.club)} ${c.us}-${c.them} ${esc(run.opp)} · maç sonu açıklamaları</span></div></div>
  <div class="tv-q"><small>${esc(rep)}, ${esc(out)}</small><p>${esc(Q.q)}</p></div>
@@ -7950,6 +7989,7 @@ function endMatch(){
  <div class="fx-ef2">${ef.map(([n,v,ic,m])=>`<div class="${v>0?'up':v<0?'dn':''}"><span class="fe-i fe-${ic}">${{brief:SIC2.h,home:SIC2.m,cam:'<svg viewBox="0 0 20 20"><rect x="2" y="5" width="16" height="12" rx="2.5" fill="#ffd23f"/><circle cx="10" cy="11" r="3.2" fill="#3a2a06"/><rect x="7" y="2.5" width="6" height="3" rx="1" fill="#ffd23f"/></svg>',bank:'<svg viewBox="0 0 20 20"><path d="M10 2l8 4v2H2V6z" fill="#3b9cff"/><path d="M4 9h2v6H4zM9 9h2v6H9zM14 9h2v6h-2zM2 16h16v2H2z" fill="#3b9cff"/></svg>'}[ic]||''}</span><span><small>${n.toLocaleUpperCase('tr')}</small><b>${v>0?'+':''}${m?money(v):v}</b></span></div>`).join('')}</div>
   ${notes.filter(n=>!/maaş/.test(n)).map(n=>`<p class="fx-warn">⚠ ${esc(n)}</p>`).join('')}
  ${adBtn('adx2',`maç primi +${money(_bon)}`)}
+ ${premStrip('fx')}
  ${nx?`<section class="card fx-nx"><h3>SIRADAKİ MAÇ</h3><div class="fx-nx-v">${crest(run.lid,run.club,30)}<b>VS</b>${crest(run.lid,nx,30)}<span>${esc(nx)}</span></div>${stakes(nx)}</section>`:''}
  <button class="fx-go" id="go">DEVAM ET <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l12 8-12 8z" fill="currentColor"/></svg></button>
  <section class="fx-tb"><div class="fx-th"><h3>${trophySVG('cup',1)} PUAN DURUMU</h3><small>${flag(L.c,16)} ${esc(L.n.toLocaleUpperCase('tr'))} • HAFTA ${roundNo(Math.max(0,run.week-1))}</small></div><div class="ht-h fx-c"><span>SIRA</span><span>KULÜP</span><span>O</span><span>AV</span><span>P</span></div>${near.map(o=>`<div class="ht-r fx-c ${o.r.n===run.club?'me':''}"><span>${o.r.n===run.club?'★ ':''}${o.i+1}</span><span>${crest(run.lid,o.r.n,20)} ${esc(o.r.n)}</span><span>${o.r.p}</span><span>${o.r.gf-o.r.ga>0?'+':''}${o.r.gf-o.r.ga}</span><b>${o.r.pts}</b></div>`).join('')}</section>
