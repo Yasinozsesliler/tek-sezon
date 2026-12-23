@@ -1,4 +1,4 @@
-Tek kariyer. Tek şans. Geri dönüş yok.
+Amatör Lig'den Avrupa devlerine uzanan bir futbolcu kariyeri oyunu. Tek kariyer. Tek şans. Geri dönüş yok.
 
 Kendi futbolcunu yarat, Amatör Lig'de ilk maçına çık ve kariyerini Avrupa'nın büyük liglerine kadar taşı. Her maçta kritik anları 3D sahada kendin oynarsın: vole, kafa, plase, frikik, penaltı, verkaç ve rövaşata. Bir anlık hata kariyerine mal olabilir; iyi bir maç ise menajerlerin telefonunu çaldırır.
 
@@ -25,6 +25,11 @@ HER KARİYER BİR HİKÂYE
 • Kontra atak, dar açı, dönen top, uzun taç... Her maç farklı pozisyonlar
 • Kariyer sonunda Efsane Puanı kazan; yeni senaryolar, yetenekler, kramponlar ve gol sevinçleri aç
 • Kupalar, bireysel ödüller ve Efsaneler Duvarı ile kariyerlerini müzende sergile
+
+HER GÜN YENİ MEYDAN OKUMA
+• Günlük Meydan Okuma: her gün yeni bir pozisyon, 3 yıldız topla, serini büyüt
+• Kupa Haftası: her hafta sonu 4 turluk eleme kupası, şampiyonlara ödül
+• Tekrar Bileti ile kaçan pozisyonu yeniden oyna
 
 SEZON 1 PASS
 • 50 seviyelik ödül yolu ve her gün yenilenen görevler

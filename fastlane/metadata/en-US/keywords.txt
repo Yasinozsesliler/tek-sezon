@@ -1,1 +1,1 @@
-football,soccer,career,player,striker,goal,league,manager,simulator,roguelike,penalty,free kick,cup
+striker,manager,league,cup,penalty,freekick,simulator,sports,superstar,club,transfer,rpg,offline

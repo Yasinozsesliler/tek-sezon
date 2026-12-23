@@ -3,4 +3,5 @@ Tek Sezon 1.3.0 geldi!
 • Günlük Meydan Okuma: her gün yeni bir pozisyon, 3 yıldız topla, serini büyüt.
 • Kupa Haftası: her hafta sonu 4 turluk eleme kupası. Şampiyonlara Tekrar Bileti!
 • Tekrar Bileti: kaçan pozisyonu yeniden oyna. Yeni oyunculara 3 bilet hediye, Premium sahiplerine her gün 1 bilet bedava.
+• Yenilenen grafikler: desenli formalar, sırt numaraları, gerçekçi çim ve stadyum ışıkları.
 • İyileştirmeler ve hata düzeltmeleri.

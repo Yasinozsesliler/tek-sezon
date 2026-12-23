@@ -3,4 +3,5 @@ Tek Sezon 1.3.0 is here!
 • Daily Challenge: a new chance every day. Collect 3 stars and grow your streak.
 • Cup Weekend: a 4-round knockout cup every weekend. Champions win Retry Tickets!
 • Retry Tickets: replay a missed chance. New players get 3 free tickets, Premium owners get 1 free ticket every day.
+• Upgraded graphics: patterned kits, shirt numbers, realistic grass and stadium lights.
 • Improvements and bug fixes.
