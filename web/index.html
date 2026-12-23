@@ -8012,6 +8012,34 @@ function gramStory(el,stories,i){
  clearTimeout(GR.st);GR.st=setTimeout(()=>{if(el.isConnected&&el.querySelector('.igstory'))nx()},3500);
 }
 
+/* ===== Firebase Analytics olayları (yalnızca telefonda; window.TS_FB native.js'den gelir, yoksa sessiz) ===== */
+function FA(n,p){try{const F=window.TS_FB;if(!F)return;const r=(typeof run!=='undefined'&&run)?run:null;
+ F.ev(n,Object.assign({prem:MON.isPrem()?1:0,season:r?(r.season||0):0,lvl:r?(LG(r.lid).lvl||0):0},p||{}))}catch(e){}}
+function FAU(){try{const F=window.TS_FB;if(!F)return;const r=(typeof run!=='undefined'&&run)?run:null;F.up('premium',MON.isPrem()?'yes':'no');F.up('lang',document.documentElement.lang||'tr');
+ F.up('careers',String(meta.runs||0));if(r){F.up('mode',String(r.mode||'classic'));F.up('league',String(r.lid||''))}}catch(e){}}
+(()=>{const W=(o,fn)=>{try{return typeof o==='function'?fn(o):o}catch(e){return o}};
+ newRun=W(newRun,o=>function(){const r=o.apply(this,arguments);FA('career_start',{mode:String((typeof run!=='undefined'&&run&&run.mode)||''),careers:meta.runs||0});if(!(meta.runs>0))FA('first_career_start',{});FAU();return r});
+ goMatch=W(goMatch,o=>function(){FA('match_start',{week:(run&&run.week)||0});return o.apply(this,arguments)});
+ endMatch=W(endMatch,o=>function(){let us=0,th=0;try{us=M.us;th=M.them}catch(e){}const r=o.apply(this,arguments);
+  try{const c=run&&run.cal&&run.cal[run.cal.length-1];const n=(meta.mplayed||0);FA('match_end',{res:us>th?'W':us<th?'L':'D',rating:c?c.rt:0,goals:c?(c.g||0):0});if([1,3,5,10,25,50,100].includes(n))FA('matches_'+n,{})}catch(e){}return r});
+ seasonEnd=W(seasonEnd,o=>function(){FA('season_end',{});FAU();return o.apply(this,arguments)});
+ endCareer=W(endCareer,o=>function(why,retired){FA('career_end',{why:String(why||'').slice(0,40),retired:retired?1:0});return o.apply(this,arguments)});
+ premiumView=W(premiumView,o=>function(back,trig){FA('paywall_view',{trig:String(trig||'menu')});return o.apply(this,arguments)});
+ passView=W(passView,o=>function(){FA('pass_view',{});return o.apply(this,arguments)});
+ tixShop=W(tixShop,o=>function(cb,why){FA('tix_shop_view',{why:String(why||'')});return o.apply(this,arguments)});
+ dlyPlay=W(dlyPlay,o=>function(){FA('daily_play',{});return o.apply(this,arguments)});
+ cupPlay=W(cupPlay,o=>function(){FA('cup_play',{});return o.apply(this,arguments)});
+ lmPlay=W(lmPlay,o=>function(){FA('legend_play',{});return o.apply(this,arguments)});
+ openPhone=W(openPhone,o=>function(app){FA('phone_open',{app:String(app||'home')});return o.apply(this,arguments)});
+ const M0=MON,wb=(k,sku)=>{const o=M0[k];if(typeof o!=='function')return;M0[k]=async function(){const id=sku||String(arguments[0]||'');FA('purchase_click',{sku:id});let r;
+  try{r=await o.apply(this,arguments)}catch(e){FA('purchase_result',{sku:id,ok:0,err:String((e&&(e.code||e.message))||'throw').slice(0,60)});throw e}
+  FA('purchase_result',{sku:id,ok:r?1:0});if(r){FA('purchase_ok',{sku:id});FAU()}return r}};
+ wb('buy','tek_sezon_premium');wb('buyProduct');wb('buyBundle','bundle');wb('buyTix');
+ const rw=M0.rewarded;M0.rewarded=async function(why){FA('ad_rewarded_req',{why:String(why||'')});const ok=await rw.apply(this,arguments);FA(ok?'ad_rewarded_done':'ad_rewarded_fail',{why:String(why||'')});return ok};
+ const it=M0.inter;M0.inter=async function(){const n0=meta.nInt||0;const r=await it.apply(this,arguments);if((meta.nInt||0)>n0)FA('ad_interstitial',{});return r};
+})();
+setTimeout(()=>{FAU();FA('app_open',{})},2500);
+
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#crbk,#crmn');if(t){keepDraft();if(t.id==='crbk')leagueJourney(draft&&draft.s);else title();return}if(e.target.closest&&e.target.closest('#tbm')){saveRun();S=null;title('Kariyerin kaydedildi.')}});window.__S=()=>S;window.__ev=s=>eval(s);
 title();
 }

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "52484539733",
+    "project_id": "tek-sezon",
+    "storage_bucket": "tek-sezon.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:52484539733:android:6824de9d103dcc84dddbdc",
+        "android_client_info": {
+          "package_name": "com.ozsstudio.teksezon"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDlx7vex9ba9Ak80a0YwlYHHGjB7kU6_r8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

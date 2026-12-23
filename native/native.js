@@ -11,6 +11,7 @@ import { AdMob } from "@capacitor-community/admob";
 import { Filesystem } from "@capacitor/filesystem";
 import { Share } from "@capacitor/share";
 import { Purchases, PURCHASES_ARE_COMPLETED_BY_TYPE, STOREKIT_VERSION } from "@revenuecat/purchases-capacitor";
+import { FirebaseAnalytics } from "@capacitor-firebase/analytics";
 
 const isNative = Capacitor.isNativePlatform();
 if (isNative) {
@@ -38,6 +39,13 @@ if (isNative) {
     record: (id) => (!rcReady ? undefined : plat === "ios" ? rcQuick(Purchases.recordPurchase({ productID: id })) : rcQuick(Purchases.syncPurchases())),
     /* Açılışta ve geri yüklemede: geçmiş satın almaları RevenueCat'e eşitler. */
     sync: () => (rcReady ? rcQuick(Purchases.syncPurchases()) : undefined),
+  };
+
+  /* Firebase Analytics: oyun window.TS_FB üzerinden olay gönderir; hatalar sessizce yutulur. */
+  window.TS_FB = {
+    ev: (name, params) => { try { FirebaseAnalytics.logEvent({ name, params: params || {} }).catch(() => {}); } catch (e) {} },
+    up: (key, value) => { try { FirebaseAnalytics.setUserProperty({ key, value: String(value) }).catch(() => {}); } catch (e) {} },
+    sc: (name) => { try { FirebaseAnalytics.setCurrentScreen({ screenName: String(name) }).catch(() => {}); } catch (e) {} },
   };
 
   /* Kayıt yedeği: localStorage'a yazılan oyun kayıtları Preferences'a da yazılır (iOS depolamayı temizlerse geri gelir). */
