@@ -5086,22 +5086,44 @@ function kitMat(C){
   diffuseColor.rgb=c;`);
  };return m;
 }
+function kitMat2(C,map){
+ const m=new THREE.MeshStandardMaterial({map,roughness:.8,metalness:0,skinning:true});
+ m.onBeforeCompile=sh=>{
+  sh.uniforms.cAlt={value:C.alt};sh.uniforms.uPat=C.u.pat;sh.uniforms.tNum={get value(){return C.u.tNum.value}};
+  sh.uniforms.cShirt={value:C.shirt};sh.uniforms.cShorts={value:C.shorts};sh.uniforms.cSocks={value:C.socks};sh.uniforms.cSkin={value:C.skin};sh.uniforms.cHair={value:C.hair};sh.uniforms.cBoots={value:C.boots};
+  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vB;').replace('#include <begin_vertex>','#include <begin_vertex>\nvB=position;');
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vB;uniform vec3 cShirt,cShorts,cSocks,cSkin,cHair,cBoots,cAlt;uniform float uPat;uniform sampler2D tNum;\nvec3 kitP(float u,float v,float ax){int p=int(uPat+.5);float a=0.;if(p==1)a=step(.5,fract(u*5.));else if(p==2)a=step(.5,fract(v*4.));else if(p==3)a=step(0.,vB.x);else if(p==4)a=1.-step(.13,abs(u-(1.-v)));else if(p==5)a=step(.88,fract(u*14.));else if(p==6){float vv=.72-abs(u-.5)*.9;a=1.-step(.07,abs(v-vv));}else if(p==7)a=step(.2,ax);return mix(cShirt,cAlt,a);}').replace('#include <map_fragment>',`#include <map_fragment>
+  {vec3 t=diffuseColor.rgb;float y=vB.y,ax=abs(vB.x);float lum=dot(t,vec3(.299,.587,.114));float mx=max(t.r,max(t.g,t.b)),mn=min(t.r,min(t.g,t.b));float sat=(mx-mn)/max(mx,.001);
+   float sh=clamp(lum/.62,.35,1.15);vec3 c=t;
+   bool cloth=sat<.2&&lum>.16;
+   if(y<.115&&lum<.12)c=cBoots*.6+t*.5;
+   else if(cloth&&y<.5)c=cSocks*sh;
+   else if(cloth&&y<.99&&y>.55)c=cShorts*sh;
+   else if(cloth&&y>=.99&&y<1.5){float u=(vB.x+.25)/.5,v=(y-1.)/.47;vec3 k=y>1.43&&ax<.12?cAlt*.9:kitP(u,v,ax);
+     vec2 nu=vec2(.5-vB.x/.30,(y-1.07)/.30);if(vB.z<-.06&&nu.x>0.&&nu.x<1.&&nu.y>0.&&nu.y<1.){vec4 nt=texture2D(tNum,nu);float lc=dot(k,vec3(.299,.587,.114));vec3 nf=lc>.5?vec3(.06,.07,.1):vec3(1.);vec3 ns=lc>.5?vec3(1.):vec3(0.);k=mix(k,mix(ns,nf,smoothstep(.35,.65,nt.r)),nt.a);}
+     c=k*sh;}
+   else if(y>1.62&&lum<.2&&!(t.r>t.b*1.6&&lum>.12))c=cHair*clamp(lum/.05,.5,2.2);
+   else if(!cloth)c=cSkin*clamp(lum/.42,.55,1.35);
+   diffuseColor.rgb=c;}`);
+ };return m;
+}
 async function loadAssets(onp){
  const L=new THREE.GLTFLoader();
- const names=['dovuscu',...Object.values(CLIPS)];let done=0;const bufs={};
+ const names=['dovuscu',...Object.values(CLIPS)];const NEWP=1;let done=0;const bufs={};
  const res=await fetch('models.json');if(!res.ok)throw new Error('models.json '+res.status);
  const total=+res.headers.get('Content-Length')||1100000;const rd=res.body&&res.body.getReader?res.body.getReader():null;let txt;
  if(rd){const parts=[];let got=0;for(;;){const {done:dn,value}=await rd.read();if(dn)break;parts.push(value);got+=value.length;onp&&onp(Math.min(.99,got/total))}const all=new Uint8Array(got);let o=0;for(const p of parts){all.set(p,o);o+=p.length}txt=new TextDecoder().decode(all)}else txt=await res.text();
  const pack=JSON.parse(txt);onp&&onp(1);
+ if(NEWP&&pack.oyuncu)names.push('oyuncu');
  for(const n of names){if(!pack[n])throw new Error('eksik model: '+n);const bin=atob(pack[n]);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);bufs[n]=u.buffer;done++}
  const parse=b=>new Promise((res,rej)=>L.parse(b.slice(0),'',res,rej));
  const clips={};
  for(const k in CLIPS){const g=await parse(bufs[CLIPS[k]]);const c=g.animations[0];c.name=k;
-  if(!KEEPROOT[k])c.tracks.forEach(t=>{if(/Hips\.position$/.test(t.name)){const v=t.values,x0=v[0],z0=v[2];for(let i=0;i<v.length;i+=3){v[i]=x0;v[i+2]=z0}}});
+  const HS=bufs.oyuncu?.878:1;c.tracks.forEach(t=>{if(/Hips\.position$/.test(t.name)){const v=t.values;if(HS!==1)for(let i=0;i<v.length;i++)v[i]*=HS;if(!KEEPROOT[k]){const x0=v[0],z0=v[2];for(let i=0;i<v.length;i+=3){v[i]=x0;v[i+2]=z0}}}});
   clips[k]=c}
- const actor=async kit=>{const g=await parse(bufs.dovuscu);const o=g.scene;
+ const actor=async kit=>{const g=await parse(bufs.oyuncu||bufs.dovuscu);const o=g.scene;
   const C={shirt:new THREE.Color(),shorts:new THREE.Color(),socks:new THREE.Color(),skin:new THREE.Color(),hair:new THREE.Color(),boots:new THREE.Color(0x111111),alt:new THREE.Color(0xffffff),u:{pat:{value:0},tNum:{value:null},numCol:{value:new THREE.Color(0xffffff)},numN:null}};
-  o.traverse(m=>{if(m.isSkinnedMesh){m.material=kitMat(C);m.castShadow=true;m.frustumCulled=false}});
+  o.traverse(m=>{if(m.isSkinnedMesh){m.material=bufs.oyuncu?kitMat2(C,m.material.map):kitMat(C);m.castShadow=true;m.frustumCulled=false}});
   const mixer=new THREE.AnimationMixer(o);const A={o,mixer,acts:{},cur:null,C};setKit(A,kit);
   for(const k in clips)A.acts[k]=mixer.clipAction(clips[k]);return A};
  return {actor};
