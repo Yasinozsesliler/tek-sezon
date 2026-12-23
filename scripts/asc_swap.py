@@ -32,12 +32,6 @@ for l in call('GET',f'/appStoreVersions/{vid}/appStoreVersionLocalizations')['da
 # 4) build
 b=call('GET','/builds',params={'filter[app]':aid,'filter[version]':BUILD,'filter[preReleaseVersion.version]':NEWV})['data']
 bid=b[0]['id'];call('PATCH',f'/appStoreVersions/{vid}/relationships/build',{'data':{'type':'builds','id':bid}});print('build',BUILD,bid)
-# 5) satın almalar
-iaps=call('GET',f'/apps/{aid}/inAppPurchasesV2',params={'limit':50})['data']
-for x in iaps:
-    if x['attributes'].get('state')=='READY_TO_SUBMIT':
-        r=call('POST','/inAppPurchaseSubmissions',{'data':{'type':'inAppPurchaseSubmissions','relationships':{'inAppPurchaseV2':{'data':{'type':'inAppPurchases','id':x['id']}}}}})
-        print('iap submit',x['attributes']['productId'],'ok' if r.get('data') else 'see above')
 # 6) sürümü incelemeye gönder
 subs=call('GET','/reviewSubmissions',params={'filter[app]':aid,'filter[state]':'READY_FOR_REVIEW'}).get('data',[])
 sid=subs[0]['id'] if subs else call('POST','/reviewSubmissions',{'data':{'type':'reviewSubmissions','attributes':{'platform':'IOS'},'relationships':{'app':{'data':{'type':'apps','id':aid}}}}})['data']['id']
@@ -45,6 +39,12 @@ items=call('GET',f'/reviewSubmissions/{sid}/items').get('data',[])
 print('items before',len(items))
 if not any((i.get('relationships',{}).get('appStoreVersion',{}).get('data') or {}).get('id')==vid for i in items):
     call('POST','/reviewSubmissionItems',{'data':{'type':'reviewSubmissionItems','relationships':{'reviewSubmission':{'data':{'type':'reviewSubmissions','id':sid}},'appStoreVersion':{'data':{'type':'appStoreVersions','id':vid}}}}})
+# 5) satın almalar
+iaps=call('GET',f'/apps/{aid}/inAppPurchasesV2',params={'limit':50})['data']
+for x in iaps:
+    if x['attributes'].get('state')=='READY_TO_SUBMIT':
+        r=call('POST','/inAppPurchaseSubmissions',{'data':{'type':'inAppPurchaseSubmissions','relationships':{'inAppPurchaseV2':{'data':{'type':'inAppPurchases','id':x['id']}}}}})
+        print('iap submit',x['attributes']['productId'],'ok' if r.get('data') else 'see above')
 r=call('PATCH',f'/reviewSubmissions/{sid}',{'data':{'type':'reviewSubmissions','id':sid,'attributes':{'submitted':True}}})
 print('submitted',r.get('data',{}).get('attributes',{}).get('state'))
 time.sleep(10)
