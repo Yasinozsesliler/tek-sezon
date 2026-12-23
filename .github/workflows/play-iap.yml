@@ -9,7 +9,7 @@ on:
       task:
         description: "sync = ürünleri oluştur/güncelle ve etkinleştir; list = yalnızca listele"
         type: choice
-        options: [sync, list]
+        options: [sync, list, listing]
         default: sync
 
 jobs:
@@ -25,7 +25,7 @@ jobs:
         env:
           PLAY_SECRET: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
         run: |
-          pip install --quiet google-auth requests
+          pip install --quiet google-auth requests pillow
           printf '%s' "$PLAY_SECRET" > "$RUNNER_TEMP/play.json"
-          PLAY_JSON="$RUNNER_TEMP/play.json" python3 scripts/play_iap.py "${{ inputs.task }}"
+          if [ "${{ inputs.task }}" = "listing" ]; then python3 scripts/play-store.py && PLAY_JSON="$RUNNER_TEMP/play.json" python3 scripts/play_listing.py; else PLAY_JSON="$RUNNER_TEMP/play.json" python3 scripts/play_iap.py "${{ inputs.task }}"; fi
           rm -f "$RUNNER_TEMP/play.json"
