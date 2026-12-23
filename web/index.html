@@ -312,6 +312,7 @@ small{color:var(--dim)}
 .cx-o{all:unset;box-sizing:border-box;cursor:pointer;padding:10px 12px;border-radius:10px;background:rgba(40,52,68,.85);border:1px solid rgba(255,255,255,.16)}.cx-o b{display:block;font:700 16px Barlow,sans-serif}.cx-o small{display:block;color:#b8c1ca;font-size:12.5px;margin-top:2px}.cx-o.on{border:1.5px solid #e0b040;background:rgba(70,56,18,.85);box-shadow:0 0 12px rgba(224,176,64,.35)}.cx-o.on b{color:#ffe7a0}.cx-o:focus-visible{outline:2px solid #ffd23f}
 .cx-af small{display:block;color:#9aa4ad;font-size:12.5px;margin-bottom:6px}
 .cx-num{display:flex;align-items:center;gap:14px}.cx-num button{all:unset;cursor:pointer;width:34px;height:34px;border-radius:8px;display:grid;place-items:center;background:rgba(40,52,68,.85);border:1px solid rgba(255,255,255,.2);font-size:20px}.cx-num b{font:800 28px "Barlow Condensed",sans-serif;color:#ffd23f;min-width:2ch;text-align:center}
+.cx-lk>small{display:block;margin:4px 0 6px;color:#8a96a3;font:600 12px Barlow}.cx-lk .cx-chips{margin-bottom:10px}
 .cx-sw{display:flex;gap:8px;flex-wrap:wrap}.cx-sw .sw{width:30px;height:30px;border-radius:50%;border:2px solid rgba(255,255,255,.15)}.cx-sw .sw.on{border-color:#ffd23f;box-shadow:0 0 0 2px #0c1219,0 0 10px rgba(255,210,63,.6)}
 .cx-club{display:flex;align-items:center;gap:12px}.cx-club span{flex:1;min-width:0}.cx-club b{display:block;font:800 18px "Barlow Condensed",sans-serif}.cx-club small{color:#9aa4ad;font-size:13px}.cx-club button{all:unset;cursor:pointer;display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:rgba(40,52,68,.85);font:800 14px "Barlow Condensed",sans-serif;letter-spacing:.5px}.cx-club button svg{width:16px}
 .cx-go{all:unset;box-sizing:border-box;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:10px;padding:15px;border-radius:10px;font:800 22px "Barlow Condensed",sans-serif;letter-spacing:.6px;color:#2a1d04;background:linear-gradient(180deg,#ffe27a,#e9b93c 60%,#cf9a22);border:2px solid #ffefb0;box-shadow:0 0 22px rgba(233,185,60,.5)}.cx-go svg{width:20px}.cx-go:focus-visible{outline:2px solid #fff;outline-offset:2px}
@@ -5090,20 +5091,35 @@ function kitMat2(C,map){
  const m=new THREE.MeshStandardMaterial({map,roughness:.8,metalness:0,skinning:true});
  m.onBeforeCompile=sh=>{
   sh.uniforms.cAlt={value:C.alt};sh.uniforms.uPat=C.u.pat;sh.uniforms.tNum={get value(){return C.u.tNum.value}};
-  sh.uniforms.cShirt={value:C.shirt};sh.uniforms.cShorts={value:C.shorts};sh.uniforms.cSocks={value:C.socks};sh.uniforms.cSkin={value:C.skin};sh.uniforms.cHair={value:C.hair};sh.uniforms.cBoots={value:C.boots};
+  sh.uniforms.cShirt={value:C.shirt};sh.uniforms.cShorts={value:C.shorts};sh.uniforms.cSocks={value:C.socks};sh.uniforms.cSkin={value:C.skin};sh.uniforms.cHair={value:C.hair};sh.uniforms.cBoots={value:C.boots};sh.uniforms.uBeard=C.u.beard;sh.uniforms.uHs=C.u.hs;
   sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vB;').replace('#include <begin_vertex>','#include <begin_vertex>\nvB=position;');
-  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vB;uniform vec3 cShirt,cShorts,cSocks,cSkin,cHair,cBoots,cAlt;uniform float uPat;uniform sampler2D tNum;\nvec3 kitP(float u,float v,float ax){int p=int(uPat+.5);float a=0.;if(p==1)a=step(.5,fract(u*5.));else if(p==2)a=step(.5,fract(v*4.));else if(p==3)a=step(0.,vB.x);else if(p==4)a=1.-step(.13,abs(u-(1.-v)));else if(p==5)a=step(.88,fract(u*14.));else if(p==6){float vv=.72-abs(u-.5)*.9;a=1.-step(.07,abs(v-vv));}else if(p==7)a=step(.2,ax);return mix(cShirt,cAlt,a);}').replace('#include <map_fragment>',`#include <map_fragment>
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vB;uniform vec3 cShirt,cShorts,cSocks,cSkin,cHair,cBoots,cAlt;uniform float uPat,uBeard,uHs;uniform sampler2D tNum;\nvec3 kitP(float u,float v,float ax){int p=int(uPat+.5);float a=0.;if(p==1)a=step(.5,fract(u*5.));else if(p==2)a=step(.5,fract(v*4.));else if(p==3)a=step(0.,vB.x);else if(p==4)a=1.-step(.13,abs(u-(1.-v)));else if(p==5)a=step(.88,fract(u*14.));else if(p==6){float vv=.72-abs(u-.5)*.9;a=1.-step(.07,abs(v-vv));}else if(p==7)a=step(.2,ax);return mix(cShirt,cAlt,a);}').replace('#include <map_fragment>',`#include <map_fragment>
   {vec3 t=diffuseColor.rgb;float y=vB.y,ax=abs(vB.x);float lum=dot(t,vec3(.299,.587,.114));float mx=max(t.r,max(t.g,t.b)),mn=min(t.r,min(t.g,t.b));float sat=(mx-mn)/max(mx,.001);
    float sh=clamp(lum/.62,.35,1.15);vec3 c=t;
-   bool cloth=sat<.2&&lum>.16;
+   bool cloth=sat<.2&&lum>.16;vec3 hL=pow(cHair,vec3(2.2))*1.25;vec3 sL=pow(cSkin,vec3(2.2));
    if(y<.115&&lum<.12)c=cBoots*.6+t*.5;
    else if(cloth&&y<.5)c=cSocks*sh;
    else if(cloth&&y<.99&&y>.55)c=cShorts*sh;
    else if(cloth&&y>=.99&&y<1.5){float u=(vB.x+.25)/.5,v=(y-1.)/.47;vec3 k=y>1.43&&ax<.12?cAlt*.9:kitP(u,v,ax);
      vec2 nu=vec2(.5-vB.x/.30,(y-1.07)/.30);if(vB.z<-.06&&nu.x>0.&&nu.x<1.&&nu.y>0.&&nu.y<1.){vec4 nt=texture2D(tNum,nu);float lc=dot(k,vec3(.299,.587,.114));vec3 nf=lc>.5?vec3(.06,.07,.1):vec3(1.);vec3 ns=lc>.5?vec3(1.):vec3(0.);k=mix(k,mix(ns,nf,smoothstep(.35,.65,nt.r)),nt.a);}
      c=k*sh;}
-   else if(y>1.62&&lum<.2&&!(t.r>t.b*1.6&&lum>.12))c=cHair*clamp(lum/.05,.5,2.2);
-   else if(!cloth)c=cSkin*clamp(lum/.42,.55,1.35);
+   else if(y>1.62&&lum<.2&&!(t.r>t.b*1.6&&lum>.12)){if(uHs<.5)c=hL*clamp(lum/.05,.5,2.2);else{float n=fract(sin(dot(floor(vB*700.),vec3(12.9898,78.233,37.719)))*43758.5453);c=mix(sL*vec3(.9,.98,1.)*1.05,hL*.7,.62+.25*n);}}
+   else if(!cloth){c=t*sL/vec3(.644,.31,.227);
+    if(uBeard>.5&&y>1.49&&y<1.675&&vB.z>-.035&&ax<.092){int bs=int(uBeard+.5);float z=vB.z;
+     float jaw=smoothstep(1.525,1.54,y)*(1.-smoothstep(1.605,1.63,y))*smoothstep(-.04,-.005,z);
+     float neck=smoothstep(1.50,1.515,y)*(1.-smoothstep(1.535,1.545,y))*smoothstep(.0,.03,z);
+     float cheek=smoothstep(1.595,1.615,y)*(1.-smoothstep(1.645,1.67,y))*smoothstep(.045,.065,ax)*smoothstep(-.03,.0,z);
+     float my=1.612-ax*.35;float must=smoothstep(my-.006,my,y)*(1.-smoothstep(my+.011,my+.017,y))*(1.-smoothstep(.03,.045,ax))*smoothstep(.05,.07,z);
+     float chin=smoothstep(1.525,1.54,y)*(1.-smoothstep(1.582,1.596,y))*(1.-smoothstep(.022+.25*(y-1.53),.04+.25*(y-1.53),ax))*smoothstep(.02,.05,z);
+     float lips=smoothstep(1.589,1.594,y)*(1.-smoothstep(1.604,1.608,y))*(1.-smoothstep(.024,.03,ax))*smoothstep(.06,.075,z);
+     float m=0.,op=.85;
+     if(bs==1){m=max(jaw,max(neck,max(cheek*.7,must)));op=.38;}
+     else if(bs==2){m=max(jaw,must);op=.8;}
+     else if(bs==3){m=max(max(jaw,neck),max(cheek,must));op=.92;}
+     else if(bs==4){m=max(chin,must);op=.88;}
+     else if(bs==5){m=must;op=.9;}
+     m*=1.-lips;float n=fract(sin(dot(floor(vB*900.),vec3(12.9898,78.233,37.719)))*43758.5453);
+     c=mix(c,hL*(.6+.4*n)*clamp(lum/.42,.6,1.2),clamp(m*op*(bs==1?(.4+.9*n):(.75+.35*n)),0.,1.));}}
    diffuseColor.rgb=c;}`);
  };return m;
 }
@@ -5122,14 +5138,21 @@ async function loadAssets(onp){
   const HS=bufs.oyuncu?.878:1;c.tracks.forEach(t=>{if(/Hips\.position$/.test(t.name)){const v=t.values;if(HS!==1)for(let i=0;i<v.length;i++)v[i]*=HS;if(!KEEPROOT[k]){const x0=v[0],z0=v[2];for(let i=0;i<v.length;i+=3){v[i]=x0;v[i+2]=z0}}}});
   clips[k]=c}
  const actor=async kit=>{const g=await parse(bufs.oyuncu||bufs.dovuscu);const o=g.scene;
-  const C={shirt:new THREE.Color(),shorts:new THREE.Color(),socks:new THREE.Color(),skin:new THREE.Color(),hair:new THREE.Color(),boots:new THREE.Color(0x111111),alt:new THREE.Color(0xffffff),u:{pat:{value:0},tNum:{value:null},numCol:{value:new THREE.Color(0xffffff)},numN:null}};
+  const C={shirt:new THREE.Color(),shorts:new THREE.Color(),socks:new THREE.Color(),skin:new THREE.Color(),hair:new THREE.Color(),boots:new THREE.Color(0x111111),alt:new THREE.Color(0xffffff),u:{pat:{value:0},tNum:{value:null},numCol:{value:new THREE.Color(0xffffff)},numN:null,beard:{value:0},hs:{value:0}}};
   o.traverse(m=>{if(m.isSkinnedMesh){m.material=bufs.oyuncu?kitMat2(C,m.material.map):kitMat(C);m.castShadow=true;m.frustumCulled=false}});
   const mixer=new THREE.AnimationMixer(o);const A={o,mixer,acts:{},cur:null,C};setKit(A,kit);
   for(const k in clips)A.acts[k]=mixer.clipAction(clips[k]);return A};
  return {actor};
 }
 function numTex(n){const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');g.clearRect(0,0,128,128);g.font='800 92px "Barlow Condensed",Barlow,Arial,sans-serif';g.textAlign='center';g.textBaseline='middle';g.lineWidth=8;g.strokeStyle='rgba(0,0,0,.55)';g.strokeText(String(n),64,70);g.fillStyle='#fff';g.fillText(String(n),64,70);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t}
-function setKit(A,k){const C=A.C;['shirt','shorts','socks','skin','hair','boots'].forEach(n=>{if(k[n]!=null)C[n].set(k[n])});
+/* Saç modeli: 0 doğal, 1 kazıtma, 2 kel, 3+ Meshy saç parçaları (Head kemiğine takılır) */
+const HAIRS_S=[{id:0,n:'Klasik'},{id:1,n:'Kazıtma'},{id:3,n:'Afro'},{id:4,n:'Uzun'},{id:5,n:'Topuz'},{id:6,n:'Kabarık'},{id:7,n:'Rasta'}];
+const BEARDS=[{id:0,n:'Yok'},{id:1,n:'3 günlük'},{id:2,n:'Kısa sakal'},{id:3,n:'Tam sakal'},{id:4,n:'Keçi'},{id:5,n:'Bıyık'}];
+function hairMat(C,map){const m=new THREE.MeshStandardMaterial({map,roughness:.85,metalness:0});m.onBeforeCompile=sh=>{sh.uniforms.cHair={value:C.hair};sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform vec3 cHair;').replace('#include <map_fragment>','#include <map_fragment>\n{float l=dot(diffuseColor.rgb,vec3(.299,.587,.114));diffuseColor.rgb=pow(cHair,vec3(2.2))*1.25*clamp(l/.06,.45,2.6);}')};return m}
+function setHair(A,hs){const C=A.C;const W=E&&E.wigs&&E.wigs[hs];C.u.hs.value=W?1:(hs>=3?0:hs);
+ if(A.wigN===hs&&(A.wig||!W))return;A.wigN=hs;if(A.wig){A.wig.parent&&A.wig.parent.remove(A.wig);A.wig=null}
+ if(W){const head=A.o.getObjectByName('mixamorigHead');if(head){const w=new THREE.Mesh(W.geometry,hairMat(C,W.map));w.castShadow=true;w.frustumCulled=false;head.add(w);A.wig=w}}}
+function setKit(A,k){const C=A.C;['shirt','shorts','socks','skin','hair','boots'].forEach(n=>{if(k[n]!=null)C[n].set(k[n])});if(k.beard!=null)C.u.beard.value=k.beard;if(k.hs!=null)setHair(A,k.hs);
  if(k.shirt!=null){const kk=[k.shirt,k.shorts!=null?k.shorts:k.shirt];const P=k.pat||kitPat(kk);C.alt.set(kitAlt(kk));C.u.pat.value=KPN.indexOf(P);C.u.numCol.value.set(kitLum(k.shirt)>.6?0x151a22:0xffffff);
   const n=k.num!=null?k.num:(C.u.numN||R(2,30));if(C.u.numN!==n){C.u.numN=n;if(C.u.tNum.value)C.u.tNum.value.dispose();C.u.tNum.value=numTex(n)}}}
 function play(A,name,o={}){
@@ -5655,8 +5678,25 @@ function stateBars(){return `<div class="bars">${bar('Moral',run.moral,'w')}${ba
 function cardChips(){return run.cards.length?run.cards.map(c=>`<span class="chip ${c.r?'red':'acc'}">${esc(c.n)}</span>`).join(''):'<small>Henüz kartın yok. İki maçta bir kart seçeceksin.</small>'}
 function crest(lid,name,size){const c=CLUB(lid,name);const k=c?c.k:[0x888888,0x444444,0x888888];const ini=name.split(/\s+/).filter(w=>/^[A-ZÇĞİÖŞÜ]/.test(w)).slice(0,2).map(w=>w[0]).join('');size=size||28;
  return `<svg class="crest" width="${size}" height="${size*1.15}" viewBox="0 0 40 46" aria-hidden="true"><path d="M20 2 L37 8 V22 C37 34 29 41 20 44 C11 41 3 34 3 22 V8 Z" fill="${hex(k[0])}" stroke="rgba(0,0,0,.45)" stroke-width="2"/><path d="M3 24 H37 V28 H3Z" fill="${hex(k[1])}" opacity=".9"/><text x="20" y="21" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="13" fill="${(k[0]>0xaaaaaa||k[0]===0xffeb3b||k[0]===0xfdd835||k[0]===0xffd23f)?'#111':'#fff'}">${esc(ini)}</text></svg>`}
+/* 2D portre için saç ve sakal (120'lik portre koordinatları) */
+function lookSVG(hs,bs,hr){hs=hs||0;bs=bs||0;let h='',b='';
+ const cls='M38 44 C38 22 82 18 82 44 C78 32 68 28 60 28 C50 28 42 32 38 44Z';
+ if(hs===1)h=`<path d="M39 43 C39 25 81 23 81 43 C77 34 68 30 60 30 C51 30 43 34 39 43Z" fill="${hr}" opacity=".55"/>`;
+ else if(hs===3)h=`<g fill="${hr}">${[[40,36,9],[47,26,10],[60,21,11],[73,26,10],[80,36,9],[36,46,6],[84,46,6],[53,23,9],[67,23,9]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g>`;
+ else if(hs===4)h=`<path d="M37 46 C36 20 84 20 83 46 L85 76 C81 78 78 74 78 68 L77 47 C72 35 48 35 43 47 L42 68 C42 74 39 78 35 76Z" fill="${hr}"/>`;
+ else if(hs===5)h=`<path d="M38 44 C38 24 82 22 82 44 C77 33 68 30 60 30 C51 30 43 33 38 44Z" fill="${hr}"/><circle cx="60" cy="19" r="7.5" fill="${hr}"/>`;
+ else if(hs===6)h=`<path d="M39 43 C37 26 44 13 63 12 C78 12 85 22 81 43 C77 31 69 27 60 28 C50 28 43 33 39 43Z" fill="${hr}"/>`;
+ else if(hs===7)h=`<path d="${cls}" fill="${hr}"/><g stroke="${hr}" stroke-width="4.5" stroke-linecap="round">${[[39,44,37,64],[44,38,42,58],[76,38,78,58],[81,44,83,64],[50,33,49,45],[70,33,71,45]].map(([a,b2,c,d])=>`<line x1="${a}" y1="${b2}" x2="${c}" y2="${d}"/>`).join('')}</g>`;
+ else h=`<path d="${cls}" fill="${hr}"/>`;
+ const must=`<path d="M51 60 Q60 55.5 69 60 Q66 62.2 60 60.6 Q54 62.2 51 60Z" fill="${hr}"/>`;
+ if(bs===1)b=`<path d="M40 52 C40 70 50 74 60 74 C70 74 80 70 80 52 C78 62 72 68 60 68 C48 68 42 62 40 52Z" fill="${hr}" opacity=".3"/><path d="M51 60 Q60 56 69 60 Q66 62 60 60.6 Q54 62 51 60Z" fill="${hr}" opacity=".3"/>`;
+ else if(bs===2)b=`<path d="M40 52 C40 71 50 75 60 75 C70 75 80 71 80 52 C78 63 72 69 60 69 C48 69 42 63 40 52Z" fill="${hr}" opacity=".9"/>${must}`;
+ else if(bs===3)b=`<path d="M39 46 C38 75 50 81 60 81 C70 81 82 75 81 46 C79 60 73 70 60 70 C47 70 41 60 39 46Z" fill="${hr}"/>${must}`;
+ else if(bs===4)b=`<path d="M54 66 Q60 64.5 66 66 L64.5 74 Q60 77.5 55.5 74Z" fill="${hr}"/>${must}`;
+ else if(bs===5)b=must;
+ return h+b}
 function avatarSVG(size){const k=CLUB(run.lid,run.club).k;size=size||44;
- return `<svg width="${size}" height="${size}" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="${hex(k[0])}" stroke="rgba(255,255,255,.5)" stroke-width="2"/><circle cx="22" cy="17" r="7" fill="${hex(run.skin)}"/><path d="M15 15 Q22 6 29 15 Q22 11 15 15Z" fill="${hex(run.hair)}"/><path d="M9 38 Q22 24 35 38" fill="${hex(k[1])}"/><text x="22" y="37" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="10" fill="#fff">${run.num}</text></svg>`}
+ return `<svg width="${size}" height="${size}" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="${hex(k[0])}" stroke="rgba(255,255,255,.5)" stroke-width="2"/><circle cx="22" cy="17" r="7" fill="${hex(run.skin)}"/><g transform="translate(2 1) scale(.3333)">${lookSVG(run.hs,run.beard,hex(run.hair))}</g><path d="M9 38 Q22 24 35 38" fill="${hex(k[1])}"/><text x="22" y="37" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="10" fill="#fff">${run.num}</text></svg>`}
 const IC={
 klip:'<path d="M14 3c.4 2.6 2.2 4.4 5 4.7v3.1c-1.9 0-3.6-.6-5-1.6v6.3A5.5 5.5 0 1 1 8.5 10v3.2a2.4 2.4 0 1 0 2.3 2.4V3z"/>',
 trib:'<path d="M4 9.5 15.5 5v14L4 14.5z"/><path d="M6.5 15l1.6 4.5h2.6L9.3 15.4z"/><path d="M18 9.2a3 3 0 0 1 0 5.6z"/>',
@@ -6432,7 +6472,7 @@ function history(){
 }
 function keepDraft(){if(!draft)return;const f=document.getElementById('fn'),l=document.getElementById('ln');if(f&&f.value.trim())draft.first=f.value.trim();if(l&&l.value.trim())draft.last=l.value.trim()}
 function creation(){
- if(!draft){const nm=NAMES.tr;draft={first:pick(nm[0]),last:pick(nm[1]),nat:'tr',pos:'fw',foot:'Sağ',skin:2,hair:0,num:9,p:'normal',s:'bal',mode:'classic'};draft.club=pick(LG('bal').clubs).n}
+ if(!draft){const nm=NAMES.tr;draft={first:pick(nm[0]),last:pick(nm[1]),nat:'tr',pos:'fw',foot:'Sağ',skin:2,hair:0,hs:0,beard:0,num:9,p:'normal',s:'bal',mode:'classic'};draft.club=pick(LG('bal').clubs).n}
  const D=draft;const L=LG(D.s);const k=CLUB(D.s,D.club).k;
  const sw=(arr,key)=>arr.map((c,i)=>`<button class="sw ${D[key]===i?'on':''}" data-sw="${key}" data-v="${i}" style="background:${hex(c)}" aria-label="${key} ${i+1}"></button>`).join('');
  const sec=(t,body,sub)=>`<section class="cx-s"><h3>${t}</h3>${sub?`<small class="cx-sub">${sub}</small>`:''}${body}</section>`;
@@ -6448,13 +6488,14 @@ function creation(){
    ${sec('MEVKİ',`<div class="cx-g2">${POS.map(p=>`<button class="cx-o ${D.pos===p.id?'on':''}" data-pos="${p.id}"><b>${p.n}</b><small>${p.d}</small></button>`).join('')}</div>`)}
    ${sec('AYAK & FORMA NUMARASI',`<div class="cx-g2 cx-af"><div><small>Ayak</small><div class="cx-chips">${['Sağ','Sol'].map(f=>`<button class="${D.foot===f?'on':''}" data-foot="${f}">${f}</button>`).join('')}</div></div><div><small>Forma numarası</small><div class="cx-num"><button id="nm" aria-label="Azalt">−</button><b>${D.num}</b><button id="np" aria-label="Arttır">+</button></div></div>
     <div><small>Ten rengi</small><div class="cx-sw">${sw(SKINS,'skin')}</div></div><div><small>Saç rengi</small><div class="cx-sw">${sw(HAIRS,'hair')}</div></div></div>`)}
+   ${sec('SAÇ & SAKAL',`<div class="cx-lk"><small>Saç modeli</small><div class="cx-chips">${HAIRS_S.map(h=>`<button class="${(D.hs||0)===h.id?'on':''}" data-hs="${h.id}">${esc(h.n)}</button>`).join('')}</div><small>Sakal</small><div class="cx-chips">${BEARDS.map(b=>`<button class="${(D.beard||0)===b.id?'on':''}" data-bd="${b.id}">${esc(b.n)}</button>`).join('')}</div></div>`)}
    ${sec('OYUN MODU',`<div class="cx-g2">${[['classic','TEK SEZON','Klasik: kötü bir sezon, ağır sakatlık ya da hoca güveninin bitmesi kariyeri sonlandırır. Efsane Puanı +%25.'],['career','KARİYER MODU','Kariyer bitmez: kötü sezonda alt lige düşersin, hoca güveni bitince başka kulübe gidersin. 38 yaşına kadar oyna, istediğin zaman emekli ol.']].map(([id,n,d])=>`<button class="cx-o ${(D.mode||'classic')===id?'on':''}" data-md="${id}"><b>${n}</b><small>${d}</small></button>`).join('')}</div>`)}
    ${sec('SENARYO',`<div class="cx-g2">${PROFILES.filter(p=>!p.cost||meta.own[p.id]).map(p=>`<button class="cx-o ${D.p===p.id?'on':''}" data-pr="${p.id}"><b>${p.n}</b><small>${esc(p.d)}</small></button>`).join('')}</div>`,`${PROFILES.filter(p=>!meta.own[p.id]).length} kilitli senaryo Efsane mağazasında`)}
    ${sec('BAŞLANGIÇ LİGİ',`<div class="cx-chips">${STARTS.map(s=>`<button class="${D.s===s.id?'on':''} ${meta.own['s'+s.id]?'':'lk'}" data-st="${s.id}" ${meta.own['s'+s.id]?'':'disabled'}>${flag('tr',18)} ${esc(LG(s.id).n)}${meta.own['s'+s.id]?'':' (Kilitli 🔒)'}</button>`).join('')}</div>`)}
    <section class="cx-s cx-club">${crest(D.s,D.club,40)}<span><b>${esc(D.club)}</b><small>Seni ilk deneyecek kulüp</small></span><button id="rc">BAŞKA KULÜP <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 8a8 8 0 00-14-3M4 4v4h4M4 16a8 8 0 0014 3M20 20v-4h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></section>
    <button class="cx-go" id="go">KARİYERE BAŞLA <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l12 8-12 8z" fill="currentColor"/></svg></button>
   </div></div></div>`);
- const sync=()=>{if(!E||!E.PA)return;setKit(E.PA,{shirt:k[0],shorts:k[1],socks:k[2],skin:SKINS[D.skin],hair:HAIRS[D.hair]})};
+ const sync=()=>{if(!E||!E.PA)return;setKit(E.PA,{shirt:k[0],shorts:k[1],socks:k[2],skin:SKINS[D.skin],hair:HAIRS[D.hair],hs:D.hs||0,beard:D.beard||0})};
  previewMount(document.getElementById('st3'),sync);
  const keep=()=>{D.first=document.getElementById('fn').value.trim()||D.first;D.last=document.getElementById('ln').value.trim()||D.last};
  ['fn','ln'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{const f=document.getElementById('fn').value.trim(),l=document.getElementById('ln').value.trim();if(f)D.first=f;if(l)D.last=l;document.getElementById('cnm').textContent=((f||D.first)+' '+(l||D.last)).toLocaleUpperCase('tr')}));
@@ -6463,6 +6504,8 @@ function creation(){
  app.querySelectorAll('[data-foot]').forEach(b=>b.onclick=()=>{keep();D.foot=b.dataset.foot;creation()});
  app.querySelectorAll('[data-sw]').forEach(b=>b.onclick=()=>{keep();D[b.dataset.sw]=+b.dataset.v;creation()});
  app.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>{keep();D.p=b.dataset.pr;creation()});
+ app.querySelectorAll('[data-hs]').forEach(b=>b.onclick=()=>{keep();D.hs=+b.dataset.hs;creation()});
+ app.querySelectorAll('[data-bd]').forEach(b=>b.onclick=()=>{keep();D.beard=+b.dataset.bd;creation()});
  app.querySelectorAll('[data-md]').forEach(b=>b.onclick=()=>{keep();D.mode=b.dataset.md;creation()});
  app.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{keep();D.s=b.dataset.st;D.club=pick(LG(D.s).clubs).n;creation()});
  go('rc',()=>{keep();D.club=pick(LG(D.s).clubs.filter(c=>c.n!==D.club)).n;creation()});
@@ -6487,12 +6530,12 @@ function gkKit(ok){const mine=CLUB(run.lid,run.club).k;const C=[0xff8a3d,0x43a04
 function applyKits(opp,kits){
  if(!E||!E.PA)return;
  const mine=kits?kits.mine:CLUB(run.lid,run.club).k;const boot=(BOOTS.find(b=>b.id===meta.boot)||BOOTS[0]).c;
- setKit(E.PA,{shirt:mine[0],shorts:mine[1],socks:mine[2],skin:run.skin,hair:run.hair,boots:boot,num:run.num||10});
- setKit(E.TA,{shirt:mine[0],shorts:mine[1],socks:mine[2]});setKit(E.TB,{shirt:mine[0],shorts:mine[1],socks:mine[2]});
+ setKit(E.PA,{shirt:mine[0],shorts:mine[1],socks:mine[2],skin:run.skin,hair:run.hair,boots:boot,num:run.num||10,beard:run.beard||0,hs:run.hs||0});
+ setKit(E.TA,{shirt:mine[0],shorts:mine[1],socks:mine[2],beard:2,hs:4});setKit(E.TB,{shirt:mine[0],shorts:mine[1],socks:mine[2],beard:0,hs:6});
  const ok=kits?kits.opp:oppKit(opp);
  const gk=gkKit(ok);
- setKit(E.KA,{shirt:gk,shorts:0x1a1a1a,socks:gk});
- E.actors.slice(0,4).forEach(W=>setKit(W,{shirt:ok[0],shorts:ok[1],socks:ok[2]}));
+ setKit(E.KA,{shirt:gk,shorts:0x1a1a1a,socks:gk,beard:3,hs:1});
+ E.actors.slice(0,4).forEach((W,i)=>setKit(W,{shirt:ok[0],shorts:ok[1],socks:ok[2],beard:[1,0,4,2][i],hs:[0,3,1,7][i]}));
  E.spin=false;
 }
 /* =================== RUN =================== */
@@ -6509,7 +6552,7 @@ function newRun(){
  if(D.p==='fenomen')fan=30;
  const o={moral,hoca,fan,cash,risk:meta.own.fizyo?5:10,age:18};const PF=PROFILES.find(p=>p.id===D.p);applyFx(PF&&PF.fx,s,o);for(const f of UFX())applyFx(f,s,o);
  for(const k in s)s[k]=clamp(s[k],20,99);moral=clamp(o.moral,0,100);hoca=clamp(o.hoca,0,100);fan=Math.max(0,o.fan);cash=o.cash;
- run={first:D.first,last:D.last,nat:D.nat,posName:pos.n,foot:D.foot,num:D.num,skin:SKINS[D.skin],hair:HAIRS[D.hair],age:o.age,lid:D.s,maxLg:LG(D.s).lvl,club:D.club,st:s,moral,hoca,fan,maxFan:fan,rel:0,partner:null,risk:Math.max(1,o.risk),cards:[],week:0,season:1,sg:0,sa:0,ratings:[],cg:0,ca:0,inj:0,second:!!meta.own.ikinci,mode:D.mode==='career'?'career':'classic',cash:0,agent:meta.own.menajer?1:0,items:{},slots:SL(),trained:false,wentOut:false,posted:false,tx:[],news:[],posts:[],feed:[],notif:[],threads:{},inbox:[],unread:{},cal:[],pid:1};
+ run={first:D.first,last:D.last,nat:D.nat,posName:pos.n,foot:D.foot,num:D.num,skin:SKINS[D.skin],hair:HAIRS[D.hair],hs:D.hs||0,beard:D.beard||0,age:o.age,lid:D.s,maxLg:LG(D.s).lvl,club:D.club,st:s,moral,hoca,fan,maxFan:fan,rel:0,partner:null,risk:Math.max(1,o.risk),cards:[],week:0,season:1,sg:0,sa:0,ratings:[],cg:0,ca:0,inj:0,second:!!meta.own.ikinci,mode:D.mode==='career'?'career':'classic',cash:0,agent:meta.own.menajer?1:0,items:{},slots:SL(),trained:false,wentOut:false,posted:false,tx:[],news:[],posts:[],feed:[],notif:[],threads:{},inbox:[],unread:{},cal:[],pid:1};
  pay(cash,'Başlangıç birikimi');
  if(D.p==='zengin'){run.items.araba=1}
  const give=id=>{const c=CARDS.find(c=>c.id===id)||pick(CARDS.filter(c=>!run.cards.some(x=>x.id===c.id)));if(c&&!run.cards.some(x=>x.id===c.id))run.cards.push(c)};
@@ -7114,7 +7157,7 @@ function lmPlay(c,i){const C=LMC[c],L=C.L[i];
  const base={sut:L.st,kafa:L.st,duran:L.st,hiz:L.st,fiz:L.st};
  const sv=real||(()=>{try{return (JSON.parse(localStorage.getItem(SK())||'null')||{}).run}catch(e){return null}})();
  const lid=LEAGUES[0].id;
- run={first:sv?sv.first:'Efsane',last:sv?sv.last:'Oyuncu',nat:sv?sv.nat:'tr',num:sv?sv.num:10,skin:sv?sv.skin:SKINS[1],hair:sv?sv.hair:HAIRS[0],age:24,lid,club:LG(lid).clubs[0].n,st:base,moral:80,hoca:80,fan:50,maxFan:50,rel:0,risk:5,cards:[],items:{},inv:[],week:1,season:1,ratings:[],cg:0,ca:0,inj:0,cash:0,agent:0,slots:3,tx:[],news:[],posts:[],feed:[],notif:[],threads:{},inbox:[],unread:{},cal:[],tables:{}};
+ run={first:sv?sv.first:'Efsane',last:sv?sv.last:'Oyuncu',nat:sv?sv.nat:'tr',num:sv?sv.num:10,skin:sv?sv.skin:SKINS[1],hair:sv?sv.hair:HAIRS[0],hs:sv?sv.hs||0:0,beard:sv?sv.beard||0:0,age:24,lid,club:LG(lid).clubs[0].n,st:base,moral:80,hoca:80,fan:50,maxFan:50,rel:0,risk:5,cards:[],items:{},inv:[],week:1,season:1,ratings:[],cg:0,ca:0,inj:0,cash:0,agent:0,slots:3,tx:[],news:[],posts:[],feed:[],notif:[],threads:{},inbox:[],unread:{},cal:[],tables:{}};
  const back=()=>{run=real;window.__LM=0};
  startSession({mode:'lm',noRetry:true,types:L.t.slice(),d:L.d,opp:null,kits:{mine:C.k,opp:C.o},
   head:`<div class="top"><h2>${esc(L.n)}</h2><small>${esc(C.n)} · ${c+1}-${i+1}</small></div>`,
@@ -7162,7 +7205,7 @@ function sbPlay(o){const real=run;window.__LM=1;
  const base={sut:o.st,kafa:o.st,duran:o.st,hiz:o.st,fiz:o.st};
  const sv=real||(()=>{try{return (JSON.parse(localStorage.getItem(SK())||'null')||{}).run}catch(e){return null}})();
  const lid=LEAGUES[0].id;
- run={first:sv?sv.first:'Efsane',last:sv?sv.last:'Oyuncu',nat:sv?sv.nat:'tr',num:sv?sv.num:10,skin:sv?sv.skin:SKINS[1],hair:sv?sv.hair:HAIRS[0],age:24,lid,club:LG(lid).clubs[0].n,st:base,moral:80,hoca:80,fan:50,maxFan:50,rel:0,risk:5,cards:[],items:{},inv:[],week:1,season:1,ratings:[],cg:0,ca:0,inj:0,cash:0,agent:0,slots:3,tx:[],news:[],posts:[],feed:[],notif:[],threads:{},inbox:[],unread:{},cal:[],tables:{}};
+ run={first:sv?sv.first:'Efsane',last:sv?sv.last:'Oyuncu',nat:sv?sv.nat:'tr',num:sv?sv.num:10,skin:sv?sv.skin:SKINS[1],hair:sv?sv.hair:HAIRS[0],hs:sv?sv.hs||0:0,beard:sv?sv.beard||0:0,age:24,lid,club:LG(lid).clubs[0].n,st:base,moral:80,hoca:80,fan:50,maxFan:50,rel:0,risk:5,cards:[],items:{},inv:[],week:1,season:1,ratings:[],cg:0,ca:0,inj:0,cash:0,agent:0,slots:3,tx:[],news:[],posts:[],feed:[],notif:[],threads:{},inbox:[],unread:{},cal:[],tables:{}};
  const back=()=>{run=real;window.__LM=0};
  startSession({mode:'lm',noRetry:true,tixOK:true,types:o.types.slice(),d:o.d,opp:null,kits:o.kits,head:o.head,foot:o.foot,label:o.label,banner:o.banner,sub:o.sub,
   onDone:s=>{back();o.onDone(s)}})}
@@ -7585,8 +7628,8 @@ function motmAward(rt){SFX.play('fanfare');vib([40,60,40,60,120]);const n=run.mo
 function motmTag(rt){return rt>=8?'<span class="fut-motm">MAÇIN ADAMI</span>':''}
 function portrait(k){const sk=hex(run.skin),hr=hex(run.hair);return `<svg viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="pg" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
  <path d="M14 120 C16 92 34 82 60 82 C86 82 104 92 106 120Z" fill="${hex(k[0])}" stroke="rgba(0,0,0,.25)"/><path d="M48 82 L60 96 L72 82" fill="none" stroke="${hex(k[1])}" stroke-width="4"/><text x="60" y="116" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="20" fill="${hex(k[1])}">${run.num}</text>
- <rect x="51" y="62" width="18" height="22" rx="6" fill="${sk}"/><ellipse cx="60" cy="48" rx="21" ry="25" fill="${sk}"/><path d="M38 44 C38 22 82 18 82 44 C78 32 68 28 60 28 C50 28 42 32 38 44Z" fill="${hr}"/>
- <ellipse cx="52" cy="50" rx="2.4" ry="3" fill="#1a120c"/><ellipse cx="68" cy="50" rx="2.4" ry="3" fill="#1a120c"/><path d="M53 62 Q60 66 67 62" stroke="#7a3d2a" stroke-width="2.4" fill="none" stroke-linecap="round"/><rect width="120" height="120" fill="url(#pg)"/></svg>`}
+ <rect x="51" y="62" width="18" height="22" rx="6" fill="${sk}"/><ellipse cx="60" cy="48" rx="21" ry="25" fill="${sk}"/>
+ <ellipse cx="52" cy="50" rx="2.4" ry="3" fill="#1a120c"/><ellipse cx="68" cy="50" rx="2.4" ry="3" fill="#1a120c"/><path d="M53 63 Q60 67 67 63" stroke="#7a3d2a" stroke-width="2.4" fill="none" stroke-linecap="round"/>${lookSVG(run.hs,run.beard,hr)}<rect width="120" height="120" fill="url(#pg)"/></svg>`}
 function hocaZero(next){
  if(CM()){const old=run.club;const opts=LG(run.lid).clubs.filter(c=>c.n!==old&&c.n!==run.opp);const nc=pick(opts).n;run.club=nc;run.hoca=45;ch('moral',-10);run.cap=false;run.uyum=50;run.mates=null;news(`${run.first} ${run.last}, ${old}'dan ${nc}'a kiralandı`);msgIn('Menajer',`${old} seni gözden çıkardı. ${nc} ile sezon sonuna kadar kiralık anlaştım. Yeni sayfa, yeni şans.`);
   return info('Kiralık gönderildin',`${old} teknik direktörü seni kadroda istemedi. Sezonun geri kalanında ${nc} formasını giyeceksin.`,next)}
