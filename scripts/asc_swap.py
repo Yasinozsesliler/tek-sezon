@@ -9,6 +9,16 @@ def call(m,path,body=None,params=None):
     if r.status_code>=400: print('HTTP',r.status_code,m,path,r.text[:1200])
     return r.json() if r.text else {}
 aid=call('GET','/apps',params={'filter[bundleId]':BUNDLE})['data'][0]['id']
+if BUILD=='diag':
+    import json
+    for x in call('GET',f'/apps/{aid}/inAppPurchasesV2',params={'limit':50})['data']:
+        if x['attributes'].get('state')!='READY_TO_SUBMIT':continue
+        print('IAP',x['attributes']['productId'],x['id'])
+        vs=call('GET',f"/v2/inAppPurchases/{x['id']}/versions").get('data',[])
+        for v in vs:
+            print('  ver',v['id'],json.dumps(v['attributes']))
+            print('   locs',[(l['attributes'].get('locale'),l['attributes'].get('name')) for l in call('GET',f"/v1/inAppPurchaseVersions/{v['id']}/localizations").get('data',[])])
+    sys.exit(0)
 vers=call('GET',f'/apps/{aid}/appStoreVersions',params={'limit':20})['data']
 edit=[v for v in vers if v['attributes']['appStoreState'] not in ('READY_FOR_SALE','REPLACED_WITH_NEW_VERSION','REMOVED_FROM_SALE')]
 print('versions',[(v['attributes']['versionString'],v['attributes']['appStoreState']) for v in vers])
