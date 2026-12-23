@@ -612,6 +612,19 @@ html:has(.tm),html:has(.tm) body{overflow:hidden;height:100%}
 .pc-fx{font-style:normal;font:700 12px Barlow;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.08);color:#c3cad1}
 .pc-fx.up{background:rgba(46,229,157,.15);color:#2ee59d}.pc-fx.dn{background:rgba(255,79,109,.15);color:#ff8a9c}
 .pc-n{text-align:center;color:#8a9aa8;font-size:13px;margin-top:14px}
+.np-ph{margin:0 0 10px}.np-ph img{width:100%;display:block;filter:grayscale(.35) contrast(1.08) sepia(.15);border:1px solid #1a1a1a}.np-ph figcaption{font:italic 11px/1.3 Georgia,serif;color:#555;margin-top:4px}
+.np-re{background:#15202b;border-radius:10px;padding:10px 12px;margin:-6px 0 16px}.np-re small{display:block;font:800 10px/1 Barlow,sans-serif;letter-spacing:.12em;color:#8899a6;margin-bottom:6px}.np-re p{margin:6px 0;font:500 13px/1.35 Barlow,sans-serif;color:#e7e9ea}.np-re b{color:#1d9bf0;font-weight:700}
+.ly{padding:8px 2px}.ly-top{text-align:center;margin-bottom:12px}.ly-tag{display:inline-block;background:#e03131;color:#fff;font:800 11px/1 Barlow,sans-serif;letter-spacing:.1em;padding:5px 9px;border-radius:5px;margin-bottom:8px}.ly-top b{display:block;font:800 20px/1.2 Barlow,sans-serif;color:#fff}.ly-top small{color:#8a9aa8;font-size:12px}
+.ly-l{background:#111;border-radius:14px;padding:6px 10px;margin-bottom:12px;border:1px solid #2a2a2a}.ly-l p{display:flex;gap:8px;align-items:flex-start;margin:8px 0;font:14px/1.3 Barlow,sans-serif;color:#eee;opacity:0;animation:lyIn .35s ease-out var(--d) forwards}.ly-l p b{font-weight:700;margin-right:4px}
+@keyframes lyIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ly-q{text-align:center;color:#cfd8e0;font-weight:700;margin:6px 0}.ly-a{display:grid;gap:8px}.ly-fx{text-align:center;color:#ffd23f;font-weight:700;margin:10px 0 16px}
+.gi-mem{position:absolute;left:8px;top:8px;background:rgba(95,61,196,.92);color:#fff;font:800 11px/1 Barlow,sans-serif;letter-spacing:.08em;padding:5px 8px;border-radius:5px}
+.gi-ad{background:linear-gradient(160deg,#2b2f36,#0d0f12)}.gi-ad .gi-t{background:#f59f00;color:#111}.gi-ad small{color:#aab;font-size:12px;margin-top:6px}
+.gi-vbig{display:block;margin-bottom:8px}.ig-verb{display:flex;align-items:center;gap:5px;margin:6px 0 2px;background:rgba(56,151,240,.14);color:#3897f0;border:1px solid rgba(56,151,240,.45);border-radius:8px;padding:5px 9px;font:700 12px Barlow,sans-serif}
+.dm-ph{margin:6px 0;max-width:78%}.kidph{position:relative;height:170px;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#8ec5ff 0,#cfe8ff 45%,#3c8d3f 46%,#2c6e30 100%)}
+.kid{position:absolute;bottom:22px;transform:translateX(-50%) scale(var(--s));transform-origin:bottom center;display:flex;flex-direction:column;align-items:center}.kid svg{display:block}.kid-h{display:block;width:26px;height:28px;border-radius:50% 50% 46% 46%;background:var(--sk);box-shadow:inset 0 7px 0 var(--hr);margin-bottom:-6px;position:relative;z-index:1}
+.kid-cap{position:absolute;left:8px;bottom:6px;background:rgba(0,0,0,.6);color:#fff;font:700 11px Barlow,sans-serif;padding:3px 7px;border-radius:6px}
+
 .np{background:#f3efe4;color:#1a1a1a;border-radius:6px;padding:18px 18px 16px;box-shadow:0 12px 30px rgba(0,0,0,.45);margin:10px 0 18px;font-family:Georgia,"Times New Roman",serif}
 .np-m{font:900 34px/1 Georgia,serif;text-align:center;letter-spacing:1px;border-bottom:3px double #1a1a1a;padding-bottom:6px}
 .np-d{display:block;text-align:center;font:italic 12px Georgia;color:#555;margin:4px 0 10px}
@@ -4227,7 +4240,132 @@ const I18N=(()=>{
 "Günde 1 deneme": "1 try a day",
 "Sınırsız": "Unlimited",
 "Özel vuruşları sınırsız kullan": "Use special shots without limits",
-"Trivela, Knuckleball ve Panenka her pozisyonda senin. Günlük deneme sınırı yok.": "Trivela, Knuckleball and Panenka in every chance. No daily try limit."
+"Trivela, Knuckleball ve Panenka her pozisyonda senin. Günlük deneme sınırı yok.": "Trivela, Knuckleball and Panenka in every chance. No daily try limit.",
+"YORUM YAĞMURU": "COMMENT STORM",
+"Ne yapacaksın?": "What will you do?",
+"Yorumları kapat": "Turn off comments",
+"Kafan rahat, risk yok": "Peace of mind, no risk",
+"Söz ver: \"Telafi edeceğim\"": "Promise: \"I'll make up for it\"",
+"Genelde işe yarar": "Usually works",
+"Viral olabilir… ya da kriz": "Could go viral… or blow up",
+"Moralin biraz düşer": "Morale drops a little",
+"Yorumlar kapandı. Kafan rahatladı ama bazıları \"kaçtı\" dedi.": "Comments are off. You feel calmer, but some said you ran away.",
+"Mesajın taraftardan destek aldı 💙": "Fans backed your message 💙",
+"\"Her hafta aynı söz\" dediler. Pek işe yaramadı.": "\"Same promise every week,\" they said. It didn't really work.",
+"Cevabın viral oldu! \"Karakterli adam\" yorumları yağıyor 🔥": "Your reply went viral! \"Man of character\" comments are pouring in 🔥",
+"Kriz büyüdü, magazin sayfalarına düştün 😬": "The row escalated, you're in the gossip pages 😬",
+"Okumamaya çalıştın ama aklında kaldı.": "You tried not to read them, but they stuck with you.",
+"SONUÇ": "RESULT",
+"TRİBÜN'DE TEPKİLER": "REACTIONS ON TRIBÜN",
+"Antrenmanda yüzlerce kez çalıştım.": "I've practised it hundreds of times.",
+"Kaleciyi okudum, cesaret ettim 😎": "I read the keeper and went for it 😎",
+"Bunu her maç göreceksiniz.": "You'll see this every match.",
+"Penaltıyı kaçırdın. Bir dahaki penaltıyı yine sen mi atacaksın?": "You missed the penalty. Will you take the next one too?",
+"Evet, sorumluluktan kaçmam.": "Yes, I don't run from responsibility.",
+"Hoca kime verirse o atar.": "Whoever the coach picks will take it.",
+"Kaleci şanslıydı, o kadar.": "The keeper got lucky, that's all.",
+"Taraftarlar bugünkü performansını eleştiriyor. Ne diyeceksin?": "Fans are criticising your performance today. What do you say?",
+"Haklılar, telafi edeceğim.": "They're right, I'll make up for it.",
+"Eleştiri beni güçlendirir.": "Criticism makes me stronger.",
+"Kimseye hesap vermem.": "I answer to no one.",
+"SPONSORLU": "SPONSORED",
+"DOĞRULANDI": "VERIFIED",
+"1 YIL ÖNCE BUGÜN": "1 YEAR AGO TODAY",
+"Futbolgram ve Tribün mavi tik": "Blue tick on Futbolgram and Tribün",
+"Ünlü olunca": "Once you're famous",
+"Mavi tik zamanı ✔️": "Time for your blue tick ✔️",
+"Artık tanınan bir futbolcusun. Premium ile Futbolgram ve Tribün hesabın doğrulansın.": "You're a known player now. Get your Futbolgram and Tribün accounts verified with Premium.",
+"Futbolgram: Hesabın mavi tik için uygun ✔️ (Premium)": "Futbolgram: Your account is eligible for a blue tick ✔️ (Premium)",
+"Futbolgram: Hesabın doğrulandı ✔️": "Futbolgram: Your account is verified ✔️",
+"Anılar: 1 yıl önce bugünün paylaşımı profilinde 🥹": "Memories: your post from 1 year ago is on your profile 🥹",
+"Hesabım artık doğrulandı ✔️ Bu yolda yanımda olan herkese teşekkürler 💙": "My account is verified now ✔️ Thanks to everyone who's been with me 💙",
+"Sponsorlu paylaşım profilinde": "Sponsored post is on your profile",
+"Taraftar \"çok reklam\" diyor · Ün -3": "Fans say \"too many ads\" · Fame -3",
+"Hesap reklam panosuna döndü 🙄": "This account turned into a billboard 🙄",
+"Parayla değişti bu adam": "Money changed this guy",
+"Merhaba! Oğlum Deniz 8 yaşında, senin formanla yatıp kalkıyor 😊 Yarın doğum günü, ona bir sesli mesaj atabilir misin?": "Hi! My son Deniz is 8 and lives in your shirt 😊 It's his birthday tomorrow, could you send him a voice message?",
+"Sesli mesaj gönder 🎙️": "Send a voice message 🎙️",
+"İmzalı forma gönder 🎁": "Send a signed shirt 🎁",
+"Teşekkürler, sevgiler 🙏": "Thank you, love to him 🙏",
+"Deniz mesajı 20 kere dinledi, ağlıyoruz şu an 😭💙": "Deniz listened to it 20 times, we're crying 😭💙",
+"İnanamıyoruz! Okula formayla gitti 😍": "We can't believe it! He wore it to school 😍",
+"Çok mutlu oldu 😊": "He's so happy 😊",
+"Okul takımımız il şampiyonu oldu! Çocukların hepsi senin numaranı istedi 😄 Takıma bir mesajın olur mu?": "Our school team won the regional title! Every kid wanted your number 😄 Any message for the team?",
+"Okula gelip tebrik ederim ⚽": "I'll come to the school to congratulate them ⚽",
+"Video mesaj gönder 🎥": "Send a video message 🎥",
+"Çocuklar seni görünce çıldırdı! Fotoğraflar gazetede 📸": "The kids went wild when they saw you! Photos are in the paper 📸",
+"Video okulun panosunda 😊": "The video is on the school board 😊",
+"Kabul, paylaşırım": "Deal, I'll post it",
+"Teşekkürler, şimdilik hayır": "Thanks, not for now",
+"Harika! Ödeme yolda ⌚": "Great! Payment is on the way ⌚",
+"Anlıyoruz, kapımız açık!": "Understood, our door is open!",
+"Olur, maç günü paylaşırım": "Sure, I'll post on match day",
+"Soyunma odası özel, kusura bakmayın": "The dressing room is private, sorry",
+"Süper! Kulaklık kargoda 🎧": "Great! Headphones are shipped 🎧",
+"Saygı duyuyoruz.": "We respect that.",
+"Tamamdır 🍕": "Done 🍕",
+"Diyetteyim, olmaz 😅": "I'm on a diet, can't 😅",
+"Siparişin yolda 🛵": "Your order is on the way 🛵",
+"Hoca da memnun olur 😄": "The coach will be happy too 😄",
+"Şu an değil": "Not right now",
+"Lansman videosu hazır 🚗": "The launch video is ready 🚗",
+"Bir dahaki modelde görüşürüz.": "See you at the next model.",
+"Merhaba, yarın gazetede \"Büyük kulüpten teklif var\" haberi çıkacak. Bir yorumun var mı?": "Hi, tomorrow's paper runs \"Big club makes an offer\". Any comment?",
+"Yorum yok, odak kulübüm": "No comment, I'm focused on my club",
+"Güzel haber, bakalım 😉": "Nice news, we'll see 😉",
+"Tamamen yalan, yazmayın": "Completely false, don't print it",
+"Anlaşıldı, öyle yazıyorum.": "Understood, I'll write that.",
+"Manşet hazır 🔥": "Headline's ready 🔥",
+"Kaynağımız sağlam, yazacağız.": "Our source is solid, we'll print it.",
+"Panenka mı?! Bu ne cesaret 🥶": "A Panenka?! What nerve 🥶",
+"Kaleci hâlâ yerde 😂": "The keeper is still on the ground 😂",
+"Sinirlerin çelikten kardeşim": "Nerves of steel, bro",
+"Panenka atan adama saygı 🫡": "Respect to anyone who takes a Panenka 🫡",
+"O dış ayak ne öyle 😮‍💨": "That outside of the boot 😮‍💨",
+"Trivelayla gol, sanat eseri 🎨": "A trivela goal, a work of art 🎨",
+"Topa ne söyledin de öyle döndü?": "What did you tell the ball to make it curl like that?",
+"Top havada dans etti 💃": "The ball danced in the air 💃",
+"Kaleci topu üç kere gördü 😂": "The keeper saw the ball three times 😂",
+"Knuckleball! Avrupa seviyesi 🔥": "Knuckleball! European level 🔥",
+"Şanslı gol 🙄": "Lucky goal 🙄",
+"Bir dahakine göreceğiz 😤": "We'll see next time 😤",
+"Abartmayın bu kadar": "Don't overhype him",
+"Bizim defans uyuyordu, o kadar": "Our defence was asleep, that's all",
+"Bugün sahada yoktun 😤": "You weren't on the pitch today 😤",
+"Maaşını hak et artık": "Earn your wages already",
+"Formayı hak etmiyorsun": "You don't deserve the shirt",
+"Yedek kulübesine!": "To the bench!",
+"Telefonu bırak, maça odaklan": "Put the phone down, focus on football",
+"Bu sezon bitti senin için": "Your season is over",
+"Hoca neden hâlâ oynatıyor?": "Why does the coach still play him?",
+"O penaltı nasıl kaçar ya?!": "How do you miss that penalty?!",
+"Kalecimiz teşekkür mesajı attı mı? 😂": "Did our keeper send you a thank-you note? 😂",
+"Penaltı noktasından yine bekleriz 😂": "See you at the penalty spot again 😂",
+"Kalecimiz milli olur bu gidişle 🧤": "Our keeper will make the national team at this rate 🧤",
+"Ayakkabını değiştir kardeşim 😂": "Change your boots, bro 😂",
+"Sahada görüşürüz 😤": "See you on the pitch 😤",
+"Çok konuşan çok yanılır": "Those who talk a lot are often wrong",
+"Bu sözleri unutmayacağız 📸": "We won't forget these words 📸",
+"Böyle futbolcuyu herkes ister": "Everyone wants a player like this",
+"Hem iyi oyuncu hem iyi insan": "Good player and a good person",
+"Röportajı izledim, helal olsun 🙏": "Watched the interview, respect 🙏",
+"Mütevazı ol, golünü at ⚽": "Stay humble, score your goals ⚽",
+"ŞAPKA SENİN 🎩": "THE MATCH BALL IS YOURS 🎩",
+"Üç gol, üç efsane 🔥": "Three goals, three legends 🔥",
+"Hat-trick kralı 👑": "Hat-trick king 👑",
+"Son dakikaların adamı": "The last-minute man",
+"Bitti dediğimiz yerde başladı 😭": "He started when we thought it was over 😭",
+"Derbide atan unutulmaz ❤️": "Those who score in derbies are never forgotten ❤️",
+"Şehir senin kardeşim 🔥": "The city is yours, bro 🔥",
+"Golün güzel ama 3 puan nerede?": "Nice goal, but where are the 3 points?",
+"Tek başına yetmiyor maalesef": "He can't do it alone, sadly",
+"Gol atmak kolay, kupayı kaldırmak zor.": "Scoring is easy, lifting the trophy is hard.",
+"Böyle futbolcuyu herkes ister ": "Everyone wants a player like this",
+"Bileğimde yeni dostum ⌚ #reklam @chrono.lux": "My new wrist buddy ⌚ #ad @chrono.lux",
+"Maç günü modu: açık 🎧 #reklam @beatbox.audio": "Match-day mode: on 🎧 #ad @beatbox.audio",
+"Maç sonrası ödül 🍕 #reklam @hizli.paket": "Post-match reward 🍕 #ad @hizli.paket",
+"Yeni yol arkadaşım 🚗 #reklam @motor.premium": "My new ride 🚗 #ad @motor.premium",
+"Maç öncesi enerjim hazır 🔋 #reklam @voltaj.energy": "Pre-match energy loaded 🔋 #ad @voltaj.energy"
 };
  const get=()=>{try{const s=localStorage.getItem('ts_lang');if(s==='tr'||s==='en')return s}catch(e){}return /^tr/i.test(navigator.language||'tr')?'tr':'en'};
  const L=get();
@@ -5528,6 +5666,7 @@ function home(msg){
  if(run&&run.resPend&&!S){run.resPend=0;saveRun();return endCareer('Maçta ağır sakatlandın. Doktorlar futbolu bırakman gerektiğini söyledi.',false,()=>{run.inj=Math.max(run.inj||0,3);st('fiz',-3);msgIn('Takım doktoru','Ameliyat başarılı geçti! 3 maç sonra sahadasın. Bu ikinci şansı iyi değerlendir.');saveRun();home('İkinci şans! Kariyerin devam ediyor.')})}
  if(run&&run._hatO&&!S){run._hatO=0;setTimeout(()=>premOffer('hat'),1200)}
  else if(meta.techNag&&!S&&!MON.isPrem()){meta.techNag=0;save();setTimeout(()=>premOffer('tech'),1200)}
+ else if(run&&run.verNag===1&&!S&&!MON.isPrem()){run.verNag=2;setTimeout(()=>premOffer('ver'),1200)}
  saveRun();
  if(run.injDec&&!S)return surgeryView(msg);
  if(!S&&captainCheck())return;
@@ -5903,7 +6042,7 @@ function phoneApp(id){
 
 /* =================== TITLE / CREATION =================== */
 const SAVEK='teksezon_run_v1';
-const VERME=()=>run&&(run.fan>=60||MON.isPrem());
+const VERME=()=>!!run&&MON.isPrem()&&(!!run.verAnn||run.fan>=40);
 const SK=()=>typeof meta!=='undefined'&&meta&&meta.slot===1&&MON.isPrem()?SAVEK+'_b':SAVEK;
 function saveRun(){try{if(window.__LM)return;if(run)localStorage.setItem(SK(),JSON.stringify({run,usedEv}))}catch(e){}}
 function loadRun(){try{const d=JSON.parse(localStorage.getItem(SK()));if(d&&d.run&&d.run.tables)return d}catch(e){}return null}
@@ -6520,6 +6659,7 @@ const PTRIG={
  ep:['Efsane Puanı mı lazım?','Premium ile anında +500 EP: yeteneklerini ve senaryolarını hemen aç.'],
  welcome:['Tek Sezon Premium','Reklamsız oyna, +500 EP kazan ve kariyerin Futbolpedia\'da yazılsın.'],
  menu:['Tek Sezon Premium','Bir kere al, sonsuza kadar senin.'],
+ ver:['Mavi tik zamanı ✔️','Artık tanınan bir futbolcusun. Premium ile Futbolgram ve Tribün hesabın doğrulansın.'],
  tech:['Özel vuruşları sınırsız kullan','Trivela, Knuckleball ve Panenka her pozisyonda senin. Günlük deneme sınırı yok.']};
 function premOffer(trig,back){if(MON.isPrem()||window.__bot||S||document.querySelector('.ng-pat,.gl-env,.sg'))return false;
  meta.po=meta.po||{n:{},last:0,day:'',dn:0};const P0=meta.po,now=Date.now(),day=new Date().toDateString();
@@ -6556,7 +6696,7 @@ function premiumView(back,trig){const P=MON.isPrem();const has=typeof run!=='und
  ${snip}
  ${P?'':bundleCard()}
  <table class="pv-t"><thead><tr><th></th><th>Ücretsiz</th><th>👑 Premium</th></tr></thead><tbody>
- ${[['🔁','Kariyer kurtarma (ikinci şans)','İlk sefer','Her kariyerde 1'],['🎯','Özel vuruşlar: Trivela, Knuckleball, Panenka','Günde 1 deneme','Sınırsız'],['🎟','Tekrar Bileti','—','Her gün 1 bedava'],['🎬','Gol videosunu kaydet ve paylaş','—','✓'],['🚫','Geçiş reklamları','Var','Yok'],['⚡','Ödüllü reklam ödülleri','Reklam izle','Anında'],['🏋️','Haftalık antrenman hakkı',String(meta.own&&meta.own.hak?4:3),String((meta.own&&meta.own.hak?4:3)+1)],['💾','Aynı anda kariyer kaydı','1','2'],['✔️','Mavi tik + Kraliyet kramponu','—','✓'],['⭐','Efsane Puanı','—','+'+PREM_EP],['📖','Futbolpedia sayfan','—','✓']].map(([i,n,a,b])=>`<tr><td><i>${i}</i>${esc(n)}</td><td>${esc(a)}</td><td><b>${esc(b)}</b></td></tr>`).join('')}
+ ${[['🔁','Kariyer kurtarma (ikinci şans)','İlk sefer','Her kariyerde 1'],['🎯','Özel vuruşlar: Trivela, Knuckleball, Panenka','Günde 1 deneme','Sınırsız'],['✔️','Futbolgram ve Tribün mavi tik','Yok','Ünlü olunca'],['🎟','Tekrar Bileti','—','Her gün 1 bedava'],['🎬','Gol videosunu kaydet ve paylaş','—','✓'],['🚫','Geçiş reklamları','Var','Yok'],['⚡','Ödüllü reklam ödülleri','Reklam izle','Anında'],['🏋️','Haftalık antrenman hakkı',String(meta.own&&meta.own.hak?4:3),String((meta.own&&meta.own.hak?4:3)+1)],['💾','Aynı anda kariyer kaydı','1','2'],['✔️','Mavi tik + Kraliyet kramponu','—','✓'],['⭐','Efsane Puanı','—','+'+PREM_EP],['📖','Futbolpedia sayfan','—','✓']].map(([i,n,a,b])=>`<tr><td><i>${i}</i>${esc(n)}</td><td>${esc(a)}</td><td><b>${esc(b)}</b></td></tr>`).join('')}
  </tbody></table>
  ${P?'<p class="pv-ok">👑 Premium aktif</p>':`<div class="pv-price"><span class="pv-tag">TEK SEFERLİK</span><b>${esc(MON.price())}</b><small>Abonelik yok · sonsuza kadar senin</small></div>
  <button class="pv-buy" id="pmBuy"><span>PREMIUM'U AL</span></button>`}
@@ -6687,7 +6827,19 @@ const PRESS_OUT=['Futbol Haftası','Spor Manşet','Saha Kenarı','Gol TV','Trib�
 const REPN=['Selin Kaya','Burak Demir','Ayşe Tunç','Murat Ekinci','Deniz Aksoy','Kaan Yurt'];
 function fx2txt(f){const N={hoca:'Hoca',moral:'Moral',fan:'Ün',cash:'Para'};return Object.keys(f).filter(k=>N[k]&&f[k]).map(k=>`<i class="pc-fx ${f[k]>0?'up':'dn'}">${N[k]} ${f[k]>0?'▲':'▼'}</i>`).join('')}
 function fxApply(f){for(const k of ['hoca','moral','fan'])if(f[k])ch(k,f[k]);if(f.cash)pay(f.cash,f.why||'Basın');}
-function pressQ(c){const me=run.first+' '+run.last,rv=gkInfo();const Q=[];
+function pressQ(c){const me=run.first+' '+run.last,rv=gkInfo();const Q=[],QP=[];
+ if(c.tech&&c.g>0){const tn=TECHN[c.tech]||c.tech;QP.push({q:`${tn} ile attığın gol herkesin dilinde. O an aklından ne geçti?`,a:[
+  {l:'Antrenmanda yüzlerce kez çalıştım.',f:{hoca:3,moral:2},h:`${me}: "Bu golü antrenmanda yüz kez attım"`},
+  {l:'Kaleciyi okudum, cesaret ettim 😎',f:{fan:5,moral:2},h:`${me}'dan ${tn} şov: "Kaleciyi okudum"`},
+  {l:'Bunu her maç göreceksiniz.',f:{fan:4,moral:3,hoca:-2},h:`${me} iddialı: "${tn}'yı her maç göreceksiniz"`}]})}
+ if(c.penMiss)QP.push({q:'Penaltıyı kaçırdın. Bir dahaki penaltıyı yine sen mi atacaksın?',a:[
+  {l:'Evet, sorumluluktan kaçmam.',f:{fan:3,moral:2},h:`${me}: "Bir sonraki penaltıyı da ben atacağım"`},
+  {l:'Hoca kime verirse o atar.',f:{hoca:3},h:`${me}: "Penaltı kararı hocanın"`},
+  {l:'Kaleci şanslıydı, o kadar.',f:{moral:2,fan:-2,hoca:-1},h:`${me}: "Kaleci şanslıydı"`}]});
+ if(c.rt<5.5&&!c.penMiss)QP.push({q:'Taraftarlar bugünkü performansını eleştiriyor. Ne diyeceksin?',a:[
+  {l:'Haklılar, telafi edeceğim.',f:{fan:2,hoca:2},h:`${me} özür diledi: "Telafi edeceğim"`},
+  {l:'Eleştiri beni güçlendirir.',f:{moral:3},h:`${me}: "Eleştiriler beni güçlendirir"`},
+  {l:'Kimseye hesap vermem.',f:{fan:-4,moral:2,hoca:-2},h:`${me} tepki çekti: "Kimseye hesap vermem"`}]});
  if(c.derby&&c.res==='G')Q.push({q:`Derbiden sonra rakip taraftara bir mesajın var mı?`,a:[
   {l:'Saygı duyuyoruz, sahada kazandık.',f:{hoca:3,moral:1},h:`${me}: "Rakibe saygı, galibiyet bizim"`},
   {l:'Bu şehir artık bizim!',f:{fan:6,moral:3,hoca:-3},h:`${me} ateş püskürdü: "Bu şehir bizim!"`},
@@ -6716,15 +6868,17 @@ function pressQ(c){const me=run.first+' '+run.last,rv=gkInfo();const Q=[];
   {l:'Buradayım, bu formayı seviyorum.',f:{hoca:4,fan:3},h:`${me}: "Bu formayı seviyorum, buradayım"`},
   {l:'Kariyerimde her kapı açık.',f:{fan:-2,moral:3},h:`${me} kapıyı araladı: "Her kapı açık"`},
   {l:'Yorum yok, menajerime sorun.',f:{},h:`${me} transfer sorusunu menajerine yönlendirdi`}]});
- return Q.length?pick(Q):null}
+ if(QP.length&&(Math.random()<.7||!Q.length))return pick(QP);return Q.length?pick(Q):null}
 function pressConf(c,done){const Q=pressQ(c);if(!Q)return done();const out=pick(PRESS_OUT),rep=pick(REPN);
  setView(`<div class="pc"><div class="pc-top"><span class="pc-live">● CANLI</span><b>🎙️ BASIN TOPLANTISI</b><small>${esc(run.club)} ${c.us}-${c.them} ${esc(run.opp)}</small></div>
  <div class="pc-q"><small>${esc(rep)} · ${esc(out)}</small><p>“<span>${esc(Q.q)}</span>”</p></div>
  <div class="pc-a">${Q.a.map((a,i)=>`<button class="pc-b" data-i="${i}"><span>${esc(a.l)}</span><em>${fx2txt(a.f)}</em></button>`).join('')}</div>
  <p class="pc-n">Cevabın yarın gazetelerde. Hoca, taraftar ve moralin etkilenir.</p></div>`);
  app.querySelectorAll('.pc-b').forEach(b=>b.onclick=()=>{const a=Q.a[+b.dataset.i];fxApply(a.f);news(`${out}: ${a.h}`);save();SFX.play('click');
-  setView(`<div class="pc"><div class="np"><div class="np-m">${esc(I18N.tr(out).toLocaleUpperCase(I18N.L==='en'?'en':'tr'))}</div><small class="np-d">Sezon ${run.season} · ${roundNo(run.week)}. hafta · Spor</small><h2 class="np-h">${esc(a.h)}</h2>
+  const img=medGet(c.still),re=pressReact(c,a);
+  setView(`<div class="pc"><div class="np"><div class="np-m">${esc(I18N.tr(out).toLocaleUpperCase(I18N.L==='en'?'en':'tr'))}</div><small class="np-d">Sezon ${run.season} · ${roundNo(run.week)}. hafta · Spor</small><h2 class="np-h">${esc(a.h)}</h2>${img?`<figure class="np-ph"><img src="${img}" alt=""><figcaption>${esc(run.first+' '+run.last)}, ${esc(run.opp)} maçında golünü atarken.</figcaption></figure>`:''}
   <p class="np-t">${esc(run.club)} ${c.us}-${c.them} ${esc(run.opp)} maçının ardından konuşan ${esc(run.first)} ${esc(run.last)}, basın mensuplarının sorularını yanıtladı.</p><div class="np-fx">${fx2txt(a.f)||'<i class="pc-fx">Etkisi yok</i>'}</div></div>
+  <div class="np-re"><small>TRİBÜN'DE TEPKİLER</small>${re.map(r=>`<p><b>@${esc(r.u.h)}</b> ${esc(r.t)}</p>`).join('')}</div>
   <button class="btn" id="go">DEVAM</button></div>`);go('go',done)})}
 /* ---- dergi kapakları ---- */
 function coverPick(c){run.cov=run.cov||{};const C=run.cov,me=run.first+' '+run.last;
@@ -6753,8 +6907,11 @@ function storyAfter(done){
  const L=run.cal[run.cal.length-1];if(!L||window.__bot)return done();
  const c={us:L.us,them:L.them,g:L.g||0,rt:L.rt,res:L.us>L.them?'G':L.us<L.them?'M':'B',derby:isDerby(run.opp)};
  const cv=coverPick(c);
- const press=()=>{const p=c.derby||c.g>=2||c.rt>=8.5||Math.random()<.32;if(p&&!(cv&&Math.random()<.5))pressConf(c,done);else done()};
- if(cv)coverShow(cv,press);else press()}
+ const lm=run.lastM||{};c.tech=lm.tech||0;c.penMiss=!!lm.penMiss;c.still=c.g>0?lm.still:null;
+ const press=()=>{const p=c.derby||c.g>=2||c.rt>=8.5||c.tech||c.penMiss||c.rt<5.5||Math.random()<.4;if(p&&!(cv&&Math.random()<.5))pressConf(c,done);else done()};
+ const ly=(c.rt<5.5||(c.penMiss&&c.res!=='G'))&&run.fan>=12&&Math.random()<.75;
+ const after=ly?()=>lynchShow(c,done):press;
+ if(cv)coverShow(cv,after);else after()}
 
 /* =================== EFSANE ANLAR (Score! Hero tarzı yıldızlı meydan okumalar) =================== */
 const LMC=[
@@ -7173,7 +7330,7 @@ function goMatch(){
   label:A=>[`${M.mins[S.i]}' · An ${S.i+1}/${S.types.length}`,`${M.us} - ${M.them}`],
   banner:A=>`${M.mins[S.i]}'${M.mins[S.i]>=80&&M.us<=M.them?' · SON DAKİKA':''}`,sub:A=>vrB(A),
   onResult:(A,r)=>{
-   const mn=M.mins[S.i];const who=run.first+' '+run.last;(M.sm=M.sm||[]).push({x:+E.player.position.x.toFixed(1),z:+(A.pz||PZ[A.type]||12).toFixed(1),r,t:A.type,m:mn});
+   const mn=M.mins[S.i];const who=run.first+' '+run.last;(M.sm=M.sm||[]).push({x:+E.player.position.x.toFixed(1),z:+(A.pz||PZ[A.type]||12).toFixed(1),r,t:A.type,m:mn,tc:A.tech&&A.tech!=='normal'?A.tech:0});
    const ef={gol:0,kurtardi:.1,direk:0,aut:-.2,baraj:-.15,iska:-.35,kacti:-.3,temiz:-.2,asist:0};
    if(!['kacti','temiz'].includes(r))M.shots++;if(['gol','kurtardi','direk','asist'].includes(r))M.onT++;
    if(r==='gol'){const cl=mn>=80&&M.us<=M.them;if(cl){M.rt+=.4;ch('fan',3);M.clutch=(M.clutch||0)+1;M.log.push(`${mn}' Son dakika golü! Tribünler yıkılıyor.`)}M.g++;M.us++;run.sg++;run.cg++;M.rt+=1+(has('altin')?.5:0);ch('fan',3+(has('medya')?3:0));M.log.push(`${mn}' GOL! ${who} (${DRILLS[A.type].n.toLowerCase()})`);M.tl.push({m:mn,s:0,t:who,k:DRILLS[A.type].n});EVP({m:mn,k:'gol',ty:A.type})}
@@ -7228,6 +7385,7 @@ function endMatch(){
  if(M.g>=3)run._hatO=1;
  const SC=socialAfterMatch({res,rt,g:M.g,a:M.a||0,us:M.us,them:M.them,opp:run.opp,derby:isDerby(run.opp),clutch:M.clutch||0,shots:M.shots,onT:M.onT,sm:M.sm||[]});
  if(M.g>0)gramPost('goal',SC?goalCap(SC):`${M.g>1?M.g+' gol! ':'Golü attık! '}${run.club} ${M.us}-${M.them} ${run.opp}`,{score:`${M.us}-${M.them}`,img:SC&&SC.goals[0]?SC.goals[0].still:null});
+ if(M.g>0&&SC)try{evCmts(run.posts[0],SC)}catch(e){}
  news(`${run.club} ${M.us}-${M.them} ${run.opp}${M.g?` · ${run.first} ${run.last} ${M.g} gol`:''} · Maçın notu ${rt.toFixed(1)}`);
  if(rt>=8.5)msgIn('Hoca','Bugün harikaydın. Böyle devam!');else if(rt<5)msgIn('Hoca','Bu performans kabul edilemez. Antrenmanda görüşeceğiz.');
  const eff=run.risk*(has('demir')?.5:1)*(1.3-run.st.fiz/150)*(meta.own.fizyo?.75:1)*uProd('inj')*(run.fragile>0?2.2:1);if(run.fragile>0)run.fragile--;
@@ -7518,7 +7676,7 @@ const MEDK='tsmedia_v1';let MED=null;
 function medLoad(){if(MED)return MED;try{MED=JSON.parse(localStorage.getItem(MEDK))}catch(e){}if(!MED||!MED.s)MED={s:{},o:[]};return MED}
 function medSave(){const D=medLoad();for(let k=0;k<4;k++){try{localStorage.setItem(MEDK,JSON.stringify(D));return}catch(e){const old=D.o.splice(0,Math.max(1,Math.ceil(D.o.length/3)));old.forEach(x=>delete D.s[x])}}}
 function medPut(k,v){const D=medLoad();if(!D.s[k])D.o.push(k);D.s[k]=v;
- const prune=(pre,max)=>{const L=D.o.filter(x=>x[0]===pre);while(L.length>max){const x=L.shift();delete D.s[x];D.o.splice(D.o.indexOf(x),1)}};prune('c',4);prune('s',16);medSave();return k}
+ const prune=(pre,max)=>{const L=D.o.filter(x=>x[0]===pre);while(L.length>max){const x=L.shift();delete D.s[x];D.o.splice(D.o.indexOf(x),1)}};prune('c',4);prune('s',16);prune('m',6);medSave();return k}
 const medGet=k=>k?medLoad().s[k]||null:null;
 const mkey=p=>p+Date.now().toString(36)+R(100,999);
 
@@ -7806,12 +7964,87 @@ function tribApp(el){clearInterval(KL.timer);el.classList.remove('ig','igdm','kl
 }
 
 /* ---- Maç sonrası tüm sosyal akış ---- */
+/* ===== Sosyal medya+: olaya özel yorumlar, linç, sponsor, hatıralar, mavi tik ===== */
+const TECHN={trivela:'Trivela',knuck:'Knuckleball',panenka:'Panenka'};
+const TECHC={panenka:['Panenka mı?! Bu ne cesaret 🥶','Kaleci hâlâ yerde 😂','Sinirlerin çelikten kardeşim','Panenka atan adama saygı 🫡'],
+ trivela:['O dış ayak ne öyle 😮‍💨','Trivelayla gol, sanat eseri 🎨','Topa ne söyledin de öyle döndü?'],
+ knuck:['Top havada dans etti 💃','Kaleci topu üç kere gördü 😂','Knuckleball! Avrupa seviyesi 🔥']};
+const TECHT={panenka:[c=>`${c.name} penaltıda Panenka yaptı! Bu cesaret başka 🥶`,c=>`Panenka... ${c.opp} kalecisi hâlâ topun nerede olduğunu arıyor 😂`],
+ trivela:[c=>`${c.name}'in trivela golünü 10 kere izledim, hâlâ inanamıyorum 😮‍💨`,c=>`Dış ayak, falso, gol. ${c.name} sanatçı 🎨`],
+ knuck:[c=>`${c.name}'in frikiği havada yön değiştirdi, kaleci ne yapsın 💃`,c=>`Knuckleball! ${c.name} bu ligde fazla 🔥`]};
+const CMT_L={
+ en:{u:['terrace.tom','matchday.jim','north.stand.lad','kop_kev','sunday.league.sam'],p:['What a finish! 🔥','This lad is special','Sign him up for life','Get in there! ⚽','Absolute worldie 🌍'],n:['Poor today mate','Where were you today?','Not good enough','Bench him 😤']},
+ es:{u:['ultra.pablo','gradas_lucia','peña.del.gol','curva.sur.javi'],p:['¡Qué golazo! 🔥','Este chico es un crack','¡Vamos! ⚽','Increíble jugador','Ídolo 🙌'],n:['Hoy no estuviste','Qué mal partido','Así no, chaval','Al banquillo 😤']},
+ de:{u:['suedkurve.max','fussball.lena','block12.tom','ultra.jonas'],p:['Was für ein Tor! 🔥','Der Junge ist Weltklasse','Weiter so! ⚽','Unglaublich 👏','Fußballgott 🙌'],n:['Heute schwach','Wo warst du?','So nicht!','Ab auf die Bank 😤']},
+ it:{u:['curva.nord.luca','tifoso.marco','ultras.giulia','forza.ale'],p:['Che gol! 🔥','Questo ragazzo è un fenomeno','Forza! ⚽','Campione 👏','Che classe 🙌'],n:['Oggi male','Dov\'eri oggi?','Così no!','In panchina 😤']},
+ fr:{u:['virage.sud.leo','supporter.camille','tribune.hugo','ultra.ines'],p:['Quel but ! 🔥','Ce joueur est incroyable','Allez ! ⚽','Magnifique 👏','Le patron 🙌'],n:['Pas terrible aujourd\'hui','Tu étais où ?','Pas comme ça !','Sur le banc 😤']},
+ nl:{u:['vak.f.daan','supporter.sanne','tribune.bram','ultra.lotte'],p:['Wat een goal! 🔥','Deze jongen is geweldig','Hup! ⚽','Fantastisch 👏','Wereldklasse 🙌'],n:['Slecht vandaag','Waar was je?','Zo niet!','Op de bank 😤']}};
+function cmtLoc(){try{const c=LG(run.lid).c;return c!=='tr'&&CMT_L[c]?CMT_L[c]:null}catch(e){return null}}
+function feedAdd(u,kind,cap,x,ver){run.feed=run.feed||[];run.feed.unshift({id:run.pid++,u,kind,cap,likes:R(800,60000),cm:[{u:pick(FANS),t:pick(CMT_P)}],ncm:R(5,400),liked:false,w:run.week,s:run.season,x:x||{},ver:!!ver});run.feed.length=Math.min(run.feed.length,60)}
+function evCmts(p,c){const L=[];const add=(t,u)=>L.push({u:u||pick(FANS),t});const lc=cmtLoc();
+ if(c.tech&&TECHC[c.tech])add(pick(TECHC[c.tech]));
+ if(c.g>=3)add(pick(['ŞAPKA SENİN 🎩','Üç gol, üç efsane 🔥','Hat-trick kralı 👑']));
+ if(c.clutch)add(pick([`${c.min}. dakikada kalbim durdu 🚨`,'Son dakikaların adamı','Bitti dediğimiz yerde başladı 😭']));
+ if(c.derby&&c.res==='G')add(pick(['Derbide atan unutulmaz ❤️','Şehir senin kardeşim 🔥']));
+ if(lc)add(pick(lc.p),pick(lc.u));
+ if(c.res==='M')add(pick(['Golün güzel ama 3 puan nerede?','Tek başına yetmiyor maalesef']));
+ const rv=Math.random()<.6?{u:clubHandle(c.opp)+'.tribun',t:pick(['Şanslı gol 🙄','Bir dahakine göreceğiz 😤','Abartmayın bu kadar','Bizim defans uyuyordu, o kadar'])}:null;
+ if(rv)L.splice(Math.min(1,L.length),0,rv);
+ while(L.length<2)add(pick(CMT_P));
+ p.cm=L.slice(0,4);p.ncm=Math.max(p.ncm,L.length)}
+function socialExtra(c){const me=myHandle();
+ const rv=gkInfo();
+ if(c.g>=2&&rv&&rv.n&&Math.random()<.55)twAdd({u:{n:rv.n,h:ASCII(rv.n.replace(/\s+/g,'.')),ver:1},t:pick([`Bir maçta ${c.g} gol atınca kral olunmuyor. Sezon sonunda konuşalım ⚽`,`Tebrikler @${me}, ama krallık yarışı daha bitmedi 😉`,`Gol atmak kolay, kupayı kaldırmak zor.`,`@${me} iyi oynadı. Hafta sonu sıra bende 😏`]),big:1});
+ if(c.tech&&c.g&&TECHT[c.tech])twAdd({u:fanU(),t:tpl(TECHT[c.tech],'twtc'+c.tech,c),big:1});
+ if(c.penMiss)twAdd({u:{n:c.opp+' Tribün',h:clubHandle(c.opp)+'.tribun'},t:pick(['Penaltı noktasından yine bekleriz 😂','Kalecimiz milli olur bu gidişle 🧤','Ayakkabını değiştir kardeşim 😂'])});
+ if(c.res==='G'&&Math.random()<.6){const tm=pick(NAMES.tr[0])+' '+pick(NAMES.tr[1]);feedAdd(ASCII(tm.replace(' ','.'))+R(1,99),'pl',pick([`@${me} ile 3 puan! 💪`,`Kanka @${me} bugün şov yaptın 🔥`,`Soyunma odasında DJ @${me} 🎶`,`3 puan + @${me} ile maç sonu kahvesi ☕`]),{club:run.club,name:tm,num:R(2,30)})}
+ if(run.fan>=35&&Math.random()<.4)feedAdd(ASCII(run.last)+run.num+'.fanpage','fanart',pick([`#${run.num} bizimdir 💙`,`${run.first} ${run.last} edit'i hazır 🎬🔥`,`Bu sezonun tüm golleri tek videoda 🎥`,`Taraftar grubu olarak bugün tribündeydik 📣 #${run.num}`]),{club:run.club});
+ run.mem=run.mem||[];
+ const k=c.g>=3?'hat':c.rt>=8?'motm':c.g>0?'goal':null;
+ if(k&&!run.mem.some(m=>m.s===run.season&&m.w===run.week)){let img=null;try{const d=c.goals&&c.goals[0]&&medGet(c.goals[0].still);if(d)img=medPut(mkey('m'),d)}catch(e){}
+  const t=k==='hat'?`${c.opp} maçında hat-trick 🎩`:k==='motm'?`${c.opp} maçında maçın adamı ⭐`:`${c.opp} maçında ${c.g>1?c.g+' gol':'gol'} ⚽ ${c.us}-${c.them}`;
+  run.mem.push({s:run.season,w:run.week,t,img,k});if(run.mem.length>40)run.mem.shift()}
+ const mm=run.mem.find(m=>m.s===run.season-1&&m.w===run.week&&!m.sh);
+ if(mm){mm.sh=1;gramPost('mem',`1 yıl önce bugün: ${mm.t} 🥹`,{img:mm.img,mt:mm.t});run.notif.unshift({t:'Anılar: 1 yıl önce bugünün paylaşımı profilinde 🥹',w:run.week});run.newNotif=(run.newNotif||0)+1}
+ if(run.fan>=40){if(MON.isPrem()){if(!run.verAnn){run.verAnn=1;gramPost('ver','Hesabım artık doğrulandı ✔️ Bu yolda yanımda olan herkese teşekkürler 💙');run.notif.unshift({t:'Futbolgram: Hesabın doğrulandı ✔️',w:run.week});run.newNotif=(run.newNotif||0)+1;news(`${run.first} ${run.last} Futbolgram'da mavi tik aldı`)}}
+  else if(!run.verNag){run.verNag=1;run.notif.unshift({t:'Futbolgram: Hesabın mavi tik için uygun ✔️ (Premium)',w:run.week});run.newNotif=(run.newNotif||0)+1}}
+}
+function pressReact(c,a){const out=[];const bold=(a.f.hoca||0)<0;const me=run.first;
+ const push=(u,t)=>{try{twAdd({u,t,big:bold})}catch(e){}out.push({u,t})};
+ if(bold){push(fanU(),pick([`Bu özgüveni seviyorum 🔥 ${me} konuştu!`,`"${a.l}" 😂 Manşetlik cevap`,`${me} sahada da böyle konuşsun 👑`]));push({n:run.opp+' Tribün',h:clubHandle(run.opp)+'.tribun'},pick(['Sahada görüşürüz 😤','Çok konuşan çok yanılır','Bu sözleri unutmayacağız 📸']))}
+ else{push(fanU(),pick([`Karakter dersi 👏 ${me} çok olgun`,`"${a.l}" İşte bizim oyuncumuz 💙`,'Böyle futbolcuyu herkes ister']));push(fanU(),pick(['Hem iyi oyuncu hem iyi insan','Röportajı izledim, helal olsun 🙏','Mütevazı ol, golünü at ⚽']))}
+ return out}
+const LYO=[
+ {l:'Yorumları kapat',d:'Kafan rahat, risk yok',p:1,ok:['Yorumlar kapandı. Kafan rahatladı ama bazıları "kaçtı" dedi.',{moral:2,fan:-1}]},
+ {l:'Söz ver: "Telafi edeceğim"',d:'Genelde işe yarar',p:.8,ok:['Mesajın taraftardan destek aldı 💙',{fan:3,moral:1}],bad:['"Her hafta aynı söz" dediler. Pek işe yaramadı.',{fan:-1}]},
+ {l:'Sert cevap ver',d:'Viral olabilir… ya da kriz',p:.35,ok:['Cevabın viral oldu! "Karakterli adam" yorumları yağıyor 🔥',{fan:5,moral:3},'{n} eleştirilere sert yanıt verdi, sosyal medya ikiye bölündü'],bad:['Kriz büyüdü, magazin sayfalarına düştün 😬',{fan:-5,moral:-3,hoca:-3},'{n} taraftarla sosyal medyada tartıştı']},
+ {l:'Görmezden gel',d:'Moralin biraz düşer',p:1,ok:['Okumamaya çalıştın ama aklında kaldı.',{moral:-3}]}];
+function lynchShow(c,done){const lc=cmtLoc();
+ const neg=['Bugün sahada yoktun 😤','Maaşını hak et artık','Formayı hak etmiyorsun','Yedek kulübesine!','Telefonu bırak, maça odaklan','Bu sezon bitti senin için','Hoca neden hâlâ oynatıyor?'];
+ const L=pickN(neg,4).map(t=>({u:pick(FANS),t}));
+ if(c.penMiss)L.unshift({u:pick(FANS),t:'O penaltı nasıl kaçar ya?!'},{u:clubHandle(run.opp)+'.tribun',t:'Kalecimiz teşekkür mesajı attı mı? 😂'});
+ if(lc)L.splice(2,0,{u:pick(lc.u),t:pick(lc.n)});
+ const n=Math.max(120,Math.round(followers()*F(.004,.012)));
+ setView(`<div class="ly"><div class="ly-top"><span class="ly-tag">🔥 YORUM YAĞMURU</span><b>Son paylaşımına ${kfmt(n)} yeni yorum</b><small>${esc(run.club)} ${c.us}-${c.them} ${esc(run.opp)} · Maç notun ${c.rt.toFixed(1)}</small></div>
+ <div class="ly-l">${L.slice(0,6).map((m,i)=>`<p style="--d:${(i*.22).toFixed(2)}s">${gAv(m.u,0,28)}<span><b>${esc(m.u)}</b> ${esc(m.t)}</span></p>`).join('')}</div>
+ <p class="ly-q">Ne yapacaksın?</p><div class="ly-a">${LYO.map((o,i)=>`<button class="pc-b" data-i="${i}"><span>${esc(o.l)}</span><em>${esc(o.d)}</em></button>`).join('')}</div></div>`);
+ app.querySelectorAll('.ly-a .pc-b').forEach(b=>b.onclick=()=>{const o=LYO[+b.dataset.i];const ok=Math.random()<o.p;const r=ok?o.ok:o.bad;const t=fx(r[1]);if(r[2])news(r[2].replace('{n}',run.first+' '+run.last));save();SFX.play(ok?'click':'bad');
+  setView(`<div class="ly"><div class="ly-top"><span class="ly-tag">${ok?'✅ SONUÇ':'⚠️ SONUÇ'}</span><b>${esc(r[0])}</b></div><p class="ly-fx">${esc(t||'Etkisi yok')}</p><button class="btn" id="go">DEVAM</button></div>`);go('go',done)})}
+function sponPost(t,bn){const br=(t.match(/@([a-z0-9._]+)/)||[])[1]||'';const now=run.season*100+run.week;run.spW=(run.spW||[]).filter(w=>now-w<10);run.spW.push(now);gramPost('ad',t,{br,bn});
+ if(run.spW.length>=3){const p=run.posts[0];p.cm=[{u:pick(FANS),t:'Hesap reklam panosuna döndü 🙄'},{u:pick(FANS),t:'Parayla değişti bu adam'}];ch('fan',-3);news(`Taraftar ${run.first} ${run.last}'in reklam paylaşımlarına tepkili`);return 'Taraftar "çok reklam" diyor · Ün -3'}
+ return 'Sponsorlu paylaşım profilinde'}
+function dmPhoto(k){const kit=(CLUB(run.lid,run.club)||{k:[0x1c7ed6,0xffffff]}).k;
+ const kid=(x,sc,sk,hr)=>`<div class="kid" style="left:${x}%;--s:${sc};--sk:${sk};--hr:${hr}"><i class="kid-h"></i>${jersey(kit,run.num,64)}</div>`;
+ const one=k==='kid';
+ return `<div class="kidph" style="--a:${hex(kit[0])}">${one?kid(50,1.35,'#e8b48a','#3b2516'):[16,38,62,84].map((x,i)=>kid(x,.95,['#e8b48a','#c98d62','#f0c8a0','#a8704a'][i],['#2b1a10','#5a3a1a','#1a1a1a','#3b2516'][i])).join('')}<span class="kid-cap">${one?'📸 Deniz, #'+run.num+' formasıyla':'🏆 Okul takımı, hepsi #'+run.num}</span></div>`}
 function socialAfterMatch(o){try{
  const goals=recFlush();run.lastStill=goals[0]?goals[0].still:null;
  const c=Object.assign({name:run.first+' '+run.last,club:run.club,tag:clubHandle(run.club),sg:run.sg,sa:run.sa,avg:(run.ratings.length?avg2(run.ratings):0).toFixed(2),goals},o);
  const ms=[10,25,50,75,100,150,200,250,300];const prev=run.cg-c.g;const hit=ms.find(m=>prev<m&&run.cg>=m);if(hit){c.mile=1;c.n=hit}
  c.min=goals[0]?goals[0].m:(o.sm&&o.sm.find(s=>s.r==='gol')||{m:90}).m;
- tribAfterMatch(c);klipAfterMatch(c);return c}catch(e){return null}}
+ const sg=(o.sm||[]).find(x=>x.r==='gol'&&x.tc);c.tech=sg?sg.tc:0;c.penMiss=(o.sm||[]).some(x=>x.t==='penalti'&&!['gol','asist'].includes(x.r));
+ run.lastM={tech:c.tech,penMiss:c.penMiss,still:run.lastStill,rt:o.rt,res:o.res,g:o.g,opp:o.opp,min:c.min};
+ tribAfterMatch(c);klipAfterMatch(c);try{socialExtra(c)}catch(e){}return c}catch(e){return null}}
 function socialWeekOff(){try{const c={name:run.first+' '+run.last,club:run.club};if(run.inj>0&&Math.random()<.7)twAdd({u:fanU(),t:tpl(TWT.inj,'twi',c)});klipNPC()}catch(e){}}
 
 /* ---------- SEASON END ---------- */
@@ -7913,7 +8146,7 @@ const clubHandle=c=>ASCII(c.replace(/\s+/g,''));
 const FANS=['taraftar_kemal','gol.makinesi','futbol.asigi','sahil.ultra','kirmizi.kart','ofsayt.hoca','tribun_sesi','mahalle.forvet','zeynep.fc','burak__34','emre.tribun','sari.lacivert.degil','golcu.annesi','frikik.ustasi','anadolu.kartali.degil'];
 const CMT_P=['Helal olsun kardeşim 👏','Bu sezon senin sezonun 🔥','Kral!','Milli takıma 🇹🇷','Formanı aldım bile','Golü izleyip 10 kere geri sardım','Efsane oluyorsun','Hocaya selam söyle 😄'];
 const CMT_N=['Bugün yoktun sahada...','Maaşını hak et','Gece hayatını azalt biraz','Penaltıyı ben de atardım','Gerekirse yedek kal'];
-function gramPost(kind,cap,x){x=x||{};if(!x.img&&kind==='goal'&&run.lastStill)x.img=run.lastStill;if(!x.img&&SNAPK[kind])x.img=snapPhoto(kind);if(kind==='lux'&&!x.it)x.it=luxItem();const fl=followers();const lk=Math.round(fl*F(.05,.16)*(kind==='lux'?1.4:1));const cm=[];const n=R(1,3);for(let i=0;i<n;i++)cm.push({u:pick(FANS),t:Math.random()<(run.moral>40?.8:.5)?pick(CMT_P):pick(CMT_N)});
+function gramPost(kind,cap,x){x=x||{};if(!x.img&&kind==='goal'&&run.lastStill)x.img=run.lastStill;if(!x.img&&SNAPK[kind])x.img=snapPhoto(kind);if(kind==='lux'&&!x.it)x.it=luxItem();const fl=followers();const lk=Math.round(fl*F(.05,.16)*(kind==='lux'?1.4:1));const cm=[];const n=R(1,3);for(let i=0;i<n;i++){const pos=Math.random()<(run.moral>40?.8:.5),lc=cmtLoc();cm.push(lc&&Math.random()<.65?{u:pick(lc.u),t:pick(pos?lc.p:lc.n)}:{u:pick(FANS),t:pos?pick(CMT_P):pick(CMT_N)})}
  run.posts.unshift({id:run.pid++,u:myHandle(),me:1,kind,cap,likes:lk,cm,ncm:R(n,Math.max(n,Math.round(lk/40))),liked:false,w:run.week,s:run.season,x:x||{}});run.posts.length=Math.min(run.posts.length,30);
  run.notif.unshift({t:`${pick(FANS)} ve ${kfmt(Math.max(1,lk-1))} kişi gönderini beğendi`,w:run.week},{t:`${pick(FANS)} seni takip etmeye başladı`,w:run.week});run.notif.length=Math.min(run.notif.length,30);run.newNotif=(run.newNotif||0)+2}
 function post(t,likes){gramPost('fans',t)}
@@ -7928,7 +8161,7 @@ function gramFeed(first){
  run.feed.length=Math.min(run.feed.length,30);
 }
 function gImg(p){
- if(p.x&&p.x.img){const d=medGet(p.x.img);if(d)return `<div class="gi gi-ph"><img src="${d}" alt="">${p.kind==='goal'||p.kind==='match'?`<span class="gi-sc">${esc(p.x.score||'')}</span>`:''}</div>`}
+ if(p.x&&p.x.img){const d=medGet(p.x.img);if(d)return `<div class="gi gi-ph"><img src="${d}" alt="">${p.kind==='mem'?'<span class="gi-mem">1 YIL ÖNCE BUGÜN</span>':''}${p.kind==='goal'||p.kind==='match'?`<span class="gi-sc">${esc(p.x.score||'')}</span>`:''}</div>`}
  if(p.x&&p.x.it){try{const it=catMap().get(p.x.it);if(it)return `<div class="gi gi-ph gi-it">${YCAT.itemImage(it)}</div>`}catch(e){}}
  const k=p.x.club?(CLUB(p.x.lid||run.lid,p.x.club)||{k:[0x333333,0x111111]}).k:CLUB(run.lid,run.club).k;
  const a=hex(k[0]),b=hex(k[1]);
@@ -7937,6 +8170,9 @@ function gImg(p){
   case 'goal':return `<div class="gi" style="background:radial-gradient(circle at 70% 30%,${a},${b} 60%,#05080c)"><b class="gi-num">${p.me?run.num:R(7,11)}</b><span class="gi-t">GOL</span>${p.x.score?`<span class="gi-s">${esc(p.x.score)}</span>`:''}</div>`;
   case 'train':return `<div class="gi gi-pitch"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#ff7a1a">${[18,38,58,78].map((x,i)=>`<polygon points="${x},${70-i*4} ${x-4},${80-i*4} ${x+4},${80-i*4}"/>`).join('')}</g><circle cx="50" cy="86" r="5" fill="#fff"/></svg><span class="gi-t">ANTRENMAN</span></div>`;
   case 'lux':return `<div class="gi" style="background:linear-gradient(170deg,#1b2735,#05080c)"><svg viewBox="0 0 100 60" class="gi-car" aria-hidden="true"><path d="M8 40 Q12 26 30 24 L44 16 Q60 12 74 22 L88 26 Q94 30 94 40Z" fill="${run.items.yat?'#e8e8e8':'#d6336c'}"/><circle cx="28" cy="42" r="7" fill="#111"/><circle cx="76" cy="42" r="7" fill="#111"/></svg><span class="gi-t">${run.items.yat?'TEKNE KEYFİ':run.items.ev?'YENİ EV':'YENİ ARABA'}</span></div>`;
+  case 'mem':return `<div class="gi" style="background:linear-gradient(160deg,#5f3dc4,#0b1622)"><span class="gi-t">1 YIL ÖNCE BUGÜN</span><b class="gi-mag">${esc(p.x.mt||'')}</b></div>`;
+  case 'ad':return `<div class="gi gi-ad"><span class="gi-t">SPONSORLU</span><b class="gi-mag">@${esc(p.x.br||'')}</b><small>${esc(run.first+' '+run.last)} × ${esc(p.x.bn||'')}</small></div>`;
+  case 'ver':return `<div class="gi" style="background:radial-gradient(circle at 50% 40%,#3897f0,#0b1622 75%)"><span class="gi-vbig">${verified.replace('width="13" height="13"','width="96" height="96"')}</span><span class="gi-t">DOĞRULANDI</span></div>`;
   case 'mag':return `<div class="gi" style="background:#e03131"><span class="gi-t" style="background:#111">SON DAKİKA</span><b class="gi-mag">${esc(p.cap)}</b></div>`;
   case 'pl':{const kk=(CLUB(run.lid,p.x.club)||{k:[0x1c7ed6,0xffffff]}).k;return `<div class="gi" style="background:linear-gradient(160deg,${hex(kk[0])},#0b1622 90%)">${jersey(kk,p.x.num||7,90)}<span class="gi-t">${esc((p.x.name||'').toLocaleUpperCase('tr'))}</span></div>`}
   case 'live':return `<div class="gi" style="background:linear-gradient(160deg,#d6336c,#7048e8)"><span class="gi-t" style="background:#ff3040">🔴 CANLI YAYIN</span><b class="gi-big">${kfmt(p.x.v||0)}</b><span class="gi-s">izleyici</span></div>`;
@@ -8003,7 +8239,7 @@ function gramApp(el,head){
  }else{
   const mine=run.posts;
   h=top+`<div class="igprof"><span class="ring big">${gAv('',1,80)}</span><div class="igk"><span><b>${mine.length}</b>gönderi</span><span><b>${kfmt(followers())}</b>takipçi</span><span><b>${R(180,420)}</b>takip</span></div></div>
-  <div class="igbio"><b>${esc(run.first+' '+run.last)}</b>${VERME()?verified:''}<span>⚽ ${esc(run.posName)} · ${esc(run.club)} #${run.num}</span><span>${flag(run.nat,14)} ${esc(COUNTRIES[run.nat])}${run.agent?' · İletişim: menajerim':''}</span></div>
+  <div class="igbio"><b>${esc(run.first+' '+run.last)}</b>${VERME()?verified:''}${!MON.isPrem()&&run.fan>=40?`<button class="ig-verb" id="igver">${verified} Mavi tike uygunsun · Premium</button>`:''}<span>⚽ ${esc(run.posName)} · ${esc(run.club)} #${run.num}</span><span>${flag(run.nat,14)} ${esc(COUNTRIES[run.nat])}${run.agent?' · İletişim: menajerim':''}</span></div>
   <div class="igbtn"><button>Profili düzenle</button><button>Profili paylaş</button></div>
   <div class="igstories">${['Maçlar','Antrenman','Hayat'].map(x=>`<span class="igst"><span class="ring grey">${gAv(x,0,56)}</span><small>${x}</small></span>`).join('')}</div>
   <div class="igtabs">${gi('grid','none',22)}${gi('reel','none',22)}${gi('tag','none',22)}</div>
@@ -8025,16 +8261,16 @@ function gramApp(el,head){
  q('[data-cap]').forEach(b=>b.onclick=()=>{const k=GR.kind,c=GR.caps[+b.dataset.cap];run.posted=true;
   ({train:()=>fx({fan:2,moral:2}),goal:()=>fx({fan:4}),fans:()=>fx({fan:3,hoca:1}),lux:()=>fx({fan:6,hoca:-4}),mac:()=>fx({fan:2,moral:2}),aile:()=>fx({moral:5}),yemek:()=>fx({hoca:2,risk:-3}),hayir:()=>fx({fan:4,hoca:2}),gece:()=>fx({fan:5,hoca:-5}),challenge:()=>fx({fan:5}),sevgili:()=>fx({rel:6,fan:2})}[k]||(()=>''))();
   gramPost(k,c,{lbl:c});GR={tab:'profile'};gramApp(el);toast('Gönderin paylaşıldı')});
- function gramBind(e2){e2.querySelectorAll('[data-gt]').forEach(b=>b.onclick=()=>{GR={tab:b.dataset.gt};gramApp(el)});document.getElementById('phback').onclick=()=>{GR={tab:'feed'};gramApp(el)};e2.querySelectorAll('[data-like]').forEach(b=>b.onclick=()=>like(b.dataset.like))}
+ function gramBind(e2){const vb=e2.querySelector('#igver');if(vb)vb.onclick=()=>{closePhone();premiumView(()=>home(),'ver')};e2.querySelectorAll('[data-gt]').forEach(b=>b.onclick=()=>{GR={tab:b.dataset.gt};gramApp(el)});document.getElementById('phback').onclick=()=>{GR={tab:'feed'};gramApp(el)};e2.querySelectorAll('[data-like]').forEach(b=>b.onclick=()=>like(b.dataset.like))}
 }
 /* ===== Futbolgram+: DM senaryoları, canlı yayın, soru-cevap, zengin akış ===== */
 const fx=o=>{const out=[];if(o.fan){ch('fan',o.fan);out.push(`Ün ${o.fan>0?'+':''}${o.fan}`)}if(o.moral){ch('moral',o.moral);out.push(`Moral ${o.moral>0?'+':''}${o.moral}`)}if(o.hoca){ch('hoca',o.hoca);out.push(`Hoca ${o.hoca>0?'+':''}${o.hoca}`)}if(o.rel&&run.partner){ch('rel',o.rel);out.push(`İlişki ${o.rel>0?'+':''}${o.rel}`)}if(o.cash){const v=typeof o.cash==='function'?o.cash():o.cash;pay(v,o.why||'Futbolgram');out.push(`${v>0?'+':''}${money(v)}`)}if(o.risk){run.risk=clamp(run.risk+o.risk,1,100);out.push(`Sakatlık riski ${o.risk>0?'+':''}${o.risk}`)}return out.join(' · ')};
 const SAL=()=>LG(run.lid).sal;
 const DMS=[
  {id:'forma',u:'kucuk.taraftar_07',n:'Efe (12)',s:[{t:'Abi merhaba! Ben senin en büyük hayranınım 😍 Doğum günümde formanı imzalayıp gönderebilir misin?',c:[{l:'Tabii kardeşim, adresini menajerime ilet ⚽',r:'GERÇEKTEN Mİ?! Annem ağlıyor şu an 😭❤',f:{fan:3,moral:4}},{l:'Kusura bakma, çok yoğunum',r:'Tamam abi... 😔',f:{fan:-2}}]}]},
- {id:'enerji',u:'voltaj.energy',n:'Voltaj Energy',ver:1,s:[{t:'Merhaba! Voltaj Energy olarak sizinle 3 paylaşımlık bir iş birliği yapmak istiyoruz. Ücret: ${money(SAL()*3)}. Ne dersiniz?',c:[{l:'Kabul, detayları gönderin',r:'Harika! Ürünler bu hafta adresinizde 🔋',f:{cash:()=>SAL()*3,fan:2,hoca:-2,why:'Voltaj Energy reklamı'},nx:1},{l:'Pazarlık: iki katı olur',r:'Biraz düşünelim...',f:{},nx:2},{l:'Teşekkürler, ilgilenmiyorum',r:'Anlıyoruz, başarılar!',f:{hoca:1}}]},
+ {id:'enerji',u:'voltaj.energy',n:'Voltaj Energy',ver:1,s:[{t:'Merhaba! Voltaj Energy olarak sizinle 3 paylaşımlık bir iş birliği yapmak istiyoruz. Ücret: ${money(SAL()*3)}. Ne dersiniz?',c:[{l:'Kabul, detayları gönderin',r:'Harika! Ürünler bu hafta adresinizde 🔋',f:{cash:()=>SAL()*3,fan:2,hoca:-2,why:'Voltaj Energy reklamı',spon:'Maç öncesi enerjim hazır 🔋 #reklam @voltaj.energy'},nx:1},{l:'Pazarlık: iki katı olur',r:'Biraz düşünelim...',f:{},nx:2},{l:'Teşekkürler, ilgilenmiyorum',r:'Anlıyoruz, başarılar!',f:{hoca:1}}]},
   {t:'Bu arada antrenman günü bir story de atabilir misiniz? Hocanız sorun çıkarmaz umarız 😅',c:[{l:'Antrenmandan sonra atarım',r:'Süpersiniz 🙌',f:{fan:1}},{l:'Antrenmanda telefon yok, kusura bakmayın',r:'Profesyonelliğinize saygı duyuyoruz.',f:{hoca:2}}]},
-  {t:'Yönetimle konuştuk: ${money(SAL()*5)} son teklifimiz. Kabul mü?',c:[{l:'Anlaştık 🤝',r:'Sözleşme mailinizde!',f:{cash:()=>SAL()*5,fan:2,hoca:-3,why:'Voltaj Energy reklamı'}},{l:'Yine de hayır',r:'Peki, kapımız açık.',f:{}}]}]},
+  {t:'Yönetimle konuştuk: ${money(SAL()*5)} son teklifimiz. Kabul mü?',c:[{l:'Anlaştık 🤝',r:'Sözleşme mailinizde!',f:{cash:()=>SAL()*5,fan:2,hoca:-3,why:'Voltaj Energy reklamı',spon:'Maç öncesi enerjim hazır 🔋 #reklam @voltaj.energy'}},{l:'Yine de hayır',r:'Peki, kapımız açık.',f:{}}]}]},
  {id:'rakip',u:'tolga.yildiz.10',n:'Tolga Yıldız',ver:1,s:[{t:'Hafta sonu seni cebimden çıkaracağım 😂 Hazır ol çaylak.',c:[{l:'Sahada konuşuruz 😉',r:'Göreceğiz bakalım...',f:{moral:3}},{l:'Story\'de cevap ver: "Konuşan kazanamaz"',r:'Bu story olay oldu 😂',f:{fan:5,hoca:-3}},{l:'Görmezden gel',r:'...',f:{hoca:2}}]}]},
  {id:'dolandirici',u:'futbolgram.destek.0',n:'Futbolgram Destek',s:[{t:'⚠️ Hesabınız topluluk kurallarını ihlal ettiği için 24 saat içinde kapatılacak. Mavi tik için hemen bu bağlantıya tıklayıp şifrenizi girin: futbolgram-verify.co',c:[{l:'Bağlantıya tıkla',r:'Hesabınız doğrulandı ✅ (Ertesi gün kartından para çekildi…)',f:{cash:()=>-Math.max(500,Math.round(run.cash*.1)),fan:-1,why:'Dolandırıcılık'}},{l:'Bildir ve engelle',r:'Bu hesap engellendi.',f:{moral:1}}]}]},
  {id:'kaptanrica',u:'emre.kaptan10',n:'Emre (Kaptan)',s:[{t:'Genç oyuncular seni örnek alıyor. Antrenmandan sonra kalıp onlara biraz şut çalıştırır mısın? ⚽',c:[{l:'Tabii kaptan, ben de gelirim',r:'Helal olsun, hoca da çok memnun kaldı 👏',f:{hoca:3,fan:1}},{l:'Bu hafta çok yorgunum',r:'Tamam, başka zaman.',f:{moral:1,hoca:-2}}]}]},
@@ -8059,15 +8295,22 @@ const DMS=[
  {id:'cizer',u:'cizer.ayse',n:'Ayşe Çizer',s:[{t:'Gol sevincini çizdim, nasıl olmuş? 🎨',c:[{l:'Muhteşem! Profilimde paylaşıyorum',r:'Ayy çok mutlu oldum 😭🎨',f:{fan:3,moral:3}},{l:'Eline sağlık ❤',r:'🥰',f:{moral:2}}]}]},
  {id:'takim',u:'',n:'',dyn:2,s:[{t:'Kanka cumartesi maçtan sonra takımla yemek var, geliyor musun? 🍕',c:[{l:'Geliyorum, beni bekleyin',r:'Süper, masa ayırttık 🍕',f:{moral:5,hoca:1}},{l:'Dinlenmem lazım, kusura bakma',r:'Tamam kanka, iyi dinlen.',f:{risk:-2}}]}]},
  {id:'menajer2',u:'elite.sports.mgmt',n:'Elite Sports Management',ver:1,cond:()=>run.agent<2,s:[{t:'Merhaba, kariyerini bir üst seviyeye taşımak istiyoruz. Yeni menajerin olmamızı ister misin?',c:[{l:'Görüşelim',r:'Telefonundaki Menajer uygulamasından bizi bulabilirsin 📈',f:{moral:3}},{l:'Şu anki menajerimden memnunum',r:'Sadakate saygı duyuyoruz.',f:{}}]}]},
+ {id:'kucuk2',u:'minik.golcu.anne',n:'Elif (Deniz\'in annesi)',ph:'kid',s:[{t:'Merhaba! Oğlum Deniz 8 yaşında, senin formanla yatıp kalkıyor 😊 Yarın doğum günü, ona bir sesli mesaj atabilir misin?',c:[{l:'Sesli mesaj gönder 🎙️',r:'Deniz mesajı 20 kere dinledi, ağlıyoruz şu an 😭💙',f:{fan:3,moral:4}},{l:'İmzalı forma gönder 🎁',r:'İnanamıyoruz! Okula formayla gitti 😍',f:{cash:()=>-Math.round(SAL()*.2),fan:4,moral:5,why:'İmzalı forma kargosu'}},{l:'Teşekkürler, sevgiler 🙏',r:'Çok mutlu oldu 😊',f:{fan:1}}]}]},
+ {id:'kucuk3',u:'okul.takimi.hoca',n:'Murat Öğretmen',ph:'kids',cond:()=>run.fan>=20,s:[{t:'Okul takımımız il şampiyonu oldu! Çocukların hepsi senin numaranı istedi 😄 Takıma bir mesajın olur mu?',c:[{l:'Okula gelip tebrik ederim ⚽',r:'Çocuklar seni görünce çıldırdı! Fotoğraflar gazetede 📸',f:{fan:5,moral:4,hoca:1}},{l:'Video mesaj gönder 🎥',r:'Video okulun panosunda 😊',f:{fan:3,moral:2}}]}]},
+ {id:'sp_saat',u:'chrono.lux',n:'Chrono Lux',ver:1,cond:()=>run.fan>=25,s:[{t:'Merhaba! Yeni koleksiyonumuz için tek bir sponsorlu paylaşım: ${money(SAL()*2)}. Saat de hediye ⌚',c:[{l:'Kabul, paylaşırım',r:'Harika! Ödeme yolda ⌚',f:{cash:()=>SAL()*2,why:'Chrono Lux paylaşımı',spon:'Bileğimde yeni dostum ⌚ #reklam @chrono.lux'}},{l:'Teşekkürler, şimdilik hayır',r:'Anlıyoruz, kapımız açık!',f:{}}]}]},
+ {id:'sp_kulak',u:'beatbox.audio',n:'BeatBox Audio',ver:1,cond:()=>run.fan>=20,s:[{t:'Maç öncesi soyunma odasında kulaklığımızla bir fotoğraf: ${money(Math.round(SAL()*1.5))} 🎧',c:[{l:'Olur, maç günü paylaşırım',r:'Süper! Kulaklık kargoda 🎧',f:{cash:()=>Math.round(SAL()*1.5),why:'BeatBox paylaşımı',spon:'Maç günü modu: açık 🎧 #reklam @beatbox.audio'}},{l:'Soyunma odası özel, kusura bakmayın',r:'Saygı duyuyoruz.',f:{hoca:2}}]}]},
+ {id:'sp_yemek',u:'hizli.paket',n:'Hızlı Paket',ver:1,cond:()=>run.fan>=15,s:[{t:'Bu akşam siparişini bizden ver, bir story at: ${money(SAL())} + 1 yıl ücretsiz teslimat 🛵',c:[{l:'Tamamdır 🍕',r:'Siparişin yolda 🛵',f:{cash:()=>SAL(),why:'Hızlı Paket paylaşımı',spon:'Maç sonrası ödül 🍕 #reklam @hizli.paket'}},{l:'Diyetteyim, olmaz 😅',r:'Hoca da memnun olur 😄',f:{hoca:1}}]}]},
+ {id:'sp_oto',u:'motor.premium',n:'Motor Premium',ver:1,cond:()=>run.fan>=45,s:[{t:'Yeni modelimizin lansman yüzü olmanızı istiyoruz. Tek paylaşım: ${money(SAL()*4)} 🚗',c:[{l:'Anlaştık 🤝',r:'Lansman videosu hazır 🚗',f:{cash:()=>SAL()*4,fan:2,why:'Motor Premium reklamı',spon:'Yeni yol arkadaşım 🚗 #reklam @motor.premium'}},{l:'Şu an değil',r:'Bir dahaki modelde görüşürüz.',f:{}}]}]},
+ {id:'gazeteci',u:'spor.muhabiri.can',n:'Can Demir (Muhabir)',ver:1,cond:()=>run.fan>=18,s:[{t:'Merhaba, yarın gazetede "Büyük kulüpten teklif var" haberi çıkacak. Bir yorumun var mı?',c:[{l:'Yorum yok, odak kulübüm',r:'Anlaşıldı, öyle yazıyorum.',f:{hoca:3}},{l:'Güzel haber, bakalım 😉',r:'Manşet hazır 🔥',f:{fan:4,hoca:-3}},{l:'Tamamen yalan, yazmayın',r:'Kaynağımız sağlam, yazacağız.',f:{moral:-1,fan:1}}]}]},
  {id:'kafe',u:'kahve.duragi',n:'Kahve Durağı',ver:1,s:[{t:'Kafemize gelirseniz menüde sizin adınıza bir içecek çıkaracağız: "Golcü Latte" ☕',c:[{l:'Harika fikir, gelirim!',r:'Kuyruk kapıya kadar 😄',f:{fan:3,moral:2}},{l:'Belki sezon sonunda',r:'Bekliyoruz ☕',f:{}}]}]}];
 function dmTick(n){run.dm=run.dm||{th:[],used:[]};const pool=DMS.filter(d=>!run.dm.used.includes(d.id)&&(!d.cond||d.cond()));for(let k=0;k<n&&pool.length;k++){const d=pool.splice(Math.floor(Math.random()*pool.length),1)[0];run.dm.used.push(d.id);if(run.dm.used.length>=DMS.length-2)run.dm.used=run.dm.used.slice(-6);
  let u=d.u,nm=d.n,ver=d.ver;if(d.dyn===1){u=ASCII(run.partner)+'.'+R(1,99);nm=run.partner}if(d.dyn===2){const nm2=pick(NAMES.tr[0])+' '+pick(NAMES.tr[1]);u=ASCII(nm2.replace(' ','.'))+R(1,99);nm=nm2+' (takım arkadaşın)'}
- const th={id:run.pid++,sc:d.id,u,n:nm,ver,st:0,msgs:[{me:0,t:tplT(d.s[0].t)}],unread:1,w:run.week};run.dm.th.unshift(th);run.newNotif=(run.newNotif||0)+1}}
+ const th={id:run.pid++,sc:d.id,u,n:nm,ver,st:0,msgs:(d.ph?[{me:0,ph:d.ph}]:[]).concat([{me:0,t:tplT(d.s[0].t)}]),unread:1,w:run.week};run.dm.th.unshift(th);run.newNotif=(run.newNotif||0)+1}}
 const tplT=t=>t.replace(/\$\{money\(([^}]*)\)\}/g,(m,e)=>money(eval(e)));
 const dmUnread=()=>((run.dm||{}).th||[]).filter(t=>t.unread).length;
 function dmReply(th,i){const d=DMS.find(x=>x.id===th.sc);const st=d.s[th.st];const c=st.c[i];th.msgs.push({me:1,t:c.l});th.msgs.push({me:0,t:c.r});
- const f=Object.assign({},c.f);if(f.partner){if(!run.partner){run.partner=th.n.split(' ')[0];run.rel=60;news(`${run.partner} ile birlikteliğin magazinde!`)}delete f.partner}
- const res=fx(f);if(res)th.msgs.push({sys:1,t:res});if(c.nx!=null){th.st=c.nx;th.msgs.push({me:0,t:tplT(d.s[c.nx].t)})}else th.done=1;th.unread=0;saveRun()}
+ const f=Object.assign({},c.f);let spT=null;if(f.spon){spT=f.spon;delete f.spon}if(f.partner){if(!run.partner){run.partner=th.n.split(' ')[0];run.rel=60;news(`${run.partner} ile birlikteliğin magazinde!`)}delete f.partner}
+ const res=fx(f);if(res)th.msgs.push({sys:1,t:res});if(spT){const bk=sponPost(spT,th.n);if(bk)th.msgs.push({sys:1,t:bk})}if(c.nx!=null){th.st=c.nx;th.msgs.push({me:0,t:tplT(d.s[c.nx].t)})}else th.done=1;th.unread=0;saveRun()}
 /* ---- IG tarzı mesaj kutusu (telefon + Futbolgram) ---- */
 function igInbox(tab){
  run.dm=run.dm||{th:[],used:[]};const gram=run.dm.th,ph=Object.keys(run.threads);const pend=pending();
@@ -8076,11 +8319,11 @@ function igInbox(tab){
  <div class="dms">${gi('search','none',16)}<span>Ara</span></div>
  <div class="dmnotes">${notes.map(n=>`<div><em>${esc(n.t)}</em>${n.me?gAv('',1,56):gAv(n.u,0,56)}<small>${esc(n.u)}</small></div>`).join('')}</div>
  <div class="dmtabs"><button data-dt="gen" class="${tab==='gen'?'on':''}">Genel${pend?` <i>${pend}</i>`:''}</button><button data-dt="gram" class="${tab==='gram'?'on':''}">Futbolgram${dmUnread()?` <i>${dmUnread()}</i>`:''}</button><button data-dt="req">İstekler</button></div>
- <div class="dml">${tab==='gram'?(gram.length?gram.map(t=>{const last=t.msgs.filter(m=>!m.sys).slice(-1)[0];return `<button class="dmr ${t.unread||(!t.done&&last&&!last.me)?'un':''}" data-gth="${t.id}">${gAv(t.u||t.n,0,52)}<span><b>${esc(t.u||t.n)}${t.ver?verified:''}</b><small>${last.me?'Sen: ':''}${esc(I18N.tr(last.t)).slice(0,40)} · ${Math.max(0,run.week-t.w)||'şimdi'}${run.week-t.w>0?' hf':''}</small></span>${t.unread||(!t.done&&!last.me)?'<i class="dot2"></i>':gi('cmt','none',20)}</button>`}).join(''):'<p class="ph-empty">Henüz Futbolgram mesajın yok. Ünün arttıkça mesajlar gelir.</p>')
+ <div class="dml">${tab==='gram'?(gram.length?gram.map(t=>{const last=t.msgs.filter(m=>!m.sys&&!m.ph).slice(-1)[0];return `<button class="dmr ${t.unread||(!t.done&&last&&!last.me)?'un':''}" data-gth="${t.id}">${gAv(t.u||t.n,0,52)}<span><b>${esc(t.u||t.n)}${t.ver?verified:''}</b><small>${last.me?'Sen: ':''}${esc(I18N.tr(last.t)).slice(0,40)} · ${Math.max(0,run.week-t.w)||'şimdi'}${run.week-t.w>0?' hf':''}</small></span>${t.unread||(!t.done&&!last.me)?'<i class="dot2"></i>':gi('cmt','none',20)}</button>`}).join(''):'<p class="ph-empty">Henüz Futbolgram mesajın yok. Ünün arttıkça mesajlar gelir.</p>')
   :tab==='req'?'<p class="ph-empty">Mesaj isteği yok.</p>'
   :(ph.length?ph.map(f=>{const L=run.threads[f];const last=L[L.length-1];const pd=run.inbox.some(m=>!m.done&&m.from===f);return `<button class="dmr ${pd?'un':''}" data-th="${esc(f)}">${gAv(f,0,52)}<span><b>${esc(f)}</b><small>${last.me?'Sen: ':''}${esc(I18N.tr(last.t)).slice(0,40)}</small></span>${pd?'<i class="dot2"></i>':gi('cmt','none',20)}</button>`}).join(''):'<p class="ph-empty">Henüz mesaj yok.</p>')}</div>`}
 function igChat(name,msgs,choices,ver,sub){return `<div class="dmh dmch"><button class="ph-back" id="phback" aria-label="Geri">‹</button>${gAv(name,0,32)}<b>${esc(name)}${ver?verified:''}<small>${esc(sub||'Futbolgram')}</small></b><span>${gi('send','none',20)}</span></div>
- <div class="dmc" id="chat"><div class="dmc-top">${gAv(name,0,72)}<b>${esc(name)}</b><small>${esc(sub||'Futbolgram')} · ${R(1,900)}B takipçi</small></div>${msgs.map(m=>m.sys?`<p class="sys">${esc(m.t)}</p>`:`<p class="${m.me?'me':''}">${esc(m.t)}</p>`).join('')}</div>
+ <div class="dmc" id="chat"><div class="dmc-top">${gAv(name,0,72)}<b>${esc(name)}</b><small>${esc(sub||'Futbolgram')} · ${R(1,900)}B takipçi</small></div>${msgs.map(m=>m.ph?`<div class="dm-ph">${dmPhoto(m.ph)}</div>`:m.sys?`<p class="sys">${esc(m.t)}</p>`:`<p class="${m.me?'me':''}">${esc(m.t)}</p>`).join('')}</div>
  ${choices&&choices.length?`<div class="dmq">${choices.map((c,i)=>`<button data-rep="${i}">${esc(c)}</button>`).join('')}</div>`:`<div class="dmin"><span>Mesaj...</span>${gi('heart','none',20)}</div>`}`}
 /* ---- Canlı yayın ---- */
 const LIVEQ=[['Bu sezon kaç gol atacaksın?',[['20\'den fazla, söz! 🔥',{fan:3,hoca:-1}],['Takım kazansın yeter',{fan:1,hoca:2}],['Sürpriz olsun 😉',{fan:2}]]],['Hocayla aran nasıl?',[['Babam gibi, çok saygım var',{hoca:3}],['Bazen anlaşamıyoruz 😅',{fan:3,hoca:-4}]]],['Sevgilin var mı? 👀',[['Özel hayat özel kalsın',{moral:1}],['Belki 😏',{fan:4,rel:-2}],[run=>run&&run.partner?'Evet, çok mutluyum ❤':'Yok, odak futbol',{fan:2,rel:4}]]],['En sevdiğin futbolcu kim?',[['Kendi takım kaptanım',{hoca:1,moral:2}],['Avrupa\'daki büyük yıldızlar',{fan:2}]]],['Yurt dışına gider misin?',[['Hayalim Avrupa! ✈️',{fan:3,hoca:-2}],['Önce kulübüm',{hoca:3}]]],['Gol sevincini bize öğret!',[['Kameraya gösteriyor 🙌',{fan:4,moral:2}],['Sahada görürsünüz 😉',{fan:2}]]],['Antrenmanda en zorlandığın şey?',[['Kondisyon koşuları 😩',{fan:2}],['Hiçbir şey, makineyim',{fan:3,hoca:-1}]]],['Bize bir taktik ver hocam 😂',[['Topu kaleye at, gol olsun',{fan:3}],['Sırrımı söylemem 🤫',{fan:1,moral:1}]]]];
