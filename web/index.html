@@ -5381,7 +5381,7 @@ function step(dt){
   }
   if(A.type==='frikik'&&!A.wallDone){E.wall.forEach(w=>{w.position.y=Math.max(0,Math.sin(Math.min(Math.PI,A.t*6))*.4)});
    if(pz>A.wall.z&&b.z<=A.wall.z){A.wallDone=true;if(Math.abs(b.x-A.wall.x)<1.15&&b.y<2.05){A.v.z=-A.v.z*.3;A.v.x*=.3;return endAttempt(A,'baraj')}}}
-  if(!A.slowed&&b.z<6.5&&A.v.z<0&&Math.abs(A.tx)<3.4&&A.ty<2.3&&Math.abs(A.dive-A.tx)>A.kr*.8){A.slowed=true;E.ts=.33}
+  if(!A.slowed&&A.tech&&A.tech!=='normal'&&b.z<6.5&&A.v.z<0&&Math.abs(A.tx)<3.4&&A.ty<2.3&&Math.abs(A.dive-A.tx)>A.kr*.8){A.slowed=true;E.ts=.33}
   if(!A.crossed&&b.z<=.35){A.crossed=true;E.ts=1;
    const reach=A.kr*(b.y>2?.75:1),kx=K.position.x;
    if(Math.abs(b.x-kx)<reach&&b.y<2.3){A.v.z=Math.abs(A.v.z)*.35;A.v.x=(b.x-kx)*3;A.v.y=2;return endAttempt(A,'kurtardi')}
