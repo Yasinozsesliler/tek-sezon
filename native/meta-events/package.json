@@ -1,0 +1,9 @@
+{
+  "name": "tek-sezon-meta-events",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Meta (Facebook) SDK: uygulama yükleme ve olay ölçümü (yalnızca iOS)",
+  "main": "index.js",
+  "capacitor": { "ios": { "src": "ios" } },
+  "files": ["ios/Sources", "Package.swift", "index.js"]
+}

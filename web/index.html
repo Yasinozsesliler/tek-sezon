@@ -5781,7 +5781,11 @@ function gramStory(el,stories,i){
 }
 
 /* ===== Firebase Analytics olayları (yalnızca telefonda; window.TS_FB native.js'den gelir, yoksa sessiz) ===== */
-function FA(n,p){try{const F=window.TS_FB;if(!F)return;const r=(typeof run!=='undefined'&&run)?run:null;
+/* Meta SDK (yalnızca iOS, Meta reklam ölçümü): önemli anları Meta'ya da bildir */
+const META_EV={first_career_start:['fb_mobile_complete_registration'],matches_1:['fb_mobile_tutorial_completion'],matches_10:['fb_mobile_achievement_unlocked',{fb_description:'10 matches'}],season_end:['fb_mobile_level_achieved'],paywall_view:['paywall_view'],daily_play:['daily_play'],cup_play:['cup_play']};
+function MA(n,p){try{const P=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.MetaEvents;if(!P)return;const m=META_EV[n];if(!m)return;
+ const q=Object.assign({},m[1]||{});if(n==='season_end'&&typeof run!=='undefined'&&run)q.fb_level=String(run.season||1);P.logEvent({name:m[0],params:q}).catch(()=>{})}catch(e){}}
+function FA(n,p){MA(n,p);try{const F=window.TS_FB;if(!F)return;const r=(typeof run!=='undefined'&&run)?run:null;
  F.ev(n,Object.assign({prem:MON.isPrem()?1:0,season:r?(r.season||0):0,lvl:r?(LG(r.lid).lvl||0):0},p||{}))}catch(e){}}
 function FAU(){try{const F=window.TS_FB;if(!F)return;const r=(typeof run!=='undefined'&&run)?run:null;F.up('premium',MON.isPrem()?'yes':'no');F.up('lang',document.documentElement.lang||'tr');
  F.up('careers',String(meta.runs||0));if(r){F.up('mode',String(r.mode||'classic'));F.up('league',String(r.lid||''))}}catch(e){}}
