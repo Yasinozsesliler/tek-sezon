@@ -1,5 +1,6 @@
 Tek Sezon 1.3.3
 
+• YENİ: Hızlı Geç! Maçları oynamadan haftaları simüle et, önceliğini seç (antrenman, dengeli, dinlenme). Her sezon 1 ücretsiz deneme.
 • Yeni başlangıç: futbolcun hazır gelir, hemen seçme maçına çıkarsın.
 • Seçme maçındaki performansın hocanın sana güvenini etkiler.
 • Sözleşmede otomatik imza seçeneği.

@@ -1,5 +1,6 @@
 Tek Sezon 1.3.3
 
+• NEW: Quick Sim! Simulate weeks without playing and pick your priority (training, balanced, rest). 1 free try every season.
 • New start: your player is ready, jump straight into a trial match.
 • Your trial performance affects the coach's trust in you.
 • Automatic signature option on the contract.
