@@ -1945,7 +1945,7 @@ function init3D(){
  if(E)return E;
  if(!window.THREE)return null;
  const renderer=new THREE.WebGLRenderer({antialias:true});
- renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+ renderer.setPixelRatio(Math.min((window.devicePixelRatio||1)>2.5?1.75:2,window.devicePixelRatio||1));
  renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.82;
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  const scene=new THREE.Scene();scene.background=mkTex(4,256,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#03070d');gr.addColorStop(.45,'#0a1a2c');gr.addColorStop(.75,'#16324d');gr.addColorStop(1,'#0c1a26');g.fillStyle=gr;g.fillRect(0,0,w,h)});scene.fog=new THREE.Fog(0x08131d,45,120);
@@ -2055,6 +2055,7 @@ function init3D(){
   const TB=await L.actor({shirt:0xffd23f,shorts:0x0f4a2c,socks:0xffd23f,skin:0xe0ac85,hair:0x6b4a2a});TB.o.visible=false;scene.add(TB.o);E.TB=TB;
   const bn=(A,n)=>A.o.getObjectByName('mixamorig'+n);PA.bones={la:bn(PA,'LeftArm'),ra:bn(PA,'RightArm'),sp:bn(PA,'Spine'),nk:bn(PA,'Neck'),hd:bn(PA,'Head'),s2:bn(PA,'Spine2')};
   E.actors.push(PA,KA,TA,TB);E.ready=true;
+  setTimeout(()=>{try{const hid=[];scene.traverse(o=>{if(!o.visible){hid.push(o);o.visible=true}});renderer.compile(scene,E.camera);hid.forEach(o=>o.visible=false)}catch(e){}},60);/* ilk gol/efekt anında shader derleme takılmasın */
  }).catch(err=>{E.failed=String(err)});
  const cv=renderer.domElement;
  const px=e=>{const r=cv.getBoundingClientRect();return ((e.clientX-r.left)/r.width*2-1)*7.5};
@@ -2083,7 +2084,7 @@ function tick(now){
  for(const a of E.actors)if(a.o.visible)a.mixer.update(dt);
  E._hu=false;if(E.pv&&!S&&E.locker&&E.locker.visible){headUp();E._hu=true}
  if(E.mo&&!S){E.moT+=dt;const a=Math.sin(E.moT*.12)*.28;const R7=E.moR||7.4;E.cam.set(Math.sin(a-.3)*R7,1.6+Math.sin(E.moT*.2)*.06,12-Math.cos(a-.3)*R7);if(E.moLk)E.look.set(E.moLk[0],E.moLk[1],E.moLk[2]);if(!E._hu){headUp();E._hu=true}}
- if(E.pose&&E.PA.bones){const B=E.PA.bones,q=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),E.pose.k*E.pose.a);B.la.quaternion.multiply(q);B.ra.quaternion.multiply(q)}
+ if(E.pose&&E.PA.bones){const B=E.PA.bones,q=(E._pq=E._pq||new THREE.Quaternion()).setFromAxisAngle(E._px=E._px||new THREE.Vector3(1,0,0),E.pose.k*E.pose.a);B.la.quaternion.multiply(q);B.ra.quaternion.multiply(q)}
  if(E.conf.visible){const p=E.conf.geometry.attributes.position;for(let i=0;i<p.count;i++){E.cv2[i*3+1]-=dt*3.2;p.array[i*3]+=E.cv2[i*3]*dt;p.array[i*3+1]+=E.cv2[i*3+1]*dt;p.array[i*3+2]+=E.cv2[i*3+2]*dt}p.needsUpdate=true}
  if(E.bring.visible)E.bring.quaternion.copy(E.camera.quaternion);
  if(E.spin&&E.player)E.player.rotation.y+=dt*.6;
@@ -2109,6 +2110,9 @@ function tick(now){
  {const tf=fovFit(E.fov||52);if(Math.abs(E.camera.fov-tf)>.05){E.camera.fov+=(tf-E.camera.fov)*k;E.camera.updateProjectionMatrix()}}
  E.renderer.render(E.scene,E.camera);
  if(REC.on||REC.want)recTick(now);
+ if(real>0){const Q=E.q||(E.q={n:0,s:0,lvl:0,cool:0});Q.n++;Q.s+=real;if(Q.cool>0)Q.cool-=real;
+  if(Q.n>=90){const av=Q.s/Q.n;Q.n=0;Q.s=0;
+   if(av>.024&&Q.lvl<2&&Q.cool<=0){Q.lvl++;Q.cool=4;const PR=[Math.min(2,window.devicePixelRatio||1),1.5,1.2][Q.lvl];E.renderer.setPixelRatio(Math.min(PR,window.devicePixelRatio||1));resize3D();if(Q.lvl>=2){E.renderer.shadowMap.type=THREE.PCFShadowMap;E.renderer.shadowMap.needsUpdate=true}}}}
  E.raf=requestAnimationFrame(tick);
 }
 /* ---- session: a series of attempts (training) or moments (match) ---- */
@@ -5297,13 +5301,16 @@ const mkey=p=>p+Date.now().toString(36)+R(100,999);
 const REC={on:0,f:[],last:0,keep:0,until:0,want:0,still:null,q:[]};
 function recStart(A){if(window.__bot&&!window.__recT)return;if(!E||!E.renderer||!S||S.mode!=='match')return;REC.on=1;REC.f=[];REC.last=0;REC.keep=0;REC.want=0;REC.still=null;REC.A=A;REC.m=M&&M.mins?M.mins[S.i]:0}
 function recGoal(){if(!REC.on)return;REC.keep=1;REC.until=performance.now()+2300;REC.want=performance.now()+260}
-function recDrop(){REC.on=0;REC.f=[];REC.keep=0;REC.want=0}
+function recDrop(){if(REC.f&&REC.f.length&&REC.pool.length<40)REC.pool.push(...REC.f.splice(0,40-REC.pool.length));REC.on=0;REC.f=[];REC.keep=0;REC.want=0}
 function recFin(){const A=REC.A;if(REC.f.length>=5)REC.q.push({f:REC.f,still:REC.still,m:REC.m,ty:A&&A.type,vr:A&&A.vr&&A.vr.n,sc:M?`${M.us}-${M.them}`:''});REC.on=0;REC.f=[];REC.keep=0;REC.still=null}
+const REC_AIM={aimPick:1,aimX:1,aimY:1,pp:1,vk1:1,intro:1,wait:1};REC.pool=[];
+function recCv(w,h){const c=REC.pool.pop()||document.createElement('canvas');if(c.width!==w)c.width=w;if(c.height!==h)c.height=h;return c}
 function recTick(now){try{const src=E.renderer.domElement;if(!src.width)return;
- const grab=w=>{const c=document.createElement('canvas');c.width=w;c.height=Math.round(w*src.height/src.width);c.getContext('2d').drawImage(src,0,0,c.width,c.height);return c};
- if(REC.want&&now>=REC.want){REC.want=0;REC.still=grab(400)}
+ const grab=(w,keep)=>{const h=Math.round(w*src.height/src.width);const c=keep?document.createElement('canvas'):recCv(w,h);if(keep){c.width=w;c.height=h}c.getContext('2d',{alpha:false}).drawImage(src,0,0,w,h);return c};
+ if(REC.want&&now>=REC.want){REC.want=0;REC.still=grab(400,1)}
  if(!REC.on)return;
- if(now-REC.last>=100){REC.last=now;REC.f.push(grab(230));if(REC.f.length>32)REC.f.shift()}
+ const A=S&&S.A;if(A&&REC_AIM[A.phase]&&!REC.keep)return;
+ if(now-REC.last>=150){REC.last=now;REC.f.push(grab(180));if(REC.f.length>22)REC.pool.push(REC.f.shift())}
  if(REC.keep&&now>REC.until)recFin()}catch(e){recDrop()}}
 /* Maç bitince kareleri JPEG'e çevirip saklar; her gol için {clip,still} döner */
 function recFlush(){if(REC.keep)recFin();recDrop();const out=[];
