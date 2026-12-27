@@ -1169,6 +1169,65 @@ html:has(.tm),html:has(.tm) body{overflow:hidden;height:100%}
 .st2-b em{animation:st2B .7s cubic-bezier(.2,.9,.2,1) both;animation-delay:calc(var(--d) + 120ms);transform-origin:left}
 .st2-b i.l em{transform-origin:right}
 @keyframes st2B{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.fh2{border-radius:4px;overflow:hidden;background:#0c1118;box-shadow:0 10px 26px rgba(0,0,0,.4)}
+.fh2-top{display:flex;justify-content:space-between;align-items:center;padding:8px 10px 6px;color:#b8c1cc;font:600 12px Barlow,sans-serif}
+.fh2-tag{background:#fff;color:#0c1118;font:900 15px/1 "Barlow Condensed",sans-serif;letter-spacing:2px;padding:5px 12px;transform:skewX(-10deg)}
+.fh2-sb{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;margin:4px 0 0}
+.fh2-t{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px 10px;background:linear-gradient(180deg,var(--c),color-mix(in srgb,var(--c) 72%,#000));color:var(--t);border-bottom:4px solid var(--c2);text-align:center}
+.fh2-t b{font:800 16px/1.05 "Barlow Condensed",sans-serif;letter-spacing:.5px;text-transform:uppercase;max-width:100%}
+.fh2-t.a{clip-path:polygon(0 0,100% 0,92% 100%,0 100%)}
+.fh2-t.b{clip-path:polygon(8% 0,100% 0,100% 100%,0 100%)}
+.fh2-sc{display:flex;align-items:center;gap:6px;padding:0 14px;background:#f4f5f7;color:#0c1118;margin:10px -6px;z-index:1;transform:skewX(-10deg);box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.fh2-sc b{font:900 58px/1 "Barlow Condensed",sans-serif;transform:skewX(10deg);min-width:.6em;text-align:center}
+.fh2-sc span{width:10px;height:4px;background:#0c1118}
+.fh2-gl{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:8px 12px;background:#f4f5f7;color:#1a222c}
+.fh2-gl ul{list-style:none;margin:0;padding:0;display:grid;gap:4px;font:700 13px/1.2 Barlow,sans-serif}
+.fh2-gl ul.r{text-align:right}
+.fh2-gl li i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#1a222c;margin-right:5px;vertical-align:1px}
+.fh2-gl ul.r li i{margin:0 5px 0 0}
+.fh2-gl li b{color:#c8102e}
+.fh2-gl li small{display:block;font-weight:600;color:#6a7480;font-size:11px}
+.fh2-res{display:grid;grid-template-columns:auto 1fr 1fr;align-items:stretch;font:800 14px/1 "Barlow Condensed",sans-serif;letter-spacing:1.5px;color:#fff}
+.fh2-res>*{display:flex;align-items:center;justify-content:center;padding:9px 12px}
+.fh2-res b{font-size:18px;letter-spacing:2.5px}
+.fh2-res.rG,.fh2-res.rB,.fh2-res.rM{background:none!important;border:0!important;color:#fff!important}.fh2-res.rG b{background:#16a34a}.fh2-res.rB b{background:#b7791f}.fh2-res.rM b{background:#c81e1e}
+.fh2-res span{background:#1a222c;border-left:1px solid rgba(255,255,255,.08)}
+.fh2-res em{font-style:normal;margin-left:6px}.fh2-res em.up{color:#4ade80}.fh2-res em.dn{color:#f87171}
+.tvp{background:#f2f3f5;color:#121820;border-radius:4px;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.35);margin:0}
+.tvp-h{display:flex;justify-content:space-between;align-items:center;background:#121820;color:#fff;padding:8px 12px}
+.tvp-h b{font:800 16px/1 "Barlow Condensed",sans-serif;letter-spacing:2px;border-left:4px solid #ffd23f;padding-left:8px}
+.tvp-h small{color:#a9b3bf;font:600 11.5px Barlow,sans-serif}
+.tvp-r{display:grid;align-items:center;padding:8px 12px;border-top:1px solid #dfe2e7}
+.tvp-r:nth-child(even){background:#e9ebee}
+.au{grid-template-columns:34px 1fr auto 26px;gap:8px}
+.au-w{font:800 13px "Barlow Condensed",sans-serif;color:#6a7480}
+.au-o{display:flex;align-items:center;gap:6px;font:700 14px Barlow,sans-serif;flex-wrap:wrap}
+.au-o small{width:100%;padding-left:24px;color:#b7791f;font-weight:700;font-size:11.5px}
+.au-s{font:900 20px "Barlow Condensed",sans-serif}
+.au-k{font:900 13px/22px "Barlow Condensed",sans-serif;text-align:center;color:#fff;border-radius:2px;font-style:normal}
+.au{color:#121820}.au.auG .au-k{background:#16a34a}.au.auB .au-k{background:#b7791f}.au.auM .au-k{background:#c81e1e}
+.ef3-g{display:grid;grid-template-columns:repeat(4,1fr)}
+.ef3-g div{display:grid;gap:3px;padding:10px 6px;text-align:center;border-left:1px solid #dfe2e7}
+.ef3-g div:first-child{border-left:0}
+.ef3-g small{font:700 10.5px Barlow,sans-serif;letter-spacing:.8px;color:#5b6573}
+.ef3-g b{font:900 22px/1 "Barlow Condensed",sans-serif;color:#5b6573}
+.ef3-g .up b{color:#15803d}.ef3-g .dn b{color:#c81e1e}
+.nx2-v{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch}
+.nx2-t{display:flex;align-items:center;gap:8px;padding:10px;background:var(--c);color:var(--t);font:800 15px/1.05 "Barlow Condensed",sans-serif;text-transform:uppercase;min-width:0}
+.nx2-t b{overflow:hidden;text-overflow:ellipsis}
+.nx2-t.a{clip-path:polygon(0 0,100% 0,90% 100%,0 100%)}
+.nx2-t.b{justify-content:flex-end;text-align:right;clip-path:polygon(10% 0,100% 0,100% 100%,0 100%)}
+.nx2-v em{display:flex;align-items:center;padding:0 10px;font:900 18px "Barlow Condensed",sans-serif;font-style:normal;color:#121820}
+.nx2 .stk{padding:8px 10px 10px}.nx2 .stk-c{background:#fff!important;border:1px solid #dfe2e7!important;box-shadow:none!important}.nx2 .stk-c b{color:#121820!important}.nx2 .stk-c small{color:#5b6573!important}.nx2 .stk-f small{color:#5b6573!important}
+.tvt{background:#f2f3f5!important;color:#121820!important;border-radius:4px!important;overflow:hidden;border:0!important;box-shadow:0 10px 26px rgba(0,0,0,.35)!important;padding:0!important}
+.tvt .fx-th{background:#121820;color:#fff;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;margin:0!important}
+.tvt .fx-th h3{margin:0;font:800 16px/1 "Barlow Condensed",sans-serif!important;letter-spacing:2px;border-left:4px solid #ffd23f;padding-left:8px;color:#fff}
+.tvt .fx-th small{color:#a9b3bf}
+.tvt .ht-h{background:#e3e6ea;color:#5b6573!important;padding:6px 12px!important;margin:0!important}
+.tvt .ht-r{color:#121820!important;border-top:1px solid #dfe2e7!important;padding:8px 12px!important;margin:0!important;background:transparent!important;border-radius:0!important;box-shadow:none!important}
+.tvt .ht-r:nth-child(odd){background:#e9ebee!important}
+.tvt .ht-r.me{background:var(--mc)!important;color:var(--mt)!important;font-weight:800}
+.tvt .ht-r span,.tvt .ht-r b{color:inherit!important}
 .hfw{position:absolute;left:8px;top:150px;z-index:5;pointer-events:none}.hf{display:inline-flex;flex-direction:column;background:rgba(8,14,22,.78);border-radius:10px;padding:4px 10px;font:800 14px 'Barlow Condensed',Barlow,sans-serif;letter-spacing:.5px}.hf small{font:600 10px Barlow,sans-serif;opacity:.85;letter-spacing:0}.hf.hot{color:#ffb03a;box-shadow:0 0 0 1.5px rgba(255,176,58,.6)}.hf.cold{color:#8fc3ff;box-shadow:0 0 0 1.5px rgba(143,195,255,.5)}
 .jx-fl{position:absolute;inset:0;pointer-events:none;z-index:1;opacity:1;transition:opacity 320ms ease-out;mix-blend-mode:screen}
 .st3{position:relative;border-radius:14px;overflow:hidden;background:#0a1622;touch-action:none;user-select:none;-webkit-user-select:none;min-height:200px}
@@ -2554,6 +2613,22 @@ function statBoard(stats,ka,kb){
   ${stats.map(([n,a,b,u],k)=>{const mx=Math.max(a,b)||1;return `<div class="st2-r" style="--d:${k*60}ms"><b class="v ${a>b?'w':''}">${a}${u}</b><div class="st2-m"><span>${esc(n.toLocaleUpperCase(UPL))}</span><div class="st2-b"><i class="l"><em style="width:${a/mx*100}%"></em></i><i class="r"><em style="width:${b/mx*100}%"></em></i></div></div><b class="v ${b>a?'w':''}">${b}${u}</b></div>`}).join('')}
  </section>`}
 
+
+function fxTc(c){const r=(c>>16)&255,g=(c>>8)&255,b=c&255;return (r*.299+g*.587+b*.114)>160?'#10151c':'#fff'}
+function fxHero(L,ka,kb,res,resTxt,pts,pos,pb){
+ const sc=side=>M.tl.filter(e=>e.s===side).sort((a,b)=>a.m-b.m).map(e=>`<li><i></i>${esc(e.s?run.opp.split(' ')[0]:e.t)} <b>${e.m}'</b>${e.k&&!e.s?`<small>${esc(e.k)}</small>`:''}</li>`).join('');
+ const mv=pos<pb?`<em class="up">▲${pb-pos}</em>`:pos>pb?`<em class="dn">▼${pos-pb}</em>`:'';
+ return `<section class="fh2">
+  <div class="fh2-top"><span class="fh2-tag">MAÇ SONU</span><small>${flag(L.c,14)} ${esc(L.n)} · Hafta ${roundNo(Math.max(0,run.week-1))}</small></div>
+  <div class="fh2-sb">
+   <div class="fh2-t a" style="--c:${hex(ka[0])};--c2:${hex(ka[1])};--t:${fxTc(ka[0])}">${crest(run.lid,run.club,54)}<b>${esc(run.club)}</b></div>
+   <div class="fh2-sc"><b>${M.us}</b><span></span><b>${M.them}</b></div>
+   <div class="fh2-t b" style="--c:${hex(kb[0])};--c2:${hex(kb[1])};--t:${fxTc(kb[0])}">${crest(run.lid,run.opp,54)}<b>${esc(run.opp)}</b></div>
+  </div>
+  ${M.tl.length?`<div class="fh2-gl"><ul>${sc(0)}</ul><ul class="r">${sc(1)}</ul></div>`:''}
+  <div class="fh2-res r${res}"><b>${resTxt}</b><span>+${pts} PUAN</span><span>LİG ${pos}. ${mv}</span></div>
+ </section>`}
+
 /* ---- ÇALIM ---- */
 function drbDef(A){const i=A.di;return {o:E.wall[i],a:E.WA&&E.WA[i]}}
 function drbTick(A,dt){const P=E.player,b=E.ball.position;
@@ -2579,11 +2654,11 @@ function drbTick(A,dt){const P=E.player,b=E.ball.position;
    A.di++;if(A.di<A.nd){A.phase='drb';A.bg=null;cap('BİR DEFANS DAHA!','Halka yeşile dönünce yine ÇALIM');kbLabel('ÇALIM')}
    else drbFinish(A)}
   keeperTrack(A,dt);return true}
- if(A.phase==='drbRun'){physBall(A,dt);const sp=(4.6+run.st.hiz/28);if(P.position.z>13){P.position.z=Math.max(13,P.position.z-sp*dt);play(E.PA,'run',{fade:.15,ts:1.2})}
-  const dx=clamp(E.tx,-7.5,7.5)-P.position.x;P.position.x+=clamp(dx,-3*dt,3*dt);if(window.__bot&&A.P)E.tx=A.P.x-FOOT.x;
+ if(A.phase==='drbRun'){physBall(A,dt);if(A.P&&b.z<=A.P.z){b.copy(A.P);A.v.set(0,0,0)}const sp=(4.6+run.st.hiz/28);if(P.position.z>13){P.position.z=Math.max(13,P.position.z-sp*dt);play(E.PA,'run',{fade:.15,ts:1.2})}
+  const dx=clamp(E.tx,-7.5,7.5)-P.position.x;P.position.x+=clamp(dx,-3*dt,3*dt);if(A.P&&(window.__bot||performance.now()-E.lastIn>300))E.tx=A.P.x-FOOT.x;
   E.cam.lerp(new THREE.Vector3(P.position.x*.5+1.5,3.6,P.position.z+6),Math.min(1,dt*2.5));E.look.lerp(new THREE.Vector3(0,1,0),Math.min(1,dt*2.5));
   keeperTrack(A,dt);
-  if(P.position.z<=13.01){A.pz=13;A.T=Math.max(.2,A.T0-A.t);A.phase='live';A.t=0;play(E.PA,'idle',{fade:.2})}
+  if(P.position.z<=13.01){A.pz=13;A.T=1.1;A.phase='live';A.t=0;play(E.PA,'idle',{fade:.2})}
   return true}
  if(A.phase==='drbLost'){physBall(A,dt);A.ct+=dt;if(A.ct>1.1){E.land.visible=false;return endAttempt(A,'temiz'),true}return true}
  return false}
@@ -2607,8 +2682,8 @@ function drbLose(A,why){drbPbOff();const D=drbDef(A),b=E.ball.position;A.phase='
  if(D.a)play(D.a,'slideT',{once:true,fade:.06,start:.15,ts:1.3,restart:true});play(E.PA,'trip',{once:true,fade:.08,start:.1,ts:1.1,restart:true});
  A.roll=true;kbLabel('VUR');A.v=new THREE.Vector3(F(-6,6),0,7+F(0,3));cap(why==='erken'?'ERKEN DAVRANDIN':'TOPU KAPTIRDIN',why==='erken'?'Defans hareketini okudu: halka yeşilken bas':'Geç kaldın: halka kırmızı olmadan bas');vib(30)}
 function drbFinish(A){const P=E.player,b=E.ball.position;E.land.visible=false;E.landHold=false;cap('KALECİYLE KARŞI KARŞIYA!','Top önüne geldi, doğru anda VUR');kbLabel('VUR');
- const P1=new THREE.Vector3(clamp(P.position.x+FOOT.x+gauss()*.25,-7,7),.11,13),T=Math.max(.6,(P.position.z-13)/(4.6+run.st.hiz/28)+.35);
- A.P=P1;A.T0=T;A.roll=true;A.v=new THREE.Vector3((P1.x-b.x)/T,0,(P1.z-b.z)/T);A.phase='drbRun';A.t=0;
+ const P1=new THREE.Vector3(clamp(P.position.x+FOOT.x+gauss()*.15,-7,7),.11,12.35),vb=(4.6+run.st.hiz/28)*1.4,T=Math.max(.25,Math.hypot(P1.x-b.x,P1.z-b.z)/vb);
+ A.P=P1;A.T0=T;A.T=1.6;A.roll=true;A.v=new THREE.Vector3((P1.x-b.x)/T,0,(P1.z-b.z)/T);A.phase='drbRun';A.t=0;
  E.arc.geometry.setFromPoints(Array.from({length:40},(_,i)=>{const t=i/39*(T+.3);return new THREE.Vector3(b.x+A.v.x*t,.12,b.z+A.v.z*t)}));E.arc.computeLineDistances();E.arc.visible=true;E.arc.material.opacity=.9;
  E.land.position.set(P1.x,.03,13);E.land.scale.setScalar(1);E.land.material.color.set(0xffd23f);E.land.visible=true;
  if(A.dq>=A.nd)FA('drb_perfect',{n:A.nd})}
@@ -5278,23 +5353,18 @@ function endMatch(){
  const ef=[['Hoca güveni',run.hoca-sn.hoca,'brief'],['Moral',run.moral-sn.moral,'home'],['Ün',run.fan-sn.fan,'cam'],['Kasa',run.cash-sn.cash,'bank',1]];
 pmS('result');
  setView(`<div class="fx">
- <section class="fx-hero" style="--a:${hex(ka[0])};--b:${hex(kb[0])}">
-  <div class="fx-top"><span class="fx-tag">TAM SAAT</span><small>${flag(L.c,14)} ${esc(L.n)} · Hafta ${roundNo(Math.max(0,run.week-1))}</small></div>
-  <div class="fx-row"><div class="fx-t">${crest(run.lid,run.club,70)}<b>${esc(run.club)}</b></div><div class="fx-sc"><b>${M.us}</b><i></i><b>${M.them}</b></div><div class="fx-t">${crest(run.lid,run.opp,70)}<b>${esc(run.opp)}</b></div></div>
-  <div class="fx-goals"><ul>${sc(0)}</ul><ul class="r">${sc(1)}</ul></div>
-  <div class="fx-res r${res}"><b>${resTxt}</b><span>+${pts} puan</span><span>Lig sırası ${pos}. ${pos<pb?'<em class="up">▲'+(pb-pos)+'</em>':pos>pb?'<em class="dn">▼'+(pos-pb)+'</em>':''}</span></div>
- </section>
- ${run.auto&&run.auto.length?`<section class="card fx-auto"><h3>Ara haftalarda oynanan maçlar</h3><div>${run.auto.map(a=>`<span class="${a.us>a.th?"w":a.us<a.th?"l":"d"}"><small>H${a.rd}</small><b>${a.us}-${a.th}</b><em>${esc(a.o)}</em>${a.g||a.a?`<i>${a.g?a.g+" gol":""}${a.g&&a.a?", ":""}${a.a?a.a+" asist":""}</i>`:""}</span>`).join("")}</div></section>`:""}
+ ${fxHero(L,ka,kb,res,resTxt,pts,pos,pb)}
+ ${run.auto&&run.auto.length?`<section class="tvp"><div class="tvp-h"><b>ARA HAFTALAR</b><small>Sensiz oynanan maçlar</small></div>${run.auto.map(a=>{const k=a.us>a.th?'G':a.us<a.th?'M':'B';return `<div class="tvp-r au au${k}"><span class="au-w">H${a.rd}</span><span class="au-o">${crest(run.lid,a.o,18)} ${esc(a.o)}${a.g||a.a?`<small>${a.g?a.g+' gol':''}${a.g&&a.a?', ':''}${a.a?a.a+' asist':''}</small>`:''}</span><b class="au-s">${a.us}-${a.th}</b><i class="au-k">${k}</i></div>`}).join('')}</section>`:""}
  <div class="fx-grid fx-one">
   ${statBoard(stats,ka,kb)}
  </div>
- <div class="fx-ef2">${ef.map(([n,v,ic,m])=>`<div class="${v>0?'up':v<0?'dn':''}"><span class="fe-i fe-${ic}">${{brief:SIC2.h,home:SIC2.m,cam:'<svg viewBox="0 0 20 20"><rect x="2" y="5" width="16" height="12" rx="2.5" fill="#ffd23f"/><circle cx="10" cy="11" r="3.2" fill="#3a2a06"/><rect x="7" y="2.5" width="6" height="3" rx="1" fill="#ffd23f"/></svg>',bank:'<svg viewBox="0 0 20 20"><path d="M10 2l8 4v2H2V6z" fill="#3b9cff"/><path d="M4 9h2v6H4zM9 9h2v6H9zM14 9h2v6h-2zM2 16h16v2H2z" fill="#3b9cff"/></svg>'}[ic]||''}</span><span><small>${n.toLocaleUpperCase(UPL)}</small><b>${v>0?'+':''}${m?money(v):v}</b></span></div>`).join('')}</div>
+ <section class="tvp ef3"><div class="tvp-h"><b>MAÇIN ETKİSİ</b></div><div class="ef3-g">${ef.map(([n,v,ic,m])=>`<div class="${v>0?'up':v<0?'dn':''}"><small>${esc(n.toLocaleUpperCase(UPL))}</small><b>${v>0?'+':''}${m?money(v):v}</b></div>`).join('')}</div></section>
   ${notes.filter(n=>!/maaş/.test(n)).map(n=>`<p class="fx-warn">⚠ ${esc(n)}</p>`).join('')}
  ${adBtn('adx2',`maç primi +${money(_bon)}`)}
  ${run.week<SEASON_LEN&&MON.premOn()?`<button class="fx-qs" id="fxQs"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l8 6-8 6zM12 6l8 6-8 6z" fill="currentColor"/></svg></span><b>Sonraki haftaları hızlı geç</b><em class="${MON.isPrem()?'ok':qsFree()?'fr':''}">${MON.isPrem()?'HAZIR':qsFree()?'1 ÜCRETSİZ':'🔒 PREMIUM'}</em></button>`:premStrip('fx')}
- ${nx?`<section class="card fx-nx"><h3>SIRADAKİ MAÇ</h3><div class="fx-nx-v">${crest(run.lid,run.club,30)}<b>VS</b>${crest(run.lid,nx,30)}<span>${esc(nx)}</span></div>${stakes(nx)}</section>`:''}
+ ${nx?(()=>{const kc=CLUB(run.lid,run.club).k,ko=oppKit(nx);return `<section class="tvp nx2"><div class="tvp-h"><b>SIRADAKİ MAÇ</b><small>Hafta ${roundNo(run.week)}</small></div><div class="nx2-v"><span class="nx2-t a" style="--c:${hex(kc[0])};--t:${fxTc(kc[0])}">${crest(run.lid,run.club,26)}<b>${esc(run.club)}</b></span><em>VS</em><span class="nx2-t b" style="--c:${hex(ko[0])};--t:${fxTc(ko[0])}"><b>${esc(nx)}</b>${crest(run.lid,nx,26)}</span></div>${stakes(nx)}</section>`})():''}
  <button class="fx-go" id="go">DEVAM ET <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l12 8-12 8z" fill="currentColor"/></svg></button>
- <section class="fx-tb"><div class="fx-th"><h3>${trophySVG('cup',1)} PUAN DURUMU</h3><small>${flag(L.c,16)} ${esc(L.n.toLocaleUpperCase(UPL))} • HAFTA ${roundNo(Math.max(0,run.week-1))}</small></div><div class="ht-h fx-c"><span>SIRA</span><span>KULÜP</span><span>O</span><span>AV</span><span>P</span></div>${near.map(o=>`<div class="ht-r fx-c ${o.r.n===run.club?'me':''}"><span>${o.r.n===run.club?'★ ':''}${o.i+1}</span><span>${crest(run.lid,o.r.n,20)} ${esc(o.r.n)}</span><span>${o.r.p}</span><span>${o.r.gf-o.r.ga>0?'+':''}${o.r.gf-o.r.ga}</span><b>${o.r.pts}</b></div>`).join('')}</section>
+ <section class="fx-tb tvt" style="--mc:${hex(ka[0])};--mt:${fxTc(ka[0])}"><div class="fx-th"><h3>PUAN DURUMU</h3><small>${flag(L.c,16)} ${esc(L.n.toLocaleUpperCase(UPL))} • HAFTA ${roundNo(Math.max(0,run.week-1))}</small></div><div class="ht-h fx-c"><span>SIRA</span><span>KULÜP</span><span>O</span><span>AV</span><span>P</span></div>${near.map(o=>`<div class="ht-r fx-c ${o.r.n===run.club?'me':''}"><span>${o.r.n===run.club?'★ ':''}${o.i+1}</span><span>${crest(run.lid,o.r.n,20)} ${esc(o.r.n)}</span><span>${o.r.p}</span><span>${o.r.gf-o.r.ga>0?'+':''}${o.r.gf-o.r.ga}</span><b>${o.r.pts}</b></div>`).join('')}</section>
  </div>`);
  go('go',()=>MON.inter('match').then(afterMatch));
  go('fxQs',()=>{FA('qs_fx',{});window.__qsAfter=1;MON.inter('match').then(afterMatch)});
