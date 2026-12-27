@@ -1147,6 +1147,28 @@ html:has(.tm),html:has(.tm) body{overflow:hidden;height:100%}
 .lt-miss .lt-t{background:rgba(17,22,29,.88);color:#cfd6df;font-weight:600}
 .hcap b{display:inline-block!important;width:auto!important;max-width:86%;background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;color:#fff!important;filter:none!important;font:800 20px/1 "Barlow Condensed",sans-serif!important;letter-spacing:2.5px!important;padding:6px 14px 5px!important;background-color:rgba(12,16,22,.82)!important;border-left:4px solid #ffd23f;transform:skewX(-10deg)}
 .hcap small{background:rgba(12,16,22,.62)!important;border:0!important;font:600 12.5px/1.3 Barlow,sans-serif!important;color:#dfe5ec;margin-top:5px!important;padding:4px 12px!important;border-radius:2px}
+.st2{margin:0;background:#f2f3f5;color:#121820;border-radius:4px;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.st2-h{display:grid;grid-template-columns:auto 1fr auto;align-items:stretch;background:#121820;color:#fff}
+.st2-h h3{margin:0;display:flex;align-items:center;justify-content:center;font:800 16px/1 "Barlow Condensed",sans-serif;letter-spacing:1.6px;white-space:nowrap;min-width:0}
+.st2-tm{display:flex;align-items:center;gap:6px;padding:8px 12px;font:900 18px/1 "Barlow Condensed",sans-serif;letter-spacing:1px}
+.st2-tm.a{background:var(--k1);color:var(--k1t);clip-path:polygon(0 0,100% 0,88% 100%,0 100%);padding-right:20px}
+.st2-tm.b{background:var(--k2);color:var(--k2t);clip-path:polygon(12% 0,100% 0,100% 100%,0 100%);padding-left:20px}
+.st2-tm svg{flex:none}
+.st2-r{display:grid;grid-template-columns:52px 1fr 52px;align-items:center;padding:7px 10px;border-top:1px solid #dfe2e7;animation:st2In .35s ease both;animation-delay:var(--d)}
+.st2-r:nth-child(odd){background:#e9ebee}
+@keyframes st2In{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.st2-r .v{font:800 20px/1 "Barlow Condensed",sans-serif;color:#5b6573;text-align:center}
+.st2-r .v.w{color:#121820}
+.st2-m{display:grid;gap:5px}
+.st2-m span{text-align:center;font:700 12px/1 Barlow,sans-serif;letter-spacing:1.2px;color:#3a4350}
+.st2-b{display:grid;grid-template-columns:1fr 1fr;gap:4px;height:6px}
+.st2-b i{display:flex;background:#d3d7dd;border-radius:1px;overflow:hidden}
+.st2-b i.l{justify-content:flex-end}
+.st2-b i.l em{background:var(--b1);display:block;height:100%}
+.st2-b i.r em{background:var(--b2);display:block;height:100%}
+.st2-b em{animation:st2B .7s cubic-bezier(.2,.9,.2,1) both;animation-delay:calc(var(--d) + 120ms);transform-origin:left}
+.st2-b i.l em{transform-origin:right}
+@keyframes st2B{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .hfw{position:absolute;left:8px;top:150px;z-index:5;pointer-events:none}.hf{display:inline-flex;flex-direction:column;background:rgba(8,14,22,.78);border-radius:10px;padding:4px 10px;font:800 14px 'Barlow Condensed',Barlow,sans-serif;letter-spacing:.5px}.hf small{font:600 10px Barlow,sans-serif;opacity:.85;letter-spacing:0}.hf.hot{color:#ffb03a;box-shadow:0 0 0 1.5px rgba(255,176,58,.6)}.hf.cold{color:#8fc3ff;box-shadow:0 0 0 1.5px rgba(143,195,255,.5)}
 .jx-fl{position:absolute;inset:0;pointer-events:none;z-index:1;opacity:1;transition:opacity 320ms ease-out;mix-blend-mode:screen}
 .st3{position:relative;border-radius:14px;overflow:hidden;background:#0a1622;touch-action:none;user-select:none;-webkit-user-select:none;min-height:200px}
@@ -2519,6 +2541,18 @@ function ltHTML(msg,sub,col){
  const mm=String(msg).match(/^(\d+)'\s*(?:·\s*(.*))?$/);
  if(mm)return `<div class="lt lt-in" style="${st}"><b class="lt-min">${mm[1]}'</b>${mm[2]?`<em class="lt-tag">${esc(mm[2])}</em>`:''}${sub?`<span class="lt-t">${esc(sub)}</span>`:''}</div>`;
  return `<div class="lt lt-in" style="${st}"><b class="lt-min lt-w">${esc(msg)}</b>${sub?`<span class="lt-t">${esc(sub)}</span>`:''}</div>`}
+
+
+function statBoard(stats,ka,kb){
+ const ab=n=>esc(String(n).replace(/[^A-Za-zÇĞİÖŞÜçğıöşü ]/g,'').split(' ').filter(Boolean).map((w,i,ar)=>ar.length>1?w[0]:w.slice(0,3)).join('').slice(0,3).toLocaleUpperCase(UPL));
+ const tc=c=>{const r=(c>>16)&255,g=(c>>8)&255,b=c&255;return (r*.299+g*.587+b*.114)>160?'#10151c':'#fff'};
+ const c1=ka[0]===kb[0]?ka[1]:ka[0],c2=kb[0];
+ const lum=c=>((c>>16)&255)*.299+((c>>8)&255)*.587+(c&255)*.114;const bar=k=>lum(k[0])<205?k[0]:lum(k[1])<205?k[1]:0x8a94a2;
+ const st=`--k1:${hex(ka[0])};--k1t:${tc(ka[0])};--k2:${hex(c2===c1?kb[1]:c2)};--k2t:${tc(c2===c1?kb[1]:c2)};--b1:${hex(bar(ka))};--b2:${hex(bar(kb))}`;
+ return `<section class="st2" style="${st}">
+  <div class="st2-h"><span class="st2-tm a">${crest(run.lid,run.club,20)}<b>${ab(run.club)}</b></span><h3>MAÇ İSTATİSTİKLERİ</h3><span class="st2-tm b"><b>${ab(run.opp)}</b>${crest(run.lid,run.opp,20)}</span></div>
+  ${stats.map(([n,a,b,u],k)=>{const mx=Math.max(a,b)||1;return `<div class="st2-r" style="--d:${k*60}ms"><b class="v ${a>b?'w':''}">${a}${u}</b><div class="st2-m"><span>${esc(n.toLocaleUpperCase(UPL))}</span><div class="st2-b"><i class="l"><em style="width:${a/mx*100}%"></em></i><i class="r"><em style="width:${b/mx*100}%"></em></i></div></div><b class="v ${b>a?'w':''}">${b}${u}</b></div>`}).join('')}
+ </section>`}
 
 /* ---- ÇALIM ---- */
 function drbDef(A){const i=A.di;return {o:E.wall[i],a:E.WA&&E.WA[i]}}
@@ -5252,9 +5286,7 @@ pmS('result');
  </section>
  ${run.auto&&run.auto.length?`<section class="card fx-auto"><h3>Ara haftalarda oynanan maçlar</h3><div>${run.auto.map(a=>`<span class="${a.us>a.th?"w":a.us<a.th?"l":"d"}"><small>H${a.rd}</small><b>${a.us}-${a.th}</b><em>${esc(a.o)}</em>${a.g||a.a?`<i>${a.g?a.g+" gol":""}${a.g&&a.a?", ":""}${a.a?a.a+" asist":""}</i>`:""}</span>`).join("")}</div></section>`:""}
  <div class="fx-grid fx-one">
-  <section class="card fx-stats"><div class="fx-sh"><span>${crest(run.lid,run.club,18)}</span><h3>Maç istatistikleri</h3><span>${crest(run.lid,run.opp,18)}</span></div>
-   ${stats.map(([n,a,b,u])=>{const t=a+b||1;return `<div class="fs"><div class="fs-v"><b>${a}${u}</b><span>${n}</span><b>${b}${u}</b></div><div class="fs-b"><i style="width:${a/t*100}%;background:${hex(ka[0]===0xffffff?0xdddddd:ka[0])}"></i><i style="width:${b/t*100}%;background:${hex(kb[0]===0xffffff?0xdddddd:kb[0])}"></i></div></div>`}).join('')}
-  </section>
+  ${statBoard(stats,ka,kb)}
  </div>
  <div class="fx-ef2">${ef.map(([n,v,ic,m])=>`<div class="${v>0?'up':v<0?'dn':''}"><span class="fe-i fe-${ic}">${{brief:SIC2.h,home:SIC2.m,cam:'<svg viewBox="0 0 20 20"><rect x="2" y="5" width="16" height="12" rx="2.5" fill="#ffd23f"/><circle cx="10" cy="11" r="3.2" fill="#3a2a06"/><rect x="7" y="2.5" width="6" height="3" rx="1" fill="#ffd23f"/></svg>',bank:'<svg viewBox="0 0 20 20"><path d="M10 2l8 4v2H2V6z" fill="#3b9cff"/><path d="M4 9h2v6H4zM9 9h2v6H9zM14 9h2v6h-2zM2 16h16v2H2z" fill="#3b9cff"/></svg>'}[ic]||''}</span><span><small>${n.toLocaleUpperCase(UPL)}</small><b>${v>0?'+':''}${m?money(v):v}</b></span></div>`).join('')}</div>
   ${notes.filter(n=>!/maaş/.test(n)).map(n=>`<p class="fx-warn">⚠ ${esc(n)}</p>`).join('')}
