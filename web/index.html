@@ -1872,7 +1872,7 @@ function uProd(key){let m=1;for(const f of UFX())if(f[key])m*=f[key];return m}
 function salMul(){return (run&&run.cmul||1)*(meta.own.maas?1.2:1)*uProd('sal')*(LG(run.lid).lvl>=5?uProd('salEU'):1)}
 function applyFx(f,s,o){if(!f)return;if(f.all)for(const k in s)s[k]+=f.all;if(f.st)for(const k in f.st)s[k]+=f.st[k];for(const k of ['moral','hoca','fan','cash','risk'])if(f[k])o[k]+=f[k];if(f.fanSet)o.fan=Math.max(o.fan,f.fanSet);if(f.age)o.age=f.age}
 const SL=()=>(meta.own&&meta.own.hak?4:3)+(MON.isPrem()?1:0);
-const CELES=[{id:'arms',n:'Kollar havada',d:'Kameraya koş, kolları kaldır, zıpla.',cost:0},{id:'plane',n:'Uçak',d:'Kollar açık, kıvrılarak koş.',cost:20},{id:'tribune',n:'Tribüne koşu',d:'Köşeye doğru koş, taraftarla kutla.',cost:30},{id:'bow',n:'Reverans',d:'Taraftara dön, zarifçe eğil.',cost:0,pass:1},{id:'spin',n:'Fırıldak',d:'Kollar açık, havada dönerek kutla.',cost:0,pass:1},{id:'robot',n:'Robot',d:'Kesik kesik robot dansı.',cost:0,pass:1},{id:'eagle',n:'Kartal',d:'Kanat çırparak süzül.',cost:0,pass:1},{id:'slide',n:'Diz kayma',d:'Hızla koş, dizlerinin üstünde kay.',cost:0,pass:1}];
+const CELES=[{id:'arms',n:'Kollar havada',d:'Kameraya koş, kolları kaldır, zıpla.',cost:0},{id:'plane',n:'Uçak',d:'Kollar açık, kıvrılarak koş.',cost:20},{id:'tribune',n:'Tribüne koşu',d:'Köşeye doğru koş, taraftarla kutla.',cost:30},{id:'bow',n:'Reverans',d:'Taraftara dön, zarifçe eğil.',cost:0,pass:1},{id:'spin',n:'Fırıldak',d:'Kollar açık, havada dönerek kutla.',cost:0,pass:1},{id:'robot',n:'Robot',d:'Kesik kesik robot dansı.',cost:0,pass:1},{id:'eagle',n:'Kartal',d:'Kanat çırparak süzül.',cost:0,pass:1},{id:'slide',n:'Diz kayma',d:'Hızla koş, dizlerinin üstünde kay.',cost:0,pass:1},{id:'pump',n:'Yumruk',d:'Kameraya dön, yumruğunu sık sık salla.',cost:15},{id:'roar',n:'Kükreme',d:'İki yumruk havada, var gücünle bağır.',cost:25},{id:'rally',n:'Tribünü coştur',d:'Kollarınla tribünü ayağa kaldır.',cost:35},{id:'champ',n:'Şampiyon',d:'Dizlerin üstüne çök, gökyüzüne bağır.',cost:45}];
 const CARDS=[
  {id:'bitirici',n:'Bitirici',d:'Vole ve plase vuruşların çok daha isabetli.'},
  {id:'hava',n:'Hava hakimi',d:'Kafa vuruşlarında isabet artar, vuruş alanın genişler.'},
@@ -2142,7 +2142,7 @@ function hud(top,right,msg,sub,col){
 }
 function stageHTML(extra){return `<div class="st3" id="st3"><div class="clv"></div><div class="tq" id="tq" hidden></div><div class="hfw" id="hF"></div><div class="hud"><div class="ht"><span id="hL"></span><span id="hR"></span></div><div class="tbar" id="tb"><i></i></div><div class="hcap" id="hc"></div><div class="hm" id="hM"></div><div class="hb"><span><button class="kick kp" id="kbP" hidden><b>PAS</b><small id="kbPn"></small></button></span><button class="kick" id="kb"><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M4 8h9l2 7 13 3.5c3 .8 3 5 0 5H4z" fill="#fff"/><path d="M6 23.5v2.5M11 23.5v2.5M16 23.5v2.5M21 23.5v2.5" stroke="#fff" stroke-width="2"/><circle cx="32" cy="8" r="6" fill="#fff"/><path d="M32 4.6l2.6 1.9-1 3h-3.2l-1-3z" fill="#e0472f"/></svg><span id="kbt">VUR</span></button></div></div><div class="pbar" id="pb"><i></i><span class="pb-l">ZAMANLAMA<b>YEŞİL BÖLGEDE<br>VUR</b></span><span class="pb-p">PERFECT</span></div></div><p class="rehber"><b>💡 REHBER:</b> <small id="hH"></small></p>${extra||''}`}
 /* ---- models & animation ---- */
-const CLIPS={run:'jog_forward',idle:'offensive_idle',sl:'jog_strafe_left',sr:'jog_strafe_right',strike:'strike_foward_jog',scissor:'scissor_kick',head:'header_soccerball',pen:'soccer_penalty_kick',gkIdle:'goalkeeper_idle',diveR:'goalkeeper_diving_save',diveL:'goalkeeper_diving_save_2',catch:'goalkeeper_catch_2'};
+const CLIPS={run:'jog_forward',idle:'offensive_idle',sl:'jog_strafe_left',sr:'jog_strafe_right',strike:'strike_foward_jog',scissor:'scissor_kick',head:'header_soccerball',pen:'soccer_penalty_kick',gkIdle:'goalkeeper_idle',diveR:'goalkeeper_diving_save',diveL:'goalkeeper_diving_save_2',catch:'goalkeeper_catch_2',dribble:'dribble_jog',pass:'pass_idle',spin:'spin360',slideT:'slide_tackle',fallS:'fall_slide',trip:'trip_tackle',standUp:'stand_up',gkHigh:'gk_catch_high',gkLow:'gk_catch_low',gkScoop:'gk_scoop',gkMiss:'gk_miss',cWin:'cele_win',cFists:'cele_fists',cRally:'cele_rally',cPump:'cele_fistpump',cSlide:'cele_runslide'};
 const KEEPROOT={pen:1};
 const TC={strike:.42,scissor:.75,head:.85,pen:.73};
 function kitMat(C){
@@ -2328,7 +2328,7 @@ function attempt(){
  const VR=S.mode==='lm'||(window.__bot&&window.__noVar)?null:pickVar(type);A.vr=VR;const pz=VR&&VR.pz?VR.pz():PZ[type];A.pz=pz;
  const pb=document.getElementById('pb');pb.style.display='none';pb.classList.remove('zone');
  const hint=document.getElementById('hH');kbLabel('VUR');tbar(0);cap('');E.ret.scale.setScalar(1);
- const def=(i,x,z)=>{const w=wall[i];w.visible=true;w.position.set(clamp(x,-12,12),0,z);faceTo(w,ball.position.x,ball.position.z)};
+ const def=(i,x,z)=>{const w=wall[i];w.visible=true;w.position.set(clamp(x,-12,12),0,z);faceTo(w,ball.position.x,ball.position.z);if(E.WA&&E.WA[i]&&E.WA[i].cur!=='idle')play(E.WA[i],'idle',{fade:0,restart:true,start:Math.random()*3})};
  const mate=(x,z)=>{TA.o.visible=true;TA.o.position.set(x,0,z);play(TA,'idle',{fade:0,restart:true,start:Math.random()*5})};
  if(SET[type]){
   const bx=type==='frikik'?(VR&&VR.bx?VR.bx():F(-7,7)):0;
@@ -2336,7 +2336,7 @@ function attempt(){
   player.position.set(bx-1.02,0,pz+2.6);E.tx=bx;
   A.aimW=(2.2+(100-run.st.duran)/45)*(has('frikikci')?.65:1);
   if(type==='frikik'){const dir=new THREE.Vector3(-bx,0,-pz).normalize();A.wall=new THREE.Vector3(bx,0,pz).addScaledVector(dir,9.15);
-   wall.forEach((w,i)=>{w.visible=true;w.position.set(A.wall.x+(i-1.5)*.55,0,A.wall.z);w.lookAt(bx,0,pz)})}
+   wall.forEach((w,i)=>{w.visible=true;if(E.WA&&E.WA[i]&&E.WA[i].cur!=='idle')play(E.WA[i],'idle',{fade:0,restart:true});w.position.set(A.wall.x+(i-1.5)*.55,0,A.wall.z);w.lookAt(bx,0,pz)})}
   E.cam.set(bx*1.08-1.6,3.3,pz+9.8);E.look.set(bx*.15,1.1,0);E.fov=type==='frikik'?30:36;
   hint.textContent='1) Yön göstergesini durdur  2) Yükseklik göstergesini durdur. VUR / tıkla / boşluk.';
  }else if(type==='orta'){
@@ -2478,7 +2478,7 @@ function passMate(){const A=S&&S.A;if(!A||!A.freeMate||A.passed||A.kicked||A.pau
  if(['drb','drbCut','drbRun'].includes(A.phase))return passGo(A)}
 function passGo(A){if(typeof drbPbOff==='function')drbPbOff();const P=E.player.position,b=E.ball.position,fm=A.freeMate;
  A.passed=1;A.kicked=true;E.ts=1;E.arc.visible=false;E.land.visible=false;E.landHold=false;E.bring.visible=false;cap('PAS!','');kbLabel('VUR');
- play(E.PA,'strike',{once:true,fade:.08,start:TC.strike-.09});SFX.play('pass');vib(12);
+ play(E.PA,'pass',{once:true,fade:.06,start:.5,ts:1.3,restart:true});SFX.play('pass');vib(12);
  if(b.distanceTo(P)>2.5)b.set(P.x+FOOT.x,.11,P.z+FOOT.z);
  const T=clamp(b.distanceTo(new THREE.Vector3(fm.x,.11,fm.z))/16,.35,.8);A.roll=true;A.v=new THREE.Vector3((fm.x+.2-b.x)/T,0,(fm.z-.3-b.z)/T);A.phase='mpass';A.t=0;A.mT=T;
  FA('mate_pass',{ty:A.type})}
@@ -2495,7 +2495,7 @@ function mateAfter(A,r){const fm=A.freeMate;if(!fm||!S||S.mode!=='match')return;
 function drbDef(A){const i=A.di;return {o:E.wall[i],a:E.WA&&E.WA[i]}}
 function drbTick(A,dt){const P=E.player,b=E.ball.position;
  if(A.phase==='drb'){const D=drbDef(A),d=D.o;
-  const sp=(4+run.st.hiz/40)*(has('sprinter')?1.1:1);P.position.z-=sp*dt;play(E.PA,'run',{fade:.15,ts:1.25});
+  const sp=(4+run.st.hiz/40)*(has('sprinter')?1.1:1);P.position.z-=sp*dt;play(E.PA,'dribble',{fade:.15,ts:1.15});
   const ph=performance.now()/1000;b.set(P.position.x+FOOT.x*.6,.11,P.position.z+FOOT.z-.25-Math.abs(Math.sin(ph*7))*.35);E.ball.rotation.x-=dt*14;
   const gap=P.position.z-d.position.z;
   if(gap<8){const ds=1.2+S.d/80;d.position.z+=ds*dt;d.position.x+=clamp(P.position.x-d.position.x,-1.6*dt,1.6*dt);faceTo(d,P.position.x,P.position.z);if(D.a)play(D.a,'run',{fade:.15,ts:1})}
@@ -2508,11 +2508,11 @@ function drbTick(A,dt){const P=E.player,b=E.ball.position;
   if(window.__bot&&gap<=(A.bg??(A.bg=F(w[0]-.3,w[1]+.8))))return drbMove(A),true;
   if(gap<.95){A.gap=gap;return drbLose(A),true}
   keeperTrack(A,dt);return true}
- if(A.phase==='drbCut'){const D=A.cutD;A.ct+=dt;const k=Math.min(1,A.ct/.38);
+ if(A.phase==='drbCut'){const D=A.cutD;A.ct+=dt;const k=Math.min(1,A.ct/((A.cutDur||.42)*.9));
   P.position.x=A.cx0+A.side2*1.7*Math.sin(k*Math.PI/2);P.position.z-=(4.2)*dt;b.set(P.position.x+FOOT.x*.6+A.side2*.25,.11,P.position.z+FOOT.z-.3);
-  D.o.position.x+=-A.side2*1.4*dt;D.o.rotation.z=-A.side2*Math.min(.55,A.ct*1.6);
+  D.o.position.x+=-A.side2*1.4*dt;
   E.cam.lerp(new THREE.Vector3(P.position.x*.6+2.2,4.4,P.position.z+6.5),Math.min(1,dt*3));E.look.lerp(new THREE.Vector3(P.position.x*.4,.6,P.position.z-7),Math.min(1,dt*3));
-  if(A.ct>=.42){D.o.rotation.z=-A.side2*.55;if(D.a)play(D.a,'idle',{fade:.2});
+  if(A.ct>=(A.cutDur||.42)){
    A.di++;if(A.di<A.nd){A.phase='drb';A.bg=null;cap('BİR DEFANS DAHA!','Halka yeşile dönünce yine ÇALIM');kbLabel('ÇALIM')}
    else drbFinish(A)}
   keeperTrack(A,dt);return true}
@@ -2536,11 +2536,12 @@ function drbMove(A){drbPbOff();const D=drbDef(A),P=E.player,d=D.o;const gap=P.po
  A.dq=(A.dq||0)+(gap<=w[1]&&gap>=w[0]?1:0);
  E.ts=1;SFX.play('pass');vib(14);
  if(window.__bot?Math.random()<p:Math.random()<p){A.side2=side;A.cx0=P.position.x;A.ct=0;A.cutD=D;A.phase='drbCut';
-  play(E.PA,side<0?'sl':'sr',{fade:.06,ts:1.6});if(D.a)play(D.a,'strike',{once:true,fade:.06,start:.1});
+  const perf=gap<=w[1]&&gap>=w[0];A.cutDur=perf&&Math.random()<.5?.72:.42;if(A.cutDur>.5)play(E.PA,'spin',{once:true,fade:.06,ts:1.75,restart:true});else play(E.PA,side<0?'sl':'sr',{fade:.06,ts:1.6});
+  if(D.a){faceTo(D.o,P.position.x+side*1.2,P.position.z);play(D.a,'slideT',{once:true,fade:.06,start:.12,ts:1.2,restart:true})}
   cap(gap<=w[1]&&gap>=w[0]?'MÜKEMMEL ÇALIM!':'GEÇTİ!','');if(!window.__bot)toast(pick(['Yere oturttu!','Bacak arası gibi!','Adam eksiltti!','Defans boşa düştü!']));
  }else{A.gap=gap;drbLose(A,gap>w[1]?'erken':'gec')}}
 function drbLose(A,why){drbPbOff();const D=drbDef(A),b=E.ball.position;A.phase='drbLost';A.ct=0;E.ts=1;E.land.visible=false;E.landHold=false;
- if(D.a)play(D.a,'strike',{once:true,fade:.06,start:TC.strike-.12});play(E.PA,'idle',{fade:.2});
+ if(D.a)play(D.a,'slideT',{once:true,fade:.06,start:.15,ts:1.3,restart:true});play(E.PA,'trip',{once:true,fade:.08,start:.1,ts:1.1,restart:true});
  A.roll=true;kbLabel('VUR');A.v=new THREE.Vector3(F(-6,6),0,7+F(0,3));cap(why==='erken'?'ERKEN DAVRANDIN':'TOPU KAPTIRDIN',why==='erken'?'Defans hareketini okudu: halka yeşilken bas':'Geç kaldın: halka kırmızı olmadan bas');vib(30)}
 function drbFinish(A){const P=E.player,b=E.ball.position;E.land.visible=false;E.landHold=false;cap('KALECİYLE KARŞI KARŞIYA!','Top önüne geldi, doğru anda VUR');kbLabel('VUR');
  const P1=new THREE.Vector3(clamp(P.position.x+FOOT.x+gauss()*.25,-7,7),.11,13),T=Math.max(.6,(P.position.z-13)/(4.6+run.st.hiz/28)+.35);
@@ -2554,11 +2555,11 @@ function kick(){
  if(A.phase==='aimX'){A.ax=E.ret.position.x;A.phase='aimY';A.t=0;document.getElementById('pb').style.display='block';return}
  if(A.phase==='aimY'){A.ay=E.ret.position.y;return setShot(A)}
  if(A.phase==='pp'){const m=A.k===0?E.TA:E.TB;A.q=1-A.t/A.ppT;E.land.visible=false;E.landHold=false;E.arc.visible=false;A.pl=0;tbar(0);cap('');kbLabel('VUR');
-  play(E.PA,'strike',{once:true,fade:.08,start:TC.strike-.09});SFX.play('pass');vib(12);const b=E.ball.position,T=.45;A.roll=true;A.v=new THREE.Vector3((m.o.position.x+.2-b.x)/T,0,(m.o.position.z+.5-b.z)/T);
+  play(E.PA,'pass',{once:true,fade:.06,start:.5,ts:1.3,restart:true});SFX.play('pass');vib(12);const b=E.ball.position,T=.45;A.roll=true;A.v=new THREE.Vector3((m.o.position.x+.2-b.x)/T,0,(m.o.position.z+.5-b.z)/T);
   const P=E.player.position;if(A.k===1)A.dest=new THREE.Vector3(P.x,0,13);A.runD=Math.max(.6,P.distanceTo(A.dest)/7.5);A.ret=false;A.phase='ppRun';A.t=0;return}
  if(A.phase==='drb'){return drbMove(A)}
  if(A.phase==='vk1'){A.vkq=1-Math.min(1,Math.max(0,Math.abs(A.gv-.5)-.12)*2);tbar(0);cap('');document.getElementById('pb').style.display='none';
-  play(E.PA,'strike',{once:true,fade:.08,start:TC.strike-.09});SFX.play('pass');vib(12);
+  play(E.PA,'pass',{once:true,fade:.06,start:.5,ts:1.3,restart:true});SFX.play('pass');vib(12);
   const m=E.TA.o.position,b=E.ball.position,T=.55;A.roll=true;A.v=new THREE.Vector3((m.x+.2-b.x)/T,0,(m.z+.5-b.z)/T);A.phase='vk2';A.t=0;return}
  if(A.phase==='aimC'){const rx=E.land.position.x;A.rx=rx;
   play(E.PA,'strike',{once:true,fade:.08,start:TC.strike-.09});SFX.play('pass');vib(12);
@@ -2849,7 +2850,7 @@ function step(dt){
   const pz=b.z;physBall(A,dt);
   if(A.t>A.kd){
    if(!A.kStarted){A.kStarted=true;const dd=A.dive-K.position.x;
-    if(Math.abs(dd)<.8)play(E.KA,'catch',{once:true,fade:.08,start:.08,ts:1.2});
+    if(Math.abs(dd)<.8){const ty=A.ty||1;if(ty>1.65)play(E.KA,'gkHigh',{once:true,fade:.08,start:.45,ts:1.25});else if(ty<.45)play(E.KA,A.roll||A.type==='plase'||A.type==='calim'?'gkScoop':'gkLow',{once:true,fade:.08,start:.35,ts:1.3});else play(E.KA,'catch',{once:true,fade:.08,start:.08,ts:1.2})}
     else play(E.KA,dd>0?'diveR':'diveL',{once:true,fade:.1,start:.8,ts:1.3});}
    K.position.x+=clamp(A.dive-K.position.x,-A.ks*dt,A.ks*dt);
   }
@@ -2889,12 +2890,13 @@ function celeStart(A,r){
 }
 function celeStep(A,dt){
  const C2=A.cele,P=E.player,t=A.t,train=S.mode==='train';
- if(C2.type==='mate'){E.cam.set(E.TA.o.position.x*.6,2.4,E.TA.o.position.z+6);E.look.set(E.TA.o.position.x,1.2,E.TA.o.position.z);return}
- const runT=train?0:({arms:1,tribune:1.5,plane:2.6,spin:1,slide:1.5,bow:1.2,robot:.9,eagle:2.4})[C2.type]??2.6;
+ if(C2.type==='mate'){if(!C2.st&&t>.4){C2.st=1;if(E.TA.acts.cFists)play(E.TA,'cFists',{once:true,fade:.12,start:.2,restart:true})}E.cam.set(E.TA.o.position.x*.6,2.4,E.TA.o.position.z+6);E.look.set(E.TA.o.position.x,1.2,E.TA.o.position.z);return}
+ const runT=train?0:({arms:1,tribune:1.5,plane:2.6,spin:1,slide:1.5,bow:1.2,robot:.9,eagle:2.4,pump:1,roar:1,rally:1.3,champ:1.2})[C2.type]??2.6;
  if(t<runT){let vx=0,vz=4;if(C2.type==='plane'){vx=Math.sin(t*2.4)*3.2*C2.dir;vz=3.4;E.pose={a:-1.15,k:Math.min(1,t*3)}}else if(C2.type==='tribune'){vx=C2.dir*4.2;vz=2.2}else if(C2.type==='eagle'){vx=Math.sin(t*1.8)*2.6*C2.dir;vz=3;E.pose={a:-1.15+Math.sin(t*9)*.45,k:Math.min(1,t*3)}}else if(C2.type==='slide'){vz=5.6}
   P.position.x+=vx*dt;P.position.z+=vz*dt;P.rotation.y=Math.atan2(vx,vz)}
- else{if(!C2.st){C2.st=1;play(E.PA,'idle',{fade:.15});P.rotation.y=0}
-  const u=t-runT;if(!celePost(C2,P,u,dt)){E.pose={a:C2.type==='plane'?-1.15:-2.7,k:Math.min(1,u*4)};P.position.y=C2.type==='plane'?0:Math.abs(Math.sin(u*7))*.22}}
+ else{if(!C2.st){C2.st=1;P.rotation.y=0;const ca=CELEA[C2.type];if(ca&&E.PA.acts[ca[0]]){play(E.PA,ca[0],{once:true,fade:.12,start:ca[1],ts:ca[2],restart:true});C2.anim=1;E.pose=null;P.position.y=0}else play(E.PA,'idle',{fade:.15})}
+  if(C2.anim){if(C2.type==='slide'){const u=t-runT;P.position.z+=Math.max(0,4.2*(1-u/.7))*dt}}else{
+  const u=t-runT;if(!celePost(C2,P,u,dt)){E.pose={a:C2.type==='plane'?-1.15:-2.7,k:Math.min(1,u*4)};P.position.y=C2.type==='plane'?0:Math.abs(Math.sin(u*7))*.22}}}
  if(!train)[E.TA,E.TB].forEach(T=>{if(!T.o.visible)return;const to=P.position.clone().sub(T.o.position);to.y=0;const L2=to.length();if(L2>1.3){T.o.position.addScaledVector(to.normalize(),Math.min(L2-1.3,6*dt));T.o.rotation.y=Math.atan2(to.x,to.z)}else play(T,'idle',{fade:.2})});
  E.cam.set(P.position.x*.85,2.1,P.position.z+5.2);E.look.set(P.position.x,1.1,P.position.z);
 }
@@ -4263,6 +4265,7 @@ function passView(back,msg){
 function psVis(x){return !x.pass||MON.storeOn()||!!meta.own[x.id]||Object.values(PASS_FREE).some(r=>r[1]===x.id)}
 function passTotEP(prem){let s=0;for(let i=1;i<=PASS.max;i++){const r=passRew(i,prem);if(r&&r[0]==='ep')s+=r[1]}return s+(prem?200:0)}
 function psKeep(f){const y=(document.scrollingElement||document.documentElement).scrollTop;const es=document.querySelector('.es');const ey=es?es.scrollTop:0;f();requestAnimationFrame(()=>{(document.scrollingElement||document.documentElement).scrollTop=y;const e2=document.querySelector('.es');if(e2)e2.scrollTop=ey})}
+const CELEA={arms:['cFists',.2,1.1],slide:['cSlide',.15,1.05],pump:['cPump',.3,1.1],roar:['cFists',.1,1],rally:['cRally',.6,1.2],champ:['cWin',.4,1.1]};
 function celePost(C2,P,u,dt){const ty=C2.type;
  if(ty==='spin'){P.rotation.y+=dt*11;E.pose={a:-1.5,k:Math.min(1,u*4)};P.position.y=Math.abs(Math.sin(u*5))*.38;return true}
  if(ty==='slide'){const v=Math.max(0,4.6*(1-u/.8));P.position.z+=v*dt;P.position.y=-.34*Math.min(1,u*5);P.rotation.x=-.22*Math.min(1,u*4);E.pose={a:-2.9,k:Math.min(1,u*3)};return true}
