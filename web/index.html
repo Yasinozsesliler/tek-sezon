@@ -2218,7 +2218,7 @@ function init3D(){
   const TA=await L.actor({shirt:0xffd23f,shorts:0x0f4a2c,socks:0xffd23f,skin:0x8d5a3b,hair:0x0b0806});TA.o.visible=false;scene.add(TA.o);E.TA=TA;
   const TB=await L.actor({shirt:0xffd23f,shorts:0x0f4a2c,socks:0xffd23f,skin:0xe0ac85,hair:0x6b4a2a});TB.o.visible=false;scene.add(TB.o);E.TB=TB;
   const bn=(A,n)=>A.o.getObjectByName('mixamorig'+n);PA.bones={la:bn(PA,'LeftArm'),ra:bn(PA,'RightArm'),sp:bn(PA,'Spine'),nk:bn(PA,'Neck'),hd:bn(PA,'Head'),s2:bn(PA,'Spine2')};
-  E.actors.push(PA,KA,TA,TB);E.ready=true;
+  E.actors.push(PA,KA,TA,TB);E.mkActor=L.actor;E.ready=true;
   setTimeout(()=>{try{const hid=[];scene.traverse(o=>{if(!o.visible){hid.push(o);o.visible=true}});renderer.compile(scene,E.camera);hid.forEach(o=>o.visible=false)}catch(e){}},60);/* ilk gol/efekt anında shader derleme takılmasın */
  }).catch(err=>{E.failed=String(err)});
  const cv=renderer.domElement;
@@ -2403,8 +2403,29 @@ function gkMarker(){if(E.gkM)return E.gkM;const g=new THREE.Group();
  const r=new THREE.Mesh(new THREE.RingGeometry(.36,.47,32),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.9,side:THREE.DoubleSide,depthTest:false}));
  const d=new THREE.Mesh(new THREE.CircleGeometry(.1,16),new THREE.MeshBasicMaterial({color:0xffd23f,transparent:true,opacity:.95,side:THREE.DoubleSide,depthTest:false}));
  g.add(r);g.add(d);g.renderOrder=20;g.visible=false;E.scene.add(g);E.gkM=g;return g}
-function gkCam(t){E.cam.set(0,4.1,-3.1);E.look.set(0,.6,7.5);E.fov=74;gkNet(.3)}
-function gkNet(o){(window.__bb||[]).forEach(g=>g.visible=o==null);[E.netB,E.netR].forEach(m=>{if(m&&m.material){m.material.transparent=true;if(m.material.userData.o0==null)m.material.userData.o0=m.material.opacity;m.material.opacity=o==null?m.material.userData.o0:o}})}
+function gkCam(t){E.cam.set(0,5.3,-7.4);E.look.set(0,2.2,9);E.fov=74;gkNet(.3)}
+function gkGear(on){const P=E.player;if(!P)return;
+ if(!E.gkG&&on){E.gkG=[];const sh=new THREE.MeshStandardMaterial({color:0x2fbf71,roughness:.8}),gl=new THREE.MeshStandardMaterial({color:0xf2f2f2,roughness:.6}),gp=new THREE.MeshStandardMaterial({color:0x2fbf71,roughness:.6});E.gkSh=sh;
+  ['Left','Right'].forEach(sd=>{const ua=P.getObjectByName('mixamorig'+sd+'Arm'),fa=P.getObjectByName('mixamorig'+sd+'ForeArm'),hd=P.getObjectByName('mixamorig'+sd+'Hand');
+   const sl=(b,len,r0,r1)=>{if(!b)return;const g=new THREE.CylinderGeometry(r1,r0,len,10);g.translate(0,len/2,0);const m=new THREE.Mesh(g,sh);m.castShadow=true;b.add(m);E.gkG.push(m)};
+   if(ua&&fa)sl(ua,fa.position.length()*.98,.058,.05);if(fa&&hd)sl(fa,hd.position.length()*.95,.05,.04);
+   if(hd){const g=new THREE.Group();const palm=new THREE.Mesh(new THREE.BoxGeometry(.1,.13,.05),gl);palm.position.y=.085;const cuff=new THREE.Mesh(new THREE.CylinderGeometry(.048,.048,.045,10),gp);cuff.position.y=.015;
+    const fing=new THREE.Mesh(new THREE.BoxGeometry(.105,.07,.042),gl);fing.position.y=.175;const th=new THREE.Mesh(new THREE.BoxGeometry(.035,.075,.035),gl);th.position.set(sd==='Left'?.06:-.06,.09,.02);th.rotation.z=sd==='Left'?-.5:.5;
+    [palm,cuff,fing,th].forEach(m=>{m.castShadow=true;g.add(m)});hd.add(g);E.gkG.push(g)}})}
+ if(E.gkG)E.gkG.forEach(m=>m.visible=!!on)}
+function gkExtras(){if(E.EX||E.exL||!E.mkActor)return;E.exL=1;(async()=>{const L=[];for(let i=0;i<4;i++){const a=await E.mkActor({shirt:0xffffff,shorts:0x111111,socks:0xffffff,skin:[0xb98260,0x6b4329,0xe0ac85,0x8d5a3b][i],hair:[0x1a120c,0x0b0806,0x6b4a2a,0x1a120c][i]});a.o.visible=false;E.scene.add(a.o);E.actors.push(a);L.push(a)}E.EX=L})()}
+function gkKitCopy(dst,src){if(!dst||!src)return;setKit(dst,{shirt:src.C.shirt.getHex(),shorts:src.C.shorts.getHex(),socks:src.C.socks.getHex()})}
+function gkCrowd(A,list){A.crowd=[];const ours=[E.TA,E.TB],them=(E.WA||[]).slice(1);const ex=E.EX||[];
+ if(ex.length){gkKitCopy(ex[0],E.TA);gkKitCopy(ex[1],E.TA);gkKitCopy(ex[2],E.WA[1]);gkKitCopy(ex[3],E.TA)}
+ const pool={us:[...ours,ex[0],ex[1],ex[3]].filter(Boolean),op:[...them.slice(1),ex[2]].filter(Boolean)};const used={us:0,op:0};
+ for(const c of list){const a=pool[c.s][used[c.s]++];if(!a)continue;a.o.visible=true;a.o.position.set(c.p[0],0,c.p[1]);a.o.scale.setScalar(1);
+  const to=c.to?new THREE.Vector3(c.to[0],0,c.to[1]):null;A.crowd.push({a,to,sp:c.sp||F(3.2,5),look:c.look});
+  if(to&&to.distanceTo(a.o.position)>.3){faceTo(a.o,to.x,to.z);play(a,'run',{fade:0,restart:true,start:Math.random(),ts:1})}else{faceTo(a.o,c.look?c.look[0]:0,c.look?c.look[1]:0);play(a,'idle',{fade:0,restart:true,start:Math.random()*4})}}}
+function gkCrowdTick(A,dt){if(!A.crowd)return;const b=E.ball.position;for(const c of A.crowd){const o=c.a.o;if(!c.to)continue;const d=c.to.distanceTo(o.position);
+ if(d>.15){const st=Math.min(d,c.sp*dt);const dir=c.to.clone().sub(o.position).setY(0).normalize();o.position.addScaledVector(dir,st);faceTo(o,c.to.x,c.to.z)}
+ else{c.to=null;faceTo(o,b.x,b.z);play(c.a,'idle',{fade:.25})}}}
+function gkCrowdOff(){[E.TA,E.TB,...((E.WA||[]).slice(1)),...(E.EX||[])].forEach(a=>{if(a)a.o.visible=false})}
+function gkNet(o){gkGear(o!=null);if(o==null)gkCrowdOff();(window.__bb||[]).forEach(g=>g.visible=o==null);[E.netB,E.netR].forEach(m=>{if(m&&m.material){m.material.transparent=true;if(m.material.userData.o0==null)m.material.userData.o0=m.material.opacity;m.material.opacity=o==null?m.material.userData.o0:o}})}
 function gkKB(lbl){const kb=document.getElementById('kb');if(!kb)return;if(lbl){kb.style.visibility='visible';kbLabel(lbl)}else kb.style.visibility='hidden'}
 function gkHint(t){const h=document.getElementById('hH');if(h)h.textContent=t}
 function gkPick(pen){const d=(S&&S.d)||40,side=pick([-1,1]);
@@ -2416,18 +2437,22 @@ function gkAttempt(A){
  A.introT=S.mode==='lm'?1.4:1.6;gkKB(null);gkMarker().visible=false;E.land.visible=false;
  const sh=E.wall[0],sa=E.WA&&E.WA[0];sh.visible=true;sh.rotation.set(0,0,0);if(sa)play(sa,'idle',{fade:0,restart:true});
  A.tgt=gkPick(t==='gk_pen');
+ gkExtras();
  if(t==='gk_shot'){const x0=F(-3.4,3.4),z0=F(10.4,12.2);sh.position.set(x0,0,z0);A.dir=new THREE.Vector3(-x0*.35,0,-z0).normalize();
   A.honest=Math.random()<.5+(run.st.duran-40)/250;const tx=A.honest?A.tgt.x:-A.tgt.x;faceTo(sh,tx,0);
-  if(Math.random()<.6){const w=E.wall[1];w.visible=true;w.position.set(-Math.sign(x0||1)*F(5,7.5),0,F(5,8));faceTo(w,x0,z0)}
+  const sx=Math.sign(x0||1);gkCrowd(A,[{s:'us',p:[x0*.6+F(-1,1),z0-2.2],to:[x0*.55,z0-3.4],sp:2.6},{s:'op',p:[-sx*F(3,6),F(9,12)],to:[-sx*F(1.5,3),F(5,7)],sp:4.5},{s:'us',p:[-sx*F(2.5,5),F(8,11)],to:[-sx*F(1,2.5),F(4.5,6.5)],sp:4.6},{s:'op',p:[sx*F(5,8),F(13,16)],to:[sx*F(3,5),F(8,10)],sp:4},{s:'us',p:[sx*F(4,7),F(10,13)],to:[sx*F(2,4),F(6,8)],sp:4.2},{s:'us',p:[F(-3,3),F(17,20)],to:[F(-2,2),F(13,15)],sp:3.5}])
   gkHint('Şut gelince topun gideceği yere dokun, o tarafa uç. Erken yatarsan şutçu boş köşeye atar.')}
  if(t==='gk_pen'){sh.position.set(-1.9,0,12.6);b.set(0,.11,11);faceTo(sh,0,0);
   A.rum=Math.random()<.68?Math.sign(A.tgt.x):-Math.sign(A.tgt.x);
+  gkCrowd(A,[-7,-4.5,-2,2,4.5,7].map((x,i)=>({s:i%2?'op':'us',p:[x+F(-.4,.4),17.2+F(0,1.2)],look:[0,11]})));
   gkHint(`Rapor: penaltıyı genelde ${A.rum<0?'SAĞINA':'SOLUNA'} atar. Vuruş anında köşeye dokun.`)}
  if(t==='gk_1v1'){const x0=pick([-1,1])*F(1,4);sh.position.set(x0,0,11.9);A.lead=.5;A.nt=.5;A.win=false;
   for(let i=1;i<3;i++){const w=E.wall[i];w.visible=false}
+  gkCrowd(A,[{s:'us',p:[x0+F(-1,1),15.5],to:[x0*.3,6.5],sp:5.8},{s:'us',p:[x0+pick([-1,1])*F(3,5),17],to:[F(-3,3),8],sp:5.4},{s:'op',p:[-x0+F(-2,2),20],to:[F(-4,4),10],sp:5},{s:'us',p:[F(-8,8),24],to:[F(-6,6),16],sp:4.5}]);
     gkHint('Rakip topu sürüyor. Topu önüne fazla açtığında halka yeşile döner: o an ÇIK! Geç kalırsan şut gelir.')}
  if(t==='gk_cross'){A.side=pick([-1,1]);sh.position.set(A.side*14,0,F(9,13));faceTo(sh,0,5);
   A.L=new THREE.Vector3(F(-2.2,2.2),2.15,F(3.6,6.2));const h=E.wall[1];h.visible=true;h.position.set(A.L.x+F(-1.5,1.5),0,A.L.z+F(2.5,4));faceTo(h,A.L.x,A.L.z);
+  gkCrowd(A,[{s:'us',p:[A.L.x+F(-1,1),A.L.z+F(3,4.5)],to:[A.L.x+F(-.6,.6),A.L.z+1.1],sp:3},{s:'op',p:[-A.L.x+F(-1.5,1.5),F(11,13)],to:[-A.L.x*.5,F(5,7)],sp:4.6},{s:'us',p:[-A.L.x+F(-2,2),F(10,12)],to:[-A.L.x*.5+F(-.8,.8),F(4.5,6)],sp:4.6},{s:'op',p:[A.side*F(4,7),F(14,17)],to:[A.side*F(2,4),F(9,11)],sp:4},{s:'us',p:[A.side*F(8,11),F(10,13)],to:[A.side*11,F(9,11)],sp:3.5},{s:'us',p:[F(-3,3),F(18,21)],to:[F(-3,3),F(15,17)],sp:3.5}]);
   gkHint('Orta geliyor. Top yere düşerken halka yeşilse ÇIK ve topu al. Erken çıkarsan kafayı yersin.')}
  b.y=.11;if(t!=='gk_pen')b.set(sh.position.x,.11,sh.position.z-.6);
  A.v=new THREE.Vector3();A.roll=true;gkCam(t);
@@ -2453,7 +2478,7 @@ function gkKick(){const A=S&&S.A;if(!A||!A.gk||A.paused)return;
 function gkLaunch(A,from,tx,ty,spd){const b=E.ball.position;b.copy(from);const dist=Math.hypot(tx-b.x,b.z);const T=dist/spd;
  A.v=new THREE.Vector3((tx-b.x)/T,(ty-b.y+.5*GRAV*T*T)/T,-b.z/T);A.roll=false;A.phase='gkFly';A.ft=0;A.T=T;A.tx=tx;A.ty=ty;
  E.ts=.5;const sig=Math.max(.12,.95-run.st.sut/120);A.mk={x:tx+gauss()*sig,y:Math.max(.15,ty+gauss()*sig*.6),at:Math.min(.1,T*.2)};SFX.play('kick')}
-function gkTick(A,dt){const P=E.player,b=E.ball.position,sh=E.wall[0],sa=E.WA&&E.WA[0],t=A.type,st=run.st;
+function gkTick(A,dt){gkCrowdTick(A,dt);const P=E.player,b=E.ball.position,sh=E.wall[0],sa=E.WA&&E.WA[0],t=A.type,st=run.st;
  if(A.phase==='intro'){if(A.t>A.introT){A.t=0;hud(null,null,'');
    if(t==='gk_shot'||t==='gk_pen'){A.phase='gkRun';A.runT=t==='gk_pen'?1.25:.95;if(sa)play(sa,'run',{fade:.1,ts:1.1})}
    else if(t==='gk_1v1'){A.phase='gk1';if(sa)play(sa,'dribble',{fade:.1,ts:1.2});gkKB('ÇIK!')}
@@ -3245,6 +3270,7 @@ function step(dt){
   return;
  }
  if(A.phase==='result'){
+  if(A.gk)gkCrowdTick(A,dt);
   if(A.gk&&A.hold2)gkGlue(A,dt);else physBall(A,dt);
   if((A.res==='gol'||A.res==='asist')&&b.z<-1.85){b.z=-1.85;A.v.set(0,A.v.y,0)}
   if(A.cele)celeStep(A,dt);
@@ -4496,7 +4522,7 @@ function applyKits(opp,kits){
  if(!E||!E.PA)return;
  const mine=kits?kits.mine:CLUB(run.lid,run.club).k;const boot=(BOOTS.find(b=>b.id===meta.boot)||BOOTS[0]).c;
  setKit(E.PA,{shirt:mine[0],shorts:mine[1],socks:mine[2],skin:run.skin,hair:run.hair,boots:boot,num:run.num||10,name:(run.last||'').toLocaleUpperCase(UPL),beard:run.beard||0,hs:run.hs||0});
- if(isGK())setKit(E.PA,{shirt:0x2fbf71,shorts:0x16232e,socks:0x2fbf71});
+ if(isGK())setKit(E.PA,{shirt:0x2fbf71,shorts:0x16232e,socks:0x2fbf71});if(E.gkG||isGK())gkGear(isGK());
  setKit(E.TA,{shirt:mine[0],shorts:mine[1],socks:mine[2],beard:2,hs:4});setKit(E.TB,{shirt:mine[0],shorts:mine[1],socks:mine[2],beard:0,hs:6});
  const ok=kits?kits.opp:oppKit(opp);
  const gk=gkKit(ok);
