@@ -1033,6 +1033,32 @@ html:has(.tm),html:has(.tm) body{overflow:hidden;height:100%}
 .gkp-st span{text-align:center;padding:8px 0;font:700 10.5px Barlow;text-transform:uppercase;letter-spacing:.06em;color:#5d5546}
 .gkp-st span+span{border-left:1px solid #c9bfa9}.gkp-st b{display:block;font:900 26px 'Barlow Condensed',Barlow;color:#17130d;letter-spacing:0}
 .gkp-gg{margin-top:10px;display:flex;flex-direction:column;gap:2px}.gkp-gg b{font:800 12px Barlow;letter-spacing:.06em}.gkp-gg span{font:500 13px Georgia,serif;color:#3a342a}
+
+.tr2{display:grid;gap:12px}
+.tr2-h{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid rgba(255,255,255,.12);padding:4px 2px 10px}
+.tr2-h small{font:700 11px Barlow,sans-serif;letter-spacing:.14em;color:#8fa1ae}
+.tr2-h h2{margin:3px 0 0;font:900 36px/1 'Barlow Condensed',Barlow,sans-serif;text-transform:uppercase;color:#fff;letter-spacing:.01em}
+.tr2-sl{text-align:right}.tr2-sl span{display:flex;gap:5px;justify-content:flex-end;margin:5px 0 3px}
+.tr2-sl span i{width:20px;height:9px;background:#ffd23f;transform:skewX(-18deg)}.tr2-sl span i.u{background:rgba(255,255,255,.14)}
+.tr2-sl b{font:800 14px 'Barlow Condensed',Barlow,sans-serif;color:#fff;letter-spacing:.04em}
+.tr2-i{margin:0;font:500 13px/1.45 Barlow,sans-serif;color:#b3c0c9;padding:0 2px}.tr2-i b{color:#fff}
+.tr2-w{margin:0;padding:10px 12px;background:#2a1712;border-left:4px solid #ff6b4a;font:700 13px Barlow,sans-serif;color:#ffd0c4}
+.tr2-g{background:#10171d;border-left:4px solid var(--c)}
+.tr2-gh{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:8px 12px;background:#0a0f13}
+.tr2-gh b{font:800 15px 'Barlow Condensed',Barlow,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
+.tr2-bar{height:5px;background:rgba(255,255,255,.08)}.tr2-bar i{display:block;height:100%;background:var(--c)}
+.tr2-gh em{font:900 24px/1 'Barlow Condensed',Barlow,sans-serif;font-style:normal;color:#fff;min-width:30px;text-align:right}
+.tr2-r{display:grid;grid-template-columns:42px minmax(0,1fr) 80px;gap:11px;align-items:center;padding:11px 12px;border-top:1px solid rgba(255,255,255,.06)}
+.tr2-ic{width:42px;height:42px;display:grid;place-items:center;background:rgba(255,255,255,.045)}.tr2-ic svg{width:32px;height:32px}
+.tr2-tx b{display:block;font:800 18px/1.05 'Barlow Condensed',Barlow,sans-serif;text-transform:uppercase;letter-spacing:.03em;color:#fff}
+.tr2-tx small{display:block;font:500 12.5px/1.35 Barlow,sans-serif;color:#93a3ae;margin-top:2px}
+.tr2-tx em{display:block;font:700 11.5px Barlow,sans-serif;font-style:normal;color:#ffb35c;margin-top:4px}
+.tr2-bt{display:grid;gap:5px}
+.tr2-go{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;background:#ffd23f;color:#1a1300;font:900 17px 'Barlow Condensed',Barlow,sans-serif;letter-spacing:.1em;padding:8px 0;clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%)}
+.tr2-q{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;font:700 12px Barlow,sans-serif;color:#cfd8de;padding:5px 0;border:1px solid rgba(255,255,255,.2)}
+.tr2-go:disabled,.tr2-q:disabled{opacity:.3;cursor:default}
+.tr2-r.tr2-lk .tr2-ic{opacity:.45}.tr2-r.tr2-lk .tr2-tx b{color:#c9d2d8}
+.tr2-go:active{transform:translateY(1px)}
 </style>
 </head>
 <body>
@@ -3519,12 +3545,16 @@ const DICO={
  orta:'<circle cx="11" cy="8" r="4" fill="#c3cad1"/><path d="M11 12l-2 10 5 5-2 8M9 22l-5 6M11 15l8 4" stroke="#c3cad1" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle cx="24" cy="30" r="3.5" fill="#ffd23f"/><path d="M24 26C27 16 31 12 35 10" stroke="#ffd23f" stroke-width="2" stroke-dasharray="3 2" fill="none"/>',
  pas:'<circle cx="18" cy="6" r="4" fill="#2dd4bf"/><circle cx="6" cy="30" r="4" fill="#2dd4bf"/><circle cx="30" cy="30" r="4" fill="#ff8a3d"/><path d="M15 10L8 25M10 30h15M27 26L21 10" stroke="#2dd4bf" stroke-width="2.2"/><path d="M22 27l4 3-4 3" fill="#2dd4bf"/>'};
 function trainTab(){
- const done=run.slots<=0;
- shell(`<div class="tt">
- <div class="tt-top"><h2><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M8 32L16 4h4l8 28z" fill="#ff7a2f"/><path d="M11 22h14M13 14h10" stroke="#fff" stroke-width="3.6"/><path d="M4 32h28" stroke="#ff7a2f" stroke-width="3.4" stroke-linecap="round"/></svg>ANTRENMAN SAHASI</h2><span class="tt-hak">KALAN HAK: <b>${run.slots} / ${SL()}</b>${Array.from({length:SL()},(_,i)=>`<i class="${i<run.slots?'':'u'}"></i>`).join('')}</span></div>
- ${run.slots<=0&&run.adTr!==run.season+':'+run.week?adBtn('adTr','+1 antrenman hakkı'):''}<div class="tt-info"><p>${isGK()?'Her antrenman 1 hak harcar ve 5 denemeden oluşur. Kaleci antrenörü şut, orta, birebir ve penaltı çalıştırır.':'Her antrenman 1 hak harcar ve 5 denemeden oluşur. Verkaç ve orta açmada takım arkadaşınla çalışırsın.'}</p><div><span>⏩ HIZLI: oynamadan orta gelişim</span>${isGK()?'<span>🏆 5 kurtarış: büyük gelişim</span><span>⚡ 4 kurtarış: iyi gelişim</span><span>🌱 2+ kurtarış: orta gelişim</span>':'<span>🏆 7+ gol: büyük gelişim</span><span>⚡ 5+ gol: iyi gelişim</span><span>🌱 3+ gol: orta gelişim</span>'}</div></div>
- ${done?'<p class="hm-warn tt-w"><b>⚠</b> Bu haftaki hakların bitti. Maç gününe geç.</p>':''}
- <div class="tt-list">${drillKeys().map(k=>{const D=DRILLS[k],tg=DTAG[k]||['',''];return `<div class="tt-d"><span class="tt-ic"><svg viewBox="0 0 38 38" aria-hidden="true">${DICO[k]||''}</svg></span><div class="tt-tx"><b>${esc(D.n.toLocaleUpperCase(UPL))}<em class="c-${tg[1]}">${tg[0]}</em></b><small>${esc(D.d)}</small></div><span class="tt-st c-${SCOL[D.s]}">${SN[D.s].toLocaleUpperCase(UPL)} <b>${run.st[D.s]}</b></span>${isGK()||mvList().includes(k)?'':`<small class="tt-lk">🔒 ${k==='rovasata'?'Açılması için':'Maçta açılması için'}: ${esc(SN[MOVES.find(m=>m.t===k).s])} ${MOVES.find(m=>m.t===k).v}</small>`}<div class="tt-bt"><button class="tt-go" data-t="${k}" ${done||(k==='rovasata'&&!mvList().includes(k))?'disabled':''}>ÇALIŞ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l12 8-12 8z" fill="currentColor"/></svg></button><button class="tt-q" data-q="${k}" ${done||(k==='rovasata'&&!mvList().includes(k))?'disabled':''} title="Oynamadan antrenman yap">⏩ HIZLI</button></div></div>`}).join('')}</div>
+ const done=run.slots<=0,gk=isGK(),ks=drillKeys(),ml=gk?[]:mvList();
+ const SC={sut:'#ff7a3d',kafa:'#4ea8ff',duran:'#f2c14e',hiz:'#2fd3b0',fiz:'#b08cff'};
+ const row=k=>{const D=DRILLS[k],mv=gk?null:MOVES.find(m=>m.t===k),lk=!gk&&mv&&!ml.includes(k),hard=lk&&k==='rovasata',off=done||hard;
+  return `<div class="tr2-r${lk?' tr2-lk':''}"><span class="tr2-ic"><svg viewBox="0 0 38 38" aria-hidden="true">${DICO[k]||''}</svg></span><div class="tr2-tx"><b>${esc(D.n)}</b><small>${esc(D.d)}</small>${lk?`<em>${hard?'Kilitli':'Maçta yok'} · ${esc(SN[mv.s])} ${mv.v} gerekli</em>`:''}</div><div class="tr2-bt"><button class="tr2-go" data-t="${k}" ${off?'disabled':''}>OYNA</button><button class="tr2-q" data-q="${k}" ${off?'disabled':''}>Hızlı</button></div></div>`};
+ const groups=['sut','kafa','duran','hiz','fiz'].map(st=>[st,ks.filter(k=>DRILLS[k].s===st)]).filter(g=>g[1].length);
+ shell(`<div class="tr2">
+ <header class="tr2-h"><div><small>SEZON ${run.season} · HAFTA ${roundNo(run.week)}</small><h2>Antrenman</h2></div><div class="tr2-sl"><small>KALAN HAK</small><span>${Array.from({length:SL()},(_,i)=>`<i class="${i<run.slots?'':'u'}"></i>`).join('')}</span><b>${run.slots} / ${SL()}</b></div></header>
+ <p class="tr2-i">Her seans 5 deneme. ${gk?'Kurtarış':'Gol'} sayın gelişimi belirler: 2+ orta, 4 iyi, 5 tam gelişim. <b>Hızlı</b> seans oynamadan orta gelişim verir.</p>
+ ${done?'<p class="tr2-w">Bu haftanın hakları bitti. Maç gününe geç.</p>':''}${run.slots<=0&&run.adTr!==run.season+':'+run.week?adBtn('adTr','+1 antrenman hakkı'):''}
+ ${groups.map(([st,L])=>`<section class="tr2-g" style="--c:${SC[st]}"><div class="tr2-gh"><b>${esc(SN[st])}</b><span class="tr2-bar"><i style="width:${clamp(run.st[st],0,100)}%"></i></span><em>${run.st[st]}</em></div>${L.map(row).join('')}</section>`).join('')}
  </div>`,'train');
  app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>training(b.dataset.t));
  app.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>quickTrain(b.dataset.q));
