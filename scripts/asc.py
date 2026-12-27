@@ -89,3 +89,8 @@ if cmd=='cancel':
         r=call('PATCH',f"/reviewSubmissions/{sb['id']}",{'data':{'type':'reviewSubmissions','id':sb['id'],'attributes':{'canceled':True}}})
         print('canceled', sb['id'], json.dumps(r.get('data',{}).get('attributes',{}))[:300])
     if not subs: print('no active submission')
+if cmd=='reviews':
+    r=call('GET',f'/apps/{aid}/customerReviews',params={'sort':'-createdDate','limit':50})
+    for x in r.get('data',[]):
+        a=x['attributes'];print('REVIEW',a.get('createdDate'),a.get('territory'),'*'*int(a.get('rating',0)),'|',a.get('title'),'|',(a.get('body') or '').replace('\n',' '))
+    print('total',len(r.get('data',[])))
