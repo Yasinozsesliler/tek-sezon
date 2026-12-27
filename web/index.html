@@ -1650,7 +1650,7 @@ const SEPS=[/(\n)/,/(\s\|\s)/,/(\s•\s)/,/(\s·\s)/,/(\s[&/]\s)/,/(:\s)/];
  function tr(s){if(L!=='en'||!s)return s;if(cache.has(s))return cache.get(s);
   const core=s.trim();if(!core||!/[A-Za-zÇĞİÖŞÜçğıöşü]/.test(core)){cache.set(s,s);return s}
   let r=one(core);
-  if(r==null){const parts=core.split(/(?<=[.!?…])\s+(?=[A-ZÇĞİÖŞÜ"'“‘(⚽🏆👑🔒💡⚠✓·•])/u);if(parts.length>1){let any=0;const o=parts.map(p=>{const x=oneP(p);if(x!=null){any=1;return x}return p});if(any)r=o.join(' ')}}
+  if(r==null){const parts=core.replace(/([.!?…])\s+(?=[A-ZÇĞİÖŞÜ"'“‘(⚽🏆👑🔒💡⚠✓·•])/gu,'$1\u0001').split('\u0001');if(parts.length>1){let any=0;const o=parts.map(p=>{const x=oneP(p);if(x!=null){any=1;return x}return p});if(any)r=o.join(' ')}}
   if(r==null){const m=core.match(/^([^A-Za-zÇĞİÖŞÜçğıöşü0-9{]*)([\s\S]*?)([\s.:!?…,;)”"'»]*)$/);if(m&&(m[1]||m[3])&&m[2]){const x=one(m[2]);if(x!=null)r=m[1]+x+m[3]}}
   if(r==null)r=rec(core,0);
   const out=r==null?s:s.replace(core,r);if(cache.size>20000)cache.clear();cache.set(s,out);return out}
@@ -2459,11 +2459,13 @@ function gkAttempt(A){
  const L=S.label(A);hud(L[0],L[1],S.banner?S.banner(A):'',S.sub?S.sub(A):'');spkStart(A);
 }
 /* atlayış */
-function gkDive(A,gx,gy){if(A.dv||A.chk)return;const P=E.player;gx=clamp(gx,-3.6,3.6);gy=clamp(gy,.15,2.4);
- A.dv={x:gx,y:gy,t0:A.t,ph:A.phase};const dx=gx-P.position.x;
- if(Math.abs(dx)<.75){if(gy>1.6)play(E.PA,'gkHigh',{once:true,fade:.06,start:.45,ts:1.35,restart:true});else if(gy<.5)play(E.PA,'gkLow',{once:true,fade:.06,start:.3,ts:1.4,restart:true});else play(E.PA,'catch',{once:true,fade:.06,start:.08,ts:1.3,restart:true})}
- else if(Math.abs(dx)<1.6&&gy<1.1&&E.PA.acts.gkBlockL)play(E.PA,dx>0?'gkBlockR':'gkBlockL',{once:true,fade:.06,start:.25,ts:1.4,restart:true});
- else play(E.PA,dx>0?'diveR':'diveL',{once:true,fade:.06,start:.8,ts:1.35,restart:true});
+function gkDive(A,gx,gy){if(A.dv||A.chk)return;const P=E.player;gx=clamp(gx,-3.7,3.7);gy=clamp(gy,.15,2.4);
+ const dx=gx-P.position.x,ad=Math.abs(dx),dir=Math.sign(dx)||1,kl=dx>0;/* oyuncu +z'ye bakıyor: +x = kalecinin SOLU */
+ const reach=1.05+run.st.sut/400;const trav=clamp(ad-reach*.85,0,2.35);const lift=gy>1.25?clamp((gy-1.15)*.62,0,.62):0;
+ A.dv={x:gx,y:gy,t0:A.t,ph:A.phase,c:0,x0:P.position.x,dir,trav,lift,T:.34+trav*.05,roll:0};
+ if(ad<.75){if(gy>1.6){play(E.PA,'gkHigh',{once:true,fade:.06,start:.45,ts:1.35,restart:true});A.dv.lift=clamp((gy-1.7)*.5,0,.3)}else if(gy<.5)play(E.PA,'gkLow',{once:true,fade:.06,start:.3,ts:1.4,restart:true});else play(E.PA,'catch',{once:true,fade:.06,start:.08,ts:1.3,restart:true})}
+ else if(ad<1.9&&gy<.75&&E.PA.acts.gkBlockL){play(E.PA,kl?'gkBlockR':'gkBlockL',{once:true,fade:.05,start:.22,ts:1.45,restart:true});A.dv.lift=0}
+ else{play(E.PA,kl?'diveL':'diveR',{once:true,fade:.05,start:.78,ts:1.4,restart:true});A.dv.roll=gy>1.5?.32:gy<.6?-.12:0}
  SFX.play('click');vib(12)}
 function gkTap(e){const A=S&&S.A;if(!A||!A.gk||A.paused)return;
  const cv=E.renderer.domElement,r=cv.getBoundingClientRect();const v=new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);
@@ -2533,11 +2535,12 @@ function gkTick(A,dt){gkCrowdTick(A,dt);const P=E.player,b=E.ball.position,sh=E.
     else{const h=E.WA&&E.WA[1];if(h)play(h,'head',{once:true,fade:.05,start:TC.head-.15,restart:true});gkLaunch(A,b.clone(),F(-2.6,2.6),F(.4,1.8),11);A.mk=null;A.err=1;cap('KAFAYI YEDİN','')}}
    else{const h=E.WA&&E.WA[1];if(h)play(h,'head',{once:true,fade:.05,start:TC.head-.15,restart:true});const g=gkPick(false);gkLaunch(A,b.clone(),g.x,clamp(g.y,.3,2),14);A.mk.at=.05}}
   return}
- if(A.phase==='gkPost'){if(A.hold2)gkGlue(A,dt);else physBall(A,dt);if(A.t>.55){gkEnd(A,A.pr)}return}
- if(A.phase==='gkAfter'){physBall(A,dt);if(A.t>.45)gkEnd(A,A.pr);return}
+ if(A.phase==='gkPost'){gkMove(A,dt);if(A.hold2)gkGlue(A,dt);else physBall(A,dt);if(A.t>.55){gkEnd(A,A.pr)}return}
+ if(A.phase==='gkAfter'){gkMove(A,dt);physBall(A,dt);if(A.t>.45)gkEnd(A,A.pr);return}
 }
-function gkMove(A,dt){const P=E.player;if(!A.dv)return;const ks=6.2+run.st.sut/40;const dx=A.dv.x-A.x0,lim=Math.min(Math.abs(dx),1.35);
- const tx=A.x0+Math.sign(dx)*lim;P.position.x+=clamp(tx-P.position.x,-ks*dt,ks*dt)}
+function gkMove(A,dt){const P=E.player,D=A.dv;if(!D)return;D.c+=dt;const p=clamp(D.c/D.T,0,1),e=1-(1-p)*(1-p);
+ P.position.x=D.x0+D.dir*D.trav*e;const q=D.c/(D.T*1.45);P.position.y=q<1?D.lift*4*q*(1-q):0;
+ P.rotation.set(0,0,-D.dir*D.roll*Math.sin(Math.min(1,p)*Math.PI*.5))}
 function gkGlue(A,dt){const P=E.player,b=E.ball.position;if(!E.gkH)E.gkH=[P.getObjectByName('mixamorigLeftHand'),P.getObjectByName('mixamorigRightHand')];const [l,r]=E.gkH;const t=new THREE.Vector3();
  if(l&&r){P.updateMatrixWorld(true);const v=new THREE.Vector3();l.getWorldPosition(t);r.getWorldPosition(v);t.add(v).multiplyScalar(.5);t.z+=.1}else t.set(P.position.x,1.2,P.position.z+.3);
  t.y=Math.max(.12,t.y);A.gT=(A.gT||0)+dt;b.lerp(t,A.gT<.18?Math.min(1,dt*16):1);A.v.set(0,0,0)}
@@ -3270,7 +3273,7 @@ function step(dt){
   return;
  }
  if(A.phase==='result'){
-  if(A.gk)gkCrowdTick(A,dt);
+  if(A.gk){gkCrowdTick(A,dt);gkMove(A,dt)}
   if(A.gk&&A.hold2)gkGlue(A,dt);else physBall(A,dt);
   if((A.res==='gol'||A.res==='asist')&&b.z<-1.85){b.z=-1.85;A.v.set(0,A.v.y,0)}
   if(A.cele)celeStep(A,dt);
@@ -4839,7 +4842,7 @@ function bundleOffer(back){if(!starterOn()||window.__bot||S)return false;const d
  const close=()=>d.remove();d.querySelector('.pof-x').onclick=close;d.querySelector('.pof-no').onclick=close;bindBundle(d,()=>{close();back&&back()});return true}
 function premiumView(back,trig){const P=MON.isPrem();const has=typeof run!=='undefined'&&run&&run.first;
  const [h,p]=PTRIG[trig]||PTRIG.menu;
- const snip=has?(()=>{try{const w=wikiOf();return `<div class="pv-wk"><div class="pv-wkt"><span>F</span><b>Futbolpedia</b><em>senin sayfan</em></div><h4>${esc(w.ad)}</h4><p>${(()=>{const ss=w.ozet.split(/(?<=[a-zçğıöşü]\.)\s(?=[A-ZÇĞİÖŞÜ])/);return esc(ss.slice(0,2).join(' '))+(ss.length>2?'…':'')})()}</p><div class="pv-wkf"></div></div>`}catch(e){return ''}})():'';
+ const snip=has?(()=>{try{const w=wikiOf();return `<div class="pv-wk"><div class="pv-wkt"><span>F</span><b>Futbolpedia</b><em>senin sayfan</em></div><h4>${esc(w.ad)}</h4><p>${(()=>{const ss=w.ozet.replace(/([a-zçğıöşü]\.)\s(?=[A-ZÇĞİÖŞÜ])/g,'$1\u0001').split('\u0001');return esc(ss.slice(0,2).join(' '))+(ss.length>2?'…':'')})()}</p><div class="pv-wkf"></div></div>`}catch(e){return ''}})():'';
  setView(`<div class="pv"><button class="pv-x" id="pmBk" aria-label="Kapat">✕</button>
  <div class="pv-hero"><div class="pv-rays" aria-hidden="true"></div><div class="pv-cr">${CROWN}</div><small>TEK SEZON</small><h2>PREMIUM</h2><p>${esc(P?'Premium aktif. Teşekkürler, efsane!':p)}</p></div>
  ${snip}
