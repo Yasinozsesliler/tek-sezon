@@ -1,5 +1,6 @@
-Tek Sezon 1.3.4
+Tek Sezon update
 
-• Fixed small stutters and hitches during matches.
-• Graphics settings now adjust automatically when your phone is under load, keeping the game smooth.
-• Fixed the brief freeze on the first goal and effects.
+• Fewer screens between your first career matches, so you get back on the pitch faster.
+• Clearer tips for new players.
+• Fixed small stutters during matches; graphics now adjust automatically when your phone is under load.
+• Improvements to purchases and ad delivery.

@@ -1,5 +1,6 @@
-Tek Sezon 1.3.4
+Tek Sezon güncellemesi
 
-• Maç sırasındaki ufak takılmalar ve kasmalar giderildi.
-• Telefon zorlandığında grafik ayarı kendiliğinden hafifler, oyun akıcı kalır.
-• İlk gol ve efektlerde yaşanan anlık donma düzeltildi.
+• Kariyerin ilk maçlarında araya giren ekranlar azaltıldı, maçtan maça daha hızlı geçiyorsun.
+• Yeni başlayanlar için ipuçları daha anlaşılır hale getirildi.
+• Maç sırasındaki ufak takılmalar ve kasmalar giderildi; telefon zorlandığında grafik ayarı kendiliğinden hafifler.
+• Satın alma ve reklam altyapısında iyileştirmeler.
