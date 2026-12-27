@@ -52,6 +52,8 @@ dependencies {
     // AdMob arabuluculuğu (iOS'taki gibi): Unity Ads
     implementation "com.unity3d.ads:unity-ads:4.22.0"
     implementation "com.google.ads.mediation:unity:4.22.0.0"
+    // Liftoff Monetize (Vungle)
+    implementation "com.google.ads.mediation:vungle:7.8.1.0"
     testImplementation "junit:junit:$junitVersion"
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
