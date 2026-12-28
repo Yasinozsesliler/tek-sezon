@@ -21,14 +21,14 @@ NOTE=("Open the main menu > SEZON 1 PASS (or the Pass banner on the career home 
       "The purchase buttons are in the 'PASS'I AÇ' card. Rewards unlock immediately on the Pass reward track. "
       "Restore Purchases: Menu > Settings > SATIN ALIMLARI GERİ YÜKLE.")
 PRODUCTS=[
- {'pid':'tek_sezon_premium','name':'Tek Sezon Premium','usd':'2.99','shot':'store/iap/premium.png',
+ {'pid':'tek_sezon_premium','name':'Tek Sezon Premium','usd':'1.99','shot':'store/iap/premium.png',
   'note':"Main menu > PREMIUM (also shown after some matches). Premium removes interstitial ads, grants rewards without watching ads, adds +500 EP and unlocks the Futbolpedia page. Restore: Menu > Settings > SATIN ALIMLARI GERİ YÜKLE.",
   'loc':{'tr':('Tek Sezon Premium','Reklamsız oyun, +500 EP ve Futbolpedia sayfan.'),
          'en-US':('Tek Sezon Premium','Ad-free play, +500 EP and your Futbolpedia page.')}},
  {'pid':'tek_sezon_pass_s1','name':'Sezon 1 Pass','usd':'2.99',
   'loc':{'tr':('Sezon 1 Pass','50 seviyelik ödül yolunun Pass ödüllerini açar.'),
          'en-US':('Season 1 Pass','Unlocks the Pass rewards on the 50-tier reward track.')}},
- {'pid':'tek_sezon_bundle_s1','name':'Baslangic Paketi','usd':'4.99','shot':'store/iap/bundle.png',
+ {'pid':'tek_sezon_bundle_s1','name':'Baslangic Paketi','usd':'3.99','shot':'store/iap/bundle.png',
   'note':"Starter bundle: unlocks Tek Sezon Premium and Sezon 1 Pass together. It appears in the main menu (BAŞLANGIÇ PAKETİ) and at the top of the PREMIUM screen for 24 hours after the player's first career ends. Restore: Menu > Settings > SATIN ALIMLARI GERİ YÜKLE.",
   'loc':{'tr':('Başlangıç Paketi','Premium ve Sezon 1 Pass birlikte, tek pakette.'),
          'en-US':('Starter Bundle','Premium and Season 1 Pass together in one bundle.')}},
@@ -44,6 +44,21 @@ PRODUCTS=[
  {'pid':'tek_sezon_tix_40','name':'Tekrar Bileti 40','usd':'4.99','type':'CONSUMABLE','shot':'store/iap/tickets.png',
   'note':"Consumable. Same as the 5-ticket pack, adds 40 Retry Tickets.",
   'loc':{'tr':('40 Tekrar Bileti','Kaçan pozisyonu tekrar oyna: 40 bilet.'),'en-US':('40 Retry Tickets','Replay a missed chance: 40 tickets.')}},
+ {'pid':'tek_sezon_welcome','name':'Hos Geldin Paketi','usd':'0.99','shot':'store/iap/welcome.png',
+  'note':"Welcome pack for new players: 500 Legend Points (EP), 5 Retry Tickets and an exclusive pair of boots. It is offered once for 24 hours after the player's second match (pop-up and main menu button 'Hoş geldin paketi'). Also visible in Main menu > EFSANE MAĞAZASI > GÖRÜNÜM > boots list. Restore: Menu > Settings > SATIN ALIMLARI GERİ YÜKLE.",
+  'loc':{'tr':('Hoş Geldin Paketi','500 EP, 5 Tekrar Bileti ve özel krampon.'),'en-US':('Welcome Pack','500 EP, 5 Retry Tickets and exclusive boots.')}},
+ {'pid':'tek_sezon_cele_pack','name':'Sevinc Paketi','usd':'0.99','shot':'store/iap/cosmetics.png',
+  'note':"Cosmetic: unlocks 5 new goal celebrations (samba, backflip, salute, hip-hop, knee). Main menu > EFSANE MAĞAZASI > GÖRÜNÜM tab > 'SEVİNÇ PAKETİ' card. Restore: Menu > Settings.",
+  'loc':{'tr':('Sevinç Paketi','5 yeni gol sevinci: samba, salto, selam, hip-hop, tek diz.'),'en-US':('Celebration Pack','5 new goal celebrations: samba, backflip, salute, hip-hop, knee.')}},
+ {'pid':'tek_sezon_boots_pack','name':'Krampon Koleksiyonu','usd':'1.99','shot':'store/iap/cosmetics.png',
+  'note':"Cosmetic: unlocks 5 new boot colours. Main menu > EFSANE MAĞAZASI > GÖRÜNÜM tab > 'KRAMPON KOLEKSİYONU' card. Restore: Menu > Settings.",
+  'loc':{'tr':('Krampon Koleksiyonu','5 yeni krampon rengi.'),'en-US':('Boot Collection','5 new boot colours.')}},
+ {'pid':'tek_sezon_gloves_pack','name':'Kaleci Eldiven Seti','usd':'0.99','shot':'store/iap/cosmetics.png',
+  'note':"Cosmetic: unlocks 5 goalkeeper glove designs used in goalkeeper career. Main menu > EFSANE MAĞAZASI > GÖRÜNÜM tab > 'KALECİ ELDİVEN SETİ' card. Restore: Menu > Settings.",
+  'loc':{'tr':('Kaleci Eldiven Seti','Kaleci kariyeri için 5 eldiven.'),'en-US':('Goalkeeper Glove Set','5 gloves for goalkeeper career.')}},
+ {'pid':'tek_sezon_efsane','name':'Efsane Paketi','usd':'9.99','shot':'store/iap/efsane.png',
+  'note':"Everything bundle: Tek Sezon Premium + Season 1 Pass+ + Celebration Pack + Boot Collection + Goalkeeper Glove Set + 300 EP. Main menu > PREMIUM > 'Efsane Paketi' card, or EFSANE MAĞAZASI > GÖRÜNÜM. Restore: Menu > Settings.",
+  'loc':{'tr':('Efsane Paketi','Premium, Pass+, tüm kozmetik paketleri ve 300 EP.'),'en-US':('Legend Pack','Premium, Pass+, all cosmetic packs and 300 EP.')}},
 ]
 existing={x['attributes']['productId']:x for x in allpages(f'/v1/apps/{aid}/inAppPurchasesV2',{'limit':200})}
 print('existing',{k:v['attributes'].get('state') for k,v in existing.items()})
