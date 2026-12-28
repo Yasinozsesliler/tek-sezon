@@ -2213,6 +2213,8 @@ function init3D(){
  const back=new THREE.Mesh(new THREE.PlaneGeometry(90,20),cm);back.position.set(0,7,-22);back.rotation.x=-.5;scene.add(back);
  const bw=new THREE.Mesh(new THREE.PlaneGeometry(90,2.2),wallM);bw.position.set(0,1.1,-13.2);scene.add(bw);
  const br=new THREE.Mesh(new THREE.BoxGeometry(92,.5,9),roofM);br.position.set(0,16.8,-25);br.rotation.x=-.12;scene.add(br);
+ /* karşı uç tribünü (kaleci kamerası için) */
+ {const fb=new THREE.Mesh(new THREE.PlaneGeometry(90,20),cm);fb.position.set(0,7,66);fb.rotation.y=Math.PI;fb.rotateX(-.5);scene.add(fb);const fw=new THREE.Mesh(new THREE.PlaneGeometry(90,2.2),wallM);fw.position.set(0,1.1,57.2);fw.rotation.y=Math.PI;scene.add(fw);const fr=new THREE.Mesh(new THREE.BoxGeometry(92,.5,9),roofM);fr.position.set(0,16.8,69);fr.rotation.x=.12;scene.add(fr)}
  [-1,1].forEach(s=>{const sd=new THREE.Mesh(new THREE.PlaneGeometry(80,20),cm);sd.position.set(s*38,9,26);sd.rotation.y=-s*Math.PI/2;sd.rotateX(-.55);scene.add(sd);
   const sw=new THREE.Mesh(new THREE.PlaneGeometry(80,2.4),wallM);sw.position.set(s*32.6,1.2,26);sw.rotation.y=-s*Math.PI/2;scene.add(sw)});
  // LED ad boards
@@ -2437,7 +2439,9 @@ function gkMarker(){if(E.gkM)return E.gkM;const g=new THREE.Group();
  const r=new THREE.Mesh(new THREE.RingGeometry(.36,.47,32),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.9,side:THREE.DoubleSide,depthTest:false}));
  const d=new THREE.Mesh(new THREE.CircleGeometry(.1,16),new THREE.MeshBasicMaterial({color:0xffd23f,transparent:true,opacity:.95,side:THREE.DoubleSide,depthTest:false}));
  g.add(r);g.add(d);g.renderOrder=20;g.visible=false;E.scene.add(g);E.gkM=g;return g}
-function gkCam(t){E.cam.set(0,5.3,-7.4);E.look.set(0,2.2,9);E.fov=74;gkNet(.3)}
+function gkCam(t){if(E.stage&&E.stage.dataset.full){E.cam.set(0,5.3,-7.4);E.look.set(0,2.2,9);E.fov=74}
+ else{const a=Math.max(.5,E.camera.aspect||.87),fv=clamp(2*Math.atan(Math.tan(31*Math.PI/180)/a)*180/Math.PI,48,96),pt=(14-fv/2)*Math.PI/180;E.cam.set(0,4.8,-8.2);E.look.set(0,4.8+Math.sin(pt)*12,-8.2+Math.cos(pt)*12);E.fov=fv}
+ gkNet(.3)}
 function gkGear(on){const P=E.player;if(!P)return;
  if(!E.gkG&&on){E.gkG=[];const sh=new THREE.MeshStandardMaterial({color:0x2fbf71,roughness:.8}),gl=new THREE.MeshStandardMaterial({color:0xf2f2f2,roughness:.6}),gp=new THREE.MeshStandardMaterial({color:0x2fbf71,roughness:.6});E.gkSh=sh;
   ['Left','Right'].forEach(sd=>{const ua=P.getObjectByName('mixamorig'+sd+'Arm'),fa=P.getObjectByName('mixamorig'+sd+'ForeArm'),hd=P.getObjectByName('mixamorig'+sd+'Hand');
