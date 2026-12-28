@@ -1059,6 +1059,40 @@ html:has(.tm),html:has(.tm) body{overflow:hidden;height:100%}
 .tr2-go:disabled,.tr2-q:disabled{opacity:.3;cursor:default}
 .tr2-r.tr2-lk .tr2-ic{opacity:.45}.tr2-r.tr2-lk .tr2-tx b{color:#c9d2d8}
 .tr2-go:active{transform:translateY(1px)}
+
+.pw{max-width:460px;margin:0 auto;padding:6px 2px 14px;display:grid;gap:12px}
+.pw-h{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #ffd23f;padding-bottom:8px}
+.pw-h span{display:block;font:800 11px Barlow,sans-serif;letter-spacing:.2em;color:#9fb0bd}
+.pw-h b{display:block;font:900 44px/.95 'Barlow Condensed',Barlow,sans-serif;color:#fff;letter-spacing:.01em}
+.pw-x{all:unset;cursor:pointer;width:38px;height:38px;display:grid;place-items:center;color:#cfd8de;font-size:18px;border:1px solid rgba(255,255,255,.2)}
+.pw-sale{display:flex;align-items:center;gap:10px;background:#e0322c;color:#fff;padding:8px 12px;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.pw-sale b{white-space:nowrap;font:900 17px 'Barlow Condensed',Barlow,sans-serif;letter-spacing:.06em}.pw-sale span{font:700 12.5px Barlow,sans-serif;opacity:.95}
+.pw-t{margin:2px 0 0;font:800 24px/1.1 'Barlow Condensed',Barlow,sans-serif;color:#fff;text-transform:uppercase;letter-spacing:.02em}
+.pw-l{margin:0;font:500 14px/1.45 Barlow,sans-serif;color:#b3c0c9}
+.pw-f{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.pw-f li{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;background:#10171d;padding:12px 12px 12px 0;border-left:4px solid #ffd23f}
+.pw-f em{font:900 26px 'Barlow Condensed',Barlow,sans-serif;font-style:normal;color:#ffd23f;text-align:center}
+.pw-f b{display:block;font:800 19px/1.05 'Barlow Condensed',Barlow,sans-serif;color:#fff;text-transform:uppercase;letter-spacing:.03em}
+.pw-f small{display:block;font:500 13px/1.4 Barlow,sans-serif;color:#9fb0bd;margin-top:3px}
+.pw-f i{font-style:normal;color:#2fbf71;font-weight:900;font-size:18px}
+.pw-m{margin:0;font:500 13px/1.5 Barlow,sans-serif;color:#9fb0bd}.pw-m b{color:#fff}
+.pw-p{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;background:#0a0f13;border:1px solid rgba(255,255,255,.1)}
+.pw-pv small{display:block;font:800 11px Barlow,sans-serif;letter-spacing:.16em;color:#ffd23f}
+.pw-pv b{display:block;font:900 40px/1 'Barlow Condensed',Barlow,sans-serif;color:#fff}
+.pw-p>span{font:600 13px/1.4 Barlow,sans-serif;color:#b3c0c9;text-align:right}
+.pw-buy{all:unset;box-sizing:border-box;cursor:pointer;width:100%;text-align:center;background:#ffd23f;color:#1a1300;font:900 23px 'Barlow Condensed',Barlow,sans-serif;letter-spacing:.08em;padding:15px 0;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.pw-buy:active{transform:translateY(1px)}.pw-buy:disabled{opacity:.6}
+.pw-r{all:unset;cursor:pointer;justify-self:center;font:700 13px Barlow,sans-serif;color:#cfd8de;text-decoration:underline;padding:4px}
+.pw-s{margin:0;font:500 11.5px/1.45 Barlow,sans-serif;color:#7d8d99;text-align:center}
+
+.ntf{position:fixed;inset:0;z-index:90;background:rgba(4,8,12,.72);display:grid;place-items:end center;padding:16px}
+.ntf-c{width:100%;max-width:430px;background:#0f161c;border-top:4px solid #2fbf71;padding:16px 16px 14px;animation:ltIn .25s ease-out}
+.ntf-c small{font:800 11px Barlow,sans-serif;letter-spacing:.18em;color:#2fbf71}
+.ntf-c h3{margin:4px 0 6px;font:900 26px/1.05 'Barlow Condensed',Barlow,sans-serif;text-transform:uppercase;color:#fff}
+.ntf-c p{margin:0 0 14px;font:500 14px/1.45 Barlow,sans-serif;color:#b3c0c9}
+.ntf-b{display:grid;gap:8px}
+.ntf-y{all:unset;cursor:pointer;text-align:center;background:#ffd23f;color:#1a1300;font:900 19px 'Barlow Condensed',Barlow,sans-serif;letter-spacing:.08em;padding:12px 0}
+.ntf-n{all:unset;cursor:pointer;text-align:center;font:700 13px Barlow,sans-serif;color:#9fb0bd;padding:6px}
 </style>
 </head>
 <body>
@@ -3471,6 +3505,7 @@ function home(msg){
  if(run.injDec&&!S)return surgeryView(msg);
  if(!S&&captainCheck())return;
  const _nm=movesNew();if(_nm.length)setTimeout(()=>mvModal(_nm),400);
+ else if(!meta.ntfAsk&&run.cal.some(c=>c.rt&&c.us>c.them)&&!S&&NTF())setTimeout(ntfAsk,900);
  else if(run.season===1&&run.week===3&&!(meta.po&&meta.po.n&&meta.po.n.welcome))setTimeout(()=>premOffer('welcome'),700);
  else if(meta.rv&&meta.rv.p)setTimeout(rateTry,1500);
  else if(run.week>3&&run.week%4===2&&run._pw!==run.season+':'+run.week&&!S){run._pw=run.season+':'+run.week;setTimeout(()=>premOffer('week'),1100)}
@@ -3942,10 +3977,10 @@ function title(m){
     <button id="sc"><span class="m3-li">${M3I.sc}</span><span><b>Senaryolar</b><small>Hazır kariyer hikâyeleriyle oyna · ${ownP}/${allP} açık</small></span><svg class="m3-cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></button>
     <button id="hist"><span class="m3-li">${M3I.hist}</span><span><b>Müze</b><small>${meta.runs?`${meta.runs} kariyer · rekor ${meta.best} EP`:'Biten kariyerlerin, kupaların ve rekorların burada durur'}</small></span><svg class="m3-cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></button>
     ${starterOn()?`<button id="bnd" class="hl"><span class="m3-li">${M3I.bnd}</span><span><b>Başlangıç paketi</b><small>${esc(MON.priceOf(MON.BUNDLE)||'$4.99')} · <span class="bd-cd">${cdTxt()}</span> kaldı</small></span><svg class="m3-cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></button>`:''}
-    <button id="gkc" class="gkc"><span class="m3-li">🧤</span><span><b>Kaleci kariyeri <em>👑 PREMIUM</em></b><small>Kalede yeni bir oyun: kurtarışlar, penaltılar, birebirler</small></span><svg class="m3-cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></button>
+    <button id="gkc" class="gkc"><span class="m3-li">🧤</span><span><b>Kaleci kariyeri <em>👑 PREMIUM</em></b><small>${MON.premOn()&&!MON.isPrem()?'Seçmeyi ücretsiz dene. Kariyerin silinmez. Devamı Premium’da.':'Kalede yeni bir oyun: kurtarışlar, penaltılar, birebirler'}</small></span><svg class="m3-cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></button>
     ${MON.premOn()&&MON.isPrem()?`<button id="slot"><span class="m3-li">${M3I.slot}</span><span><b>Kariyer ${meta.slot===1?2:1} aktif</b><small>İki kariyer slotun var · değiştirmek için dokun</small></span><svg class="m3-cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></button>`:''}
    </div>
-   ${MON.premOn()?`<button class="m3-pr ${meta.prem?'on':''}" id="prem"><span class="m3-prh"><span class="m3-prc">${CROWN}</span><span><b>${meta.prem?'Premium aktif':'Premium'}</b><small>${meta.prem?'Tüm ayrıcalıklar açık':'Tek seferlik · abonelik yok'}</small></span>${meta.prem?'':`<em>${esc(MON.price()||'')}</em>`}</span>
+   ${MON.premOn()?`<button class="m3-pr ${meta.prem?'on':''}" id="prem"><span class="m3-prh"><span class="m3-prc">${CROWN}</span><span><b>${meta.prem?'Premium aktif':'Premium'}</b><small>${meta.prem?'Tüm ayrıcalıklar açık':SALE()?'Yılbaşı indirimi · %33':'Tek seferlik · abonelik yok'}</small></span>${meta.prem?'':`<em>${esc(MON.price()||'')}</em>`}</span>
     <span class="m3-prl">${['Reklamsız oyun','Kariyer kurtarma','Sınırsız özel vuruş','Her gün 1 bilet','Gol videosu kaydet','Mavi tik','2. kariyer slotu','+1 antrenman hakkı','Hızlı geç (simülasyon)','Kaleci kariyeri'].map(t=>`<span>✓ ${t}</span>`).join('')}</span>
     ${meta.prem?'':'<span class="m3-prb">Premium\'u incele</span>'}</button>`:''}
    <div class="m3-mini">
@@ -3961,7 +3996,7 @@ function title(m){
  const newC=()=>{clearRun();draft=null;quickCreate()};
  go('prem',()=>premiumView(()=>title()));
  go('bnd',()=>premiumView(()=>title(),'menu'));
- go('gkc',()=>{const b=document.getElementById('gkc');if(r&&!b.dataset.sure){b.dataset.sure=1;b.classList.add('warn');b.querySelector('small').textContent='Emin misin? Kayıtlı kariyerin silinir. Tekrar dokun.';return}FA('gk_open',{});E&&(E.mo=false);clearRun();draftNew();draft.pos='gk';draft.gk=1;quickCreate()});
+ go('gkc',()=>{FA('gk_open',{});E&&(E.mo=false);draftNew();draft.pos='gk';draft.gk=1;quickCreate()});
  go('slot',()=>{if(!MON.isPrem())return premiumView(()=>title(),'slot');meta.slot=meta.slot===1?0:1;save();title(`Kariyer ${meta.slot===1?2:1} seçildi.`)});
  if(meta.prem&&meta.own&&!meta.own.b_royal){meta.own.b_royal=1;save()}
  go('nw',()=>{draft=null;const b=document.getElementById('nw');if(r&&!b.dataset.sure){b.dataset.sure=1;b.classList.add('warn');b.querySelector('small').textContent='Emin misin? Kayıtlı kariyerin silinir. Tekrar dokun.';return}E&&(E.mo=false);newC()});
@@ -4503,7 +4538,7 @@ function licenseView(no){const D=draft;const L=LG(D.s);const pos=POS.find(p=>p.i
  <div class="lic-2"><div><dt>Mevki</dt><dd>${esc(pos.n)}</dd></div><div><dt>Forma</dt><dd>${D.num}</dd></div></div>
  <div class="lic-2"><div><dt>Uyruk</dt><dd>${flag(D.nat,14)} ${esc(COUNTRIES[D.nat])}</dd></div><div><dt>Lisans no</dt><dd>${String(R(100000,999999))}</dd></div></div></dl></div>
  <div class="lic-f"><span>${no}</span><i class="lic-holo"></i></div></div>
- <p class="lic-t">Lisansın çıktı. Artık profesyonel futbolcusun.</p><button class="c2-next" id="lcgo">Kariyere başla</button></div>`;
+ <p class="lic-t">Lisansın çıktı. Artık profesyonel futbolcusun.${(()=>{try{const sv=loadRun();return sv&&sv.run?' Kayıtlı kariyerinin yerine bu kariyer başlayacak.':''}catch(e){return ''}})()}</p><button class="c2-next" id="lcgo">Kariyere başla</button></div>`;
  document.body.appendChild(d);SFX.play('fanfare');
  d.querySelector('#lcgo').onclick=()=>{d.remove();if(E&&E.locker)E.locker.visible=false;newRun()}}
 function previewMount(el,after){
@@ -4721,7 +4756,7 @@ const MON=(()=>{
     try{const info=await A.requestConsentInfo();if(info&&info.isConsentFormAvailable&&info.status==='REQUIRED')await A.showConsentForm()}catch(e){}
     try{const s=await A.trackingAuthorizationStatus();if(s&&s.status==='notDetermined')await A.requestTrackingAuthorization()}catch(e){}
     adsOK=true}catch(e){}}}
-  if(iapOff())return;const P=NP();if(!P)return;
+  if(iapOff())return;const P=NP();if(!P){inited=false;if((init.n=(init.n||0)+1)<8)setTimeout(()=>{try{init()}catch(e){}},1500);return}
   try{const r=await P.getProducts({productIdentifiers:IDS(),productType:'inapp'});(r.products||[]).forEach(x=>{PRICES[x.identifier]=x.priceString;if(x.identifier===CFG.product)price=x.priceString})}catch(e){}
   try{if(P.addListener)P.addListener('transactionUpdated',tx=>{if(tx&&tx.productIdentifier&&!isTix(tx.productIdentifier)){applyIds([tx.productIdentifier],true);rc('record',tx.productIdentifier)}})}catch(e){}
   await refresh()}
@@ -4737,7 +4772,8 @@ const MON=(()=>{
   catch(e){const m=String((e&&(e.message||e.code))||e).toLowerCase();pFail(id,m);if(/cancel/.test(m))return false;if(/pending|deferred/.test(m)){toast('Satın alma onay bekliyor. Onaylanınca otomatik eklenecek.');return false}toast('Satın alma tamamlanamadı.');return false}}
  async function buyProduct(id,ent,label){if(!nat())return fakeAd('Test satın alma',label+' — uygulama mağazası burada açılacak. Web sürümünde satın alma taklit edilir.',1.2,'SATIN AL');
   if(iapOff()){toast('Satın alma şu an kapalı.');return false}
-  if(!PRICES[id]){try{const r=await NP().getProducts({productIdentifiers:[id],productType:'inapp'});(r.products||[]).forEach(x=>PRICES[x.identifier]=x.priceString)}catch(e){}if(!PRICES[id]){pFail(id,'noprice');toast('Ürün şu an mağazada bulunamadı. Biraz sonra tekrar dene.');return false}}
+  if(!PRICES[id]){for(let k=0;k<3&&!PRICES[id];k++){try{const N=NP();if(N){const r=await N.getProducts({productIdentifiers:IDS(),productType:'inapp'});(r.products||[]).forEach(x=>{PRICES[x.identifier]=x.priceString;if(x.identifier===CFG.product)price=x.priceString})}}catch(e){}if(!PRICES[id])await new Promise(r=>setTimeout(r,700))}
+   if(!PRICES[id])pFail(id,'noprice_try') /* fiyat gelmese de mağazayı açmayı dene */}
   return !!(await purchase(id))}
  function grant(silent){meta.own=meta.own||{};meta.own.b_royal=1;if(meta.prem)return save();meta.prem=1;meta.ep+=PREM_EP;save();if(!silent){SFX.play('fanfare');vib([40,60,40,60,160])}}
  async function buyTix(id){const P=TIX_PACKS.find(x=>x.id===id);if(!nat())return fakeAd('Test satın alma',P.n+' Tekrar Bileti — uygulama mağazası burada açılacak.',1.2,'SATIN AL');return buyProduct(id,'tix',P.n+' Tekrar Bileti')}
@@ -4773,7 +4809,7 @@ const MON=(()=>{
     try{hs.push(A.addListener('interstitialAdDismissed',fin));hs.push(A.addListener('interstitialAdFailedToShow',fin))}catch(e){}
     A.showInterstitial().catch(fin);setTimeout(fin,90000)});
    lastInt=Date.now();meta.nInt=(meta.nInt||0)+1;save();if(!off()&&!iapOff())setTimeout(()=>noAdsNudge(),350)}catch(e){}}
- return {BUNDLE,buyBundle,buyTix,lastAd:()=>Math.max(lastInt||0,lastRew||0),init,buy,restore,rewarded,inter,isPrem,price:()=>price||'$2.99',refresh,buyProduct,priceOf:id=>PRICES[id]||'',storeOn:()=>!iapOff(),premOn:()=>!off()&&!iapOff()};
+ return {BUNDLE,buyBundle,buyTix,lastAd:()=>Math.max(lastInt||0,lastRew||0),init,buy,restore,rewarded,inter,isPrem,price:()=>price||'$1.99',refresh,buyProduct,priceOf:id=>PRICES[id]||'',storeOn:()=>!iapOff(),premOn:()=>!off()&&!iapOff()};
 })();
 setTimeout(()=>{try{MON.init()}catch(e){}},400);
 function noAdsNudge(){if(MON.isPrem()||document.querySelector('.nan'))return;const n=meta.nInt||0;
@@ -4794,18 +4830,39 @@ const PTRIG={
  season:['Sezonun ansiklopediye işlendi','Kulübün, gollerin, sıran ve kupaların Futbolpedia sayfanda seni bekliyor.'],
  career:['Bir dahakine kariyerin bitmesin','Premium ile her kariyerde 1 kez ikinci şans. Üstüne +500 EP ile yeni kariyerine güçlü başla.'],
  rescue:['Kariyerini kurtar','Premium ile her kariyerde 1 kez ikinci şans: kötü sezon, ağır sakatlık ya da hoca krizi kariyerini bitirmez.'],
- clip:['Golünü telefonuna kaydet','Premium ile gol videolarını galerine kaydet, arkadaşlarına gönder.'],
- viral:['Videon viral oldu! 🔥','Premium ile gol videolarını telefonuna kaydet ve gerçek sosyal medyada paylaş.'],
- hat:['Hat-trick! 🎩','Bu üç golü telefonuna kaydetmek ister misin? Premium ile gol videoların senin.'],
+ clip:['Böyle goller reklamsız daha güzel','Premium ile reklamsız oyna, maçları hızlı geç, kaleci kariyerini aç.'],
+ viral:['Videon viral oldu! 🔥','Ünün artıyor. Premium ile reklamsız devam et, mavi tiki al, kaleci kariyerini de aç.'],
+ hat:['Hat-trick! 🎩','Bu üç golü arkadaşlarına göster: telefonundaki Klip uygulamasından PAYLAŞ. Premium ile reklamsız devam et.'],
  slot:['İkinci kariyer slotu','Premium ile iki kariyeri aynı anda sürdür: biri Tek Sezon, biri Kariyer Modu.'],
  trophy:['Kupayı kaldırdın!','Bu anı Futbolpedia sayfana yaz. Premium ile kupaların ansiklopedide sergilensin.'],
  ep:['Efsane Puanı mı lazım?','Premium ile anında +500 EP: yeteneklerini ve senaryolarını hemen aç.'],
  welcome:['Tek Sezon Premium','Haftaları hızlı geç, reklamsız oyna, +500 EP kazan ve kariyerin Futbolpedia\'da yazılsın.'],
- menu:['Tek Sezon Premium','Bir kere al, sonsuza kadar senin.'],
+ menu:['Oyunun tamamını aç','Bir kere al, sonsuza kadar senin. Abonelik yok, reklam yok.'],
  ver:['Mavi tik zamanı ✔️','Artık tanınan bir futbolcusun. Premium ile Futbolgram ve Tribün hesabın doğrulansın.'],
  sim:['Haftaları hızlı geç ⏩','Premium ile maçları oynamadan simüle et: önceliğini seç, oyun istediğin haftaya kadar kendi ilerlesin.'],
  tech:['Özel vuruşları sınırsız kullan','Trivela, Knuckleball ve Panenka her pozisyonda senin. Günlük deneme sınırı yok.']};
 function earlyM(){return typeof run!=='undefined'&&!!run&&run.season===1&&(run.cal||[]).length<=3}
+
+/* =================== BİLDİRİMLER (yerel) + DÖNÜŞ HEDİYESİ =================== */
+const NTF=()=>{try{const N=window.TS_NATIVE&&window.TS_NATIVE.LocalNotifications;return N||null}catch(e){return null}};
+function ntfAsk(){if(meta.ntfAsk||document.querySelector('.ntf'))return;meta.ntfAsk=1;save();FA('ntf_ask',{});
+ const d=document.createElement('div');d.className='ntf';d.innerHTML=`<div class="ntf-c"><small>İLK GALİBİYET</small><h3>Kupa Haftası'nı kaçırma</h3><p>Hafta sonu kupası başladığında ve kulübün seni beklediğinde haber verelim. Geri döndüğünde 1 Tekrar Bileti hediye.</p><div class="ntf-b"><button class="ntf-y">BİLDİRİMLERİ AÇ</button><button class="ntf-n">Şimdi değil</button></div></div>`;
+ document.body.appendChild(d);d.querySelector('.ntf-n').onclick=()=>{d.remove();FA('ntf_no',{})};
+ d.querySelector('.ntf-y').onclick=async()=>{d.remove();const N=NTF();if(!N)return;try{const r=await N.requestPermissions();if(r&&r.display==='granted'){meta.ntfOn=1;save();FA('ntf_on',{});ntfPlan();toast('Bildirimler açık. Görüşürüz!')}else FA('ntf_denied',{})}catch(e){}}}
+async function ntfPlan(){const N=NTF();if(!N||!meta.ntfOn)return;try{
+ await N.cancel({notifications:[{id:901},{id:902},{id:903}]}).catch(()=>{});
+ const now=new Date(),at=(d,h,m)=>{const x=new Date(d);x.setHours(h,m,0,0);return x};
+ const t1=at(new Date(now.getTime()+864e5),19,30);
+ const sat=new Date(now);sat.setDate(now.getDate()+((6-now.getDay()+7)%7||7));const t2=at(sat,11,0);
+ const t3=at(new Date(now.getTime()+3*864e5),19,30);
+ let club='Kulübün';try{const sv=loadRun();if(sv&&sv.run&&sv.run.club)club=sv.run.club}catch(e){}
+ const L=[{id:901,title:`${club} seni bekliyor`,body:'Dönüş hediyen hazır: 1 Tekrar Bileti.',schedule:{at:t1}},
+  {id:902,title:'Kupa Haftası başladı',body:'4 maç, 1 kupa. Bu hafta sonu kupayı kaldırabilecek misin?',schedule:{at:t2}},
+  {id:903,title:'Kariyerin yarım kaldı',body:`${club} formasıyla sıradaki maç seni bekliyor.`,schedule:{at:t3}}];
+ await N.schedule({notifications:L})}catch(e){}}
+function backGift(){try{const now=Date.now(),ls=meta.lastSeen||0;meta.lastSeen=now;save();if(ls&&now-ls>20*36e5&&meta.bgDay!==trDay()){meta.bgDay=trDay();setTimeout(()=>tixAdd(1,'Dönüş hediyen'),2500);FA('back_gift',{h:Math.round((now-ls)/36e5)})}}catch(e){}}
+setTimeout(()=>{backGift();ntfPlan()},1500);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){try{meta.lastSeen=Date.now();save()}catch(e){}ntfPlan()}else backGift()});
 function premOffer(trig,back,force){if(MON.isPrem()||window.__bot||S||document.querySelector('.ng-pat,.gl-env,.sg'))return false;
  if(!force&&earlyM()&&!['ep','sim','tech'].includes(trig))return false;
  meta.po=meta.po||{n:{},last:0,day:'',dn:0};const P0=meta.po,now=Date.now(),day=new Date().toDateString();
@@ -4833,28 +4890,27 @@ function cdTxt(){const s=Math.max(0,Math.floor(((meta.st&&meta.st.u)-Date.now())
 setInterval(()=>{const L=document.querySelectorAll('.bd-cd');if(L.length&&meta.st)L.forEach(e=>e.textContent=cdTxt())},1000);
 function bundleCard(){if(!starterOn())return '';
  return `<div class="bd-c"><span class="bd-tag">⏱ <b class="bd-cd">${cdTxt()}</b></span><small>BAŞLANGIÇ PAKETİ</small><h3>Premium + Sezon 1 Pass</h3>
- <p>İkinci şans, gol videosu kaydetme, reklamsız oyun, +${PREM_EP} EP ve Sezon 1 Pass'in tüm ödülleri tek pakette.</p>
- <div class="bd-p"><b>${esc(MON.priceOf(MON.BUNDLE)||'$4.99')}</b><span>Ayrı ayrı: ${esc((MON.priceOf('tek_sezon_premium')||MON.price())+' + '+(MON.priceOf(PASS.prod.pass)||'$2.99'))}</span></div>
+ <p>Kaleci kariyeri, reklamsız oyun, hızlı geç, ikinci şans, +${PREM_EP} EP ve Sezon 1 Pass'in tüm ödülleri tek pakette.</p>
+ <div class="bd-p"><b>${esc(MON.priceOf(MON.BUNDLE)||'$3.99')}</b><span>Ayrı ayrı: ${esc((MON.priceOf('tek_sezon_premium')||MON.price())+' + '+(MON.priceOf(PASS.prod.pass)||'$2.99'))}</span></div>
  <button class="pv-buy bd-buy" data-bd="1"><span>PAKETİ AL</span></button><small class="bd-s">Sadece bu süre boyunca · Tek seferlik</small></div>`}
 function bindBundle(root,after){(root||document).querySelectorAll('[data-bd]').forEach(b=>b.onclick=async()=>{b.disabled=true;const ok=await MON.buyBundle();b.disabled=false;if(ok){toast('👑 Premium ve Sezon 1 Pass açıldı!');after&&after()}})}
 function bundleOffer(back){if(!starterOn()||window.__bot||S)return false;const d=document.createElement('div');d.className='pof';d.setAttribute('role','dialog');
  d.innerHTML=`<div class="pof-c bd-pop"><button class="pof-x" aria-label="Kapat">✕</button>${bundleCard()}<button class="pof-no">Şimdi değil</button></div>`;document.body.appendChild(d);SFX.play('coin');
  const close=()=>d.remove();d.querySelector('.pof-x').onclick=close;d.querySelector('.pof-no').onclick=close;bindBundle(d,()=>{close();back&&back()});return true}
-function premiumView(back,trig){const P=MON.isPrem();const has=typeof run!=='undefined'&&run&&run.first;
- const [h,p]=PTRIG[trig]||PTRIG.menu;
- const snip=has?(()=>{try{const w=wikiOf();return `<div class="pv-wk"><div class="pv-wkt"><span>F</span><b>Futbolpedia</b><em>senin sayfan</em></div><h4>${esc(w.ad)}</h4><p>${(()=>{const ss=w.ozet.replace(/([a-zçğıöşü]\.)\s(?=[A-ZÇĞİÖŞÜ])/g,'$1\u0001').split('\u0001');return esc(ss.slice(0,2).join(' '))+(ss.length>2?'…':'')})()}</p><div class="pv-wkf"></div></div>`}catch(e){return ''}})():'';
- setView(`<div class="pv"><button class="pv-x" id="pmBk" aria-label="Kapat">✕</button>
- <div class="pv-hero"><div class="pv-rays" aria-hidden="true"></div><div class="pv-cr">${CROWN}</div><small>TEK SEZON</small><h2>PREMIUM</h2><p>${esc(P?'Premium aktif. Teşekkürler, efsane!':p)}</p></div>
- ${snip}
+const SALE=()=>Date.now()<Date.UTC(2027,0,1,21,0);
+function premiumView(back,trig){const P=MON.isPrem();const [h,p]=PTRIG[trig]||PTRIG.menu;const sale=SALE()&&!P;
+ const F=[['Kaleci kariyeri','Yepyeni mod: şut kurtar, penaltıyı oku, birebirde çık. Altın Eldiven yarışı.'],['Reklamsız oyun','Maç arası reklamlar tamamen kalkar, ödüller tek dokunuşla gelir.'],['Hızlı geç + ekstra antrenman','Maçları simüle et, her hafta +1 antrenman hakkı, kötü sezonda kariyer kurtarma.']];
+ setView(`<div class="pw"><header class="pw-h"><div><span>TEK SEZON</span><b>PREMIUM</b></div><button class="pw-x" id="pmBk" aria-label="Kapat">✕</button></header>
+ ${sale?`<div class="pw-sale"><b>YILBAŞI İNDİRİMİ</b><span>%33 daha ucuz · 1 Ocak'a kadar</span></div>`:''}
+ <h2 class="pw-t">${esc(P?'Premium aktif':h)}</h2><p class="pw-l">${esc(P?'Teşekkürler, efsane. Tüm ayrıcalıklar açık.':p)}</p>
+ <ol class="pw-f">${F.map((f,i)=>`<li><em>0${i+1}</em><div><b>${f[0]}</b><small>${f[1]}</small></div>${P?'<i>✓</i>':''}</li>`).join('')}</ol>
+ <p class="pw-m"><b>Ayrıca:</b> sınırsız özel vuruş · her gün 1 tekrar bileti · 2. kariyer slotu · mavi tik · +${PREM_EP} EP</p>
+ ${P?'':`<div class="pw-p"><div class="pw-pv"><small>TEK SEFERLİK</small><b>${esc(MON.price())}</b></div><span>Abonelik yok.<br>Bir kere al, hep senin.</span></div>
+ <button class="pw-buy" id="pmBuy">PREMIUM'U AL</button>`}
  ${P?'':bundleCard()}
- <table class="pv-t"><thead><tr><th></th><th>Ücretsiz</th><th>👑 Premium</th></tr></thead><tbody>
- ${[['🧤','Kaleci kariyeri','Sadece seçme','✓'],['⏩','Hızlı geç: maçları simüle et','—','✓'],['🔁','Kariyer kurtarma (ikinci şans)','İlk sefer','Her kariyerde 1'],['🎯','Özel vuruşlar: Trivela, Knuckleball, Panenka','Günde 1 deneme','Sınırsız'],['✔️','Futbolgram ve Tribün mavi tik','Yok','Ünlü olunca'],['🎟','Tekrar Bileti','—','Her gün 1 bedava'],['🎬','Gol videosunu kaydet ve paylaş','—','✓'],['🚫','Geçiş reklamları','Var','Yok'],['⚡','Ödüllü reklam ödülleri','Reklam izle','Anında'],['🏋️','Haftalık antrenman hakkı',String(meta.own&&meta.own.hak?4:3),String((meta.own&&meta.own.hak?4:3)+1)],['💾','Aynı anda kariyer kaydı','1','2'],['✔️','Mavi tik + Kraliyet kramponu','—','✓'],['⭐','Efsane Puanı','—','+'+PREM_EP],['📖','Futbolpedia sayfan','—','✓']].map(([i,n,a,b])=>`<tr><td><i>${i}</i>${esc(n)}</td><td>${esc(a)}</td><td><b>${esc(b)}</b></td></tr>`).join('')}
- </tbody></table>
- ${P?'<p class="pv-ok">👑 Premium aktif</p>':`<div class="pv-price"><span class="pv-tag">TEK SEFERLİK</span><b>${esc(MON.price())}</b><small>Abonelik yok · sonsuza kadar senin</small></div>
- <button class="pv-buy" id="pmBuy"><span>PREMIUM'U AL</span></button>`}
- <button class="pv-r" id="pmRes">Satın alımları geri yükle</button>
- <p class="pv-s">Ödeme Apple veya Google hesabındaki ödeme yöntemiyle tek sefer alınır. Kartın yoksa App Store / Google Play hediye kartıyla da alabilirsin. Aynı hesapla başka cihazda geri yükleyebilirsin.</p></div>`);
- go('pmBuy',async()=>{const ok=await MON.buy();if(ok){premiumView(back,trig);toast(`👑 Premium aktif! +${PREM_EP} EP eklendi`)}});
+ <button class="pw-r" id="pmRes">Satın alımları geri yükle</button>
+ <p class="pw-s">Ödeme Apple veya Google hesabındaki ödeme yöntemiyle tek sefer alınır. Kartın yoksa App Store / Google Play hediye kartıyla da alabilirsin. Aynı hesapla başka cihazda geri yükleyebilirsin.</p></div>`);
+ go('pmBuy',async()=>{const b=document.getElementById('pmBuy');if(b){b.disabled=true;b.textContent='MAĞAZA AÇILIYOR…'}const ok=await MON.buy();if(ok){premiumView(back,trig);toast(`👑 Premium aktif! +${PREM_EP} EP eklendi`)}else if(b){b.disabled=false;b.textContent="PREMIUM'U AL"}});
  bindBundle(app,()=>premiumView(back,trig));
  go('pmRes',async()=>{await MON.restore();premiumView(back,trig)});
  go('pmBk',()=>back?back():title());
@@ -6143,7 +6199,7 @@ function klipApp(el){clearInterval(KL.timer);el.classList.remove('ig','igdm','tw
   if(!L.length)h=top+'<p class="ph-empty kl-empty">Henüz video yok. Maç oyna, golleri burada izle!</p>';
   else{KL.i=clamp(KL.i,0,L.length-1);const k=L[KL.i];
    h=top+`<div class="kl-v" id="klv">${klMedia(k)}
-    <div class="kl-side"><span class="kl-av">${k.u.me?gAv('',1,40):gAv(k.u.h,0,40)}</span><button data-kl="like" class="${k.liked?'on':''}" aria-label="Beğen">❤<small>${kfmt(k.lk+(k.liked?1:0))}</small></button><button data-kl="cm" aria-label="Yorumlar">💬<small>${kfmt(k.cm)}</small></button><button aria-label="Paylaş">↗<small>${kfmt(k.sh)}</small></button>${k.clip&&medGet(k.clip)?`<button data-kl="dl" class="kl-dl" aria-label="Videoyu kaydet">⬇<small>${MON.isPrem()?'Kaydet':'👑 Kaydet'}</small></button>`:''}</div>
+    <div class="kl-side"><span class="kl-av">${k.u.me?gAv('',1,40):gAv(k.u.h,0,40)}</span><button data-kl="like" class="${k.liked?'on':''}" aria-label="Beğen">❤<small>${kfmt(k.lk+(k.liked?1:0))}</small></button><button data-kl="cm" aria-label="Yorumlar">💬<small>${kfmt(k.cm)}</small></button><button aria-label="Paylaş">↗<small>${kfmt(k.sh)}</small></button>${k.clip&&medGet(k.clip)?`<button data-kl="dl" class="kl-dl" aria-label="Golü paylaş">↗<small>PAYLAŞ</small></button>`:''}</div>
     <div class="kl-info"><b>@${esc(k.u.h)} ${k.u.ver?verified:''}</b><p>${esc(k.cap)}</p><span class="kl-snd">♪ ${esc(k.snd)}</span><small>${kfmt(k.v)} izlenme${k.viral?' · 🔥 Viral':''}</small></div>
     <div class="kl-prog"><i></i></div>${k.bad?'<div class="kl-warn">Taraftar tepkili 😠</div>':''}</div>
    <div class="kl-nav"><button data-kn="-1" ${KL.i?'':'disabled'} aria-label="Önceki">▲</button><span>${KL.i+1} / ${L.length}</span><button data-kn="1" ${KL.i<L.length-1?'':'disabled'} aria-label="Sonraki">▼</button></div>`}
@@ -6182,7 +6238,7 @@ async function clipGif(k){const fr=medGet(k.clip);if(!fr||!fr.length)return null
   const d=x.getImageData(0,0,w,h).data;const pal=GIFENC.quantize(d,128);G.writeFrame(GIFENC.applyPalette(d,pal),w,h,{palette:pal,delay:i===imgs.length-1?1300:100});
   if(i%4===3)await new Promise(r=>setTimeout(r,0))}
  G.finish();return G.bytes()}
-async function shareClip(k){if(!MON.isPrem()){closePhone();return premiumView(()=>home(),'clip')}
+async function shareClip(k){FA('clip_share',{p:MON.isPrem()?1:0});
  if(!k.clip||!medGet(k.clip))return toast('Bu video artık cihazda yok.');
  toast('Video hazırlanıyor…');let by=null;try{by=await clipGif(k)}catch(e){}if(!by)return toast('Video hazırlanamadı.');
  const N=window.TS_NATIVE;const fn='tek-sezon-gol-'+Date.now().toString(36)+'.gif';

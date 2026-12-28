@@ -12,12 +12,13 @@ import { Filesystem } from "@capacitor/filesystem";
 import { Share } from "@capacitor/share";
 import { Purchases, PURCHASES_ARE_COMPLETED_BY_TYPE, STOREKIT_VERSION } from "@revenuecat/purchases-capacitor";
 import { FirebaseAnalytics } from "@capacitor-firebase/analytics";
+import { LocalNotifications } from "@capacitor/local-notifications";
 
 const isNative = Capacitor.isNativePlatform();
 if (isNative) {
   /* Puan isteme: yerel eklenti ios/App/App/InAppReviewPlugin.swift (StoreKit). */
   const InAppReview = registerPlugin("InAppReview");
-  window.TS_NATIVE = { Haptics, Preferences, NativePurchases, AdMob, InAppReview, Filesystem, Share, platform: Capacitor.getPlatform() };
+  window.TS_NATIVE = { Haptics, Preferences, NativePurchases, AdMob, InAppReview, Filesystem, Share, LocalNotifications, platform: Capacitor.getPlatform() };
   /* Satın almalar: StoreKit 2 / Google Play Billing (@capgo/native-purchases). Reklamlar: AdMob + Unity Ads (uyumlulaştırma). */
 
   /* RevenueCat: yalnızca gözlemci (iOS ve Android). Satın almayı oyun kendisi yapar ve tamamlar; RevenueCat

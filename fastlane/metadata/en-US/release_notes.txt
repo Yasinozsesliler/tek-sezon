@@ -1,6 +1,7 @@
 Tek Sezon update
 
-• Fewer screens between your first career matches, so you get back on the pitch faster.
-• Clearer tips for new players.
-• Fixed small stutters during matches; graphics now adjust automatically when your phone is under load.
-• Improvements to purchases and ad delivery.
+• Everyone can now share goal videos: tap SHARE in the Clip app on your in-game phone.
+• Try the goalkeeper career trial for free; your saved career is not deleted.
+• New Year sale: Premium is now cheaper, and the Starter Pack is discounted too.
+• Optional notifications for Cup Week and your welcome-back gift.
+• Simpler Premium screen and more reliable purchases.
