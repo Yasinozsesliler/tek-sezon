@@ -2993,14 +2993,14 @@ function drbTick(A,dt){const P=E.player,b=E.ball.position;
   E.land.material.color.set(inW?0x6ee7a0:gap<w[0]?0xff6b5e:gap<w[1]+2?0xffd23f:0xffffff);
   E.ts=inW?(DRAW()?.5:.6):1;
   {const pb=document.getElementById('pb');if(pb){if(pb.style.display!=='block'){pb.style.display='block';pb.classList.add('zone')}const gv=clamp(.38+(w[1]-gap)/(w[1]-w[0])*.24,0,1);const i=pb.querySelector('i');if(i)i.style.height=(gv*100)+'%'}}
-  E.cam.lerp(new THREE.Vector3(P.position.x*.6+2.2,4.4,P.position.z+6.5),Math.min(1,dt*3));E.look.lerp(new THREE.Vector3(P.position.x*.4,.6,P.position.z-7),Math.min(1,dt*3));
+  {const mb=A.freeMate&&!A.passed?(A.freeMate.x-P.position.x)*.45:0,mz=A.freeMate&&!A.passed?2.2:0;E.cam.lerp(new THREE.Vector3(P.position.x*.6+2.2+mb,4.4+mz*.3,P.position.z+6.5+mz),Math.min(1,dt*3));E.look.lerp(new THREE.Vector3(P.position.x*.4+mb*.6,.6,P.position.z-7),Math.min(1,dt*3))}
   if(window.__bot&&gap<=(A.bg??(A.bg=F(w[0]-.3,w[1]+.8))))return drbMove(A),true;
   if(gap<.95){A.gap=gap;return drbLose(A),true}
   keeperTrack(A,dt);return true}
  if(A.phase==='drbCut'){const D=A.cutD;A.ct+=dt;const k=Math.min(1,A.ct/((A.cutDur||.42)*.9));
   P.position.x=A.cx0+A.side2*1.7*Math.sin(k*Math.PI/2);P.position.z-=(4.2)*dt;b.set(P.position.x+FOOT.x*.6+A.side2*.25,.11,P.position.z+FOOT.z-.3);
   D.o.position.x+=-A.side2*1.4*dt;
-  E.cam.lerp(new THREE.Vector3(P.position.x*.6+2.2,4.4,P.position.z+6.5),Math.min(1,dt*3));E.look.lerp(new THREE.Vector3(P.position.x*.4,.6,P.position.z-7),Math.min(1,dt*3));
+  {const mb=A.freeMate&&!A.passed?(A.freeMate.x-P.position.x)*.45:0,mz=A.freeMate&&!A.passed?2.2:0;E.cam.lerp(new THREE.Vector3(P.position.x*.6+2.2+mb,4.4+mz*.3,P.position.z+6.5+mz),Math.min(1,dt*3));E.look.lerp(new THREE.Vector3(P.position.x*.4+mb*.6,.6,P.position.z-7),Math.min(1,dt*3))}
   if(A.ct>=(A.cutDur||.42)){
    A.di++;if(A.di<A.nd){A.phase='drb';A.bg=null;cap('BİR DEFANS DAHA!','Halka yeşile dönünce yine ÇALIM');kbLabel('ÇALIM')}
    else drbFinish(A)}
@@ -3414,7 +3414,10 @@ function celeStep(A,dt){
  E.cam.set(P.position.x*.85,2.1,P.position.z+5.2);E.look.set(P.position.x,1.1,P.position.z);
 }
 function keeperTrack(A,dt){const K=E.keeper;const t=clamp(E.ball.position.x*.35,-1.6,1.6);K.position.x+=clamp(t-K.position.x,-3*dt,3*dt);
- const p=E.player.position;if(A.phase==='aimPick'){const dz=p.z+5.5;E.cam.set(p.x*.35,2.7,dz);E.look.set(0,1.1,0);E.fov=clamp(2*Math.atan(5.6/dz/Math.max(.5,E.camera.aspect))*180/Math.PI,18,62);return}if(!SET[A.type]&&A.type!=='orta'){E.cam.set(p.x*.55,3.0,p.z+6.4);E.look.set(p.x*.3,.7,1)}}
+ const p=E.player.position;if(A.phase==='aimPick'){const dz=p.z+5.5;E.cam.set(p.x*.35,2.7,dz);E.look.set(0,1.1,0);E.fov=clamp(2*Math.atan(5.6/dz/Math.max(.5,E.camera.aspect))*180/Math.PI,18,62);return}if(!SET[A.type]&&A.type!=='orta'){const fm=A.freeMate;
+  if(fm&&(A.phase==='mpass'||A.mateShot)){const b=E.ball.position,u=A.phase==='mpass'?clamp(A.t/(A.mT||.5),0,1):1,fx=p.x+(fm.x-p.x)*u,fz=Math.max(p.z,fm.z)+(fm.z-Math.max(p.z,fm.z))*u;E.cam.set(fx*.6,3.1,fz+6.6);E.look.set(fx*.3+b.x*.15,.7,1)}
+  else if(fm&&!A.passed&&!A.kicked){const cx=(p.x+fm.x)/2,sp=Math.abs(p.x-fm.x);E.cam.set(cx*.6,3.3+sp*.08,Math.max(p.z,fm.z)+6.8+sp*.35);E.look.set(cx*.45,.7,1)}
+  else{E.cam.set(p.x*.55,3.0,p.z+6.4);E.look.set(p.x*.3,.7,1)}}}
 /* =================== UI HELPERS =================== */
 function setView(html){unmount();closePhone();app.classList.remove('mmode','mflow');app.innerHTML=html}
 function bar(l,v,cls){return `<div class="b"><span>${l}</span><div class="track"><div class="fill ${cls||''}" style="width:${v}%"></div></div><span>${v}</span></div>`}
