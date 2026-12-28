@@ -97,8 +97,8 @@ if cmd=='reviews':
 if cmd=='iapdiag':
     for x in call('GET',f'/apps/{aid}/inAppPurchasesV2',params={'limit':50})['data']:
         a=x['attributes'];iid=x['id']
-        av=call('GET',f'/v2/inAppPurchases/{iid}/inAppPurchaseAvailability',params={'include':'availableTerritories','limit[availableTerritories]':200})
-        terr=len((av.get('data') or {}).get('relationships',{}).get('availableTerritories',{}).get('data',[]) or [])
+        av=call('GET',f'/v2/inAppPurchases/{iid}/inAppPurchaseAvailability',params={'include':'availableTerritories','limit[availableTerritories]':50})
+        terr=((av.get('data') or {}).get('relationships',{}).get('availableTerritories',{}).get('meta',{}).get('paging',{}).get('total'))
         newt=(av.get('data') or {}).get('attributes',{})
         ps=call('GET',f'/v2/inAppPurchases/{iid}/iapPriceSchedule',params={'include':'manualPrices,baseTerritory'})
         base=((ps.get('data') or {}).get('relationships',{}).get('baseTerritory',{}).get('data') or {}).get('id')
