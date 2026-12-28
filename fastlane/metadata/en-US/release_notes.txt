@@ -1,10 +1,6 @@
-Tek Sezon update
+Tek Sezon now speaks 8 languages!
 
-• One-two: pass to your free teammate, tap, and get the ball straight back.
-• Pass or shoot? A defender runs into the passing lane; wait too long and the pass is cut out.
-• Curled shots: swipe a curve towards the goal to bend the ball.
-• The camera now shows the teammate you pass to.
-• Slow-motion goal and save replays, stadium floodlights, new celebrations and goalkeeper animations.
-• New packs: Celebrations, Boots, Goalkeeper Gloves and the Legend Pack.
-• Everyone can share goal videos; try the goalkeeper trial for free.
-• New Year sale: Premium is now cheaper.
+• New languages: Spanish, Portuguese, German, French, Italian and Indonesian. The game opens in your phone's language; pick any language in Settings.
+• Commentary, newspaper headlines and social media screens are translated too.
+• Menus and the bottom bar now fit the screen in every language.
+• Small bug fixes and improvements.

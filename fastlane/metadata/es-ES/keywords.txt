@@ -1,0 +1,1 @@
+delantero,jugador,gol,penalti,tiro,libre,liga,copa,mánager,simulador,deportes,portero,soccer,2026
