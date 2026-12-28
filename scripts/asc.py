@@ -94,3 +94,15 @@ if cmd=='reviews':
     for x in r.get('data',[]):
         a=x['attributes'];print('REVIEW',a.get('createdDate'),a.get('territory'),'*'*int(a.get('rating',0)),'|',a.get('title'),'|',(a.get('body') or '').replace('\n',' '))
     print('total',len(r.get('data',[])))
+if cmd=='iapdiag':
+    for x in call('GET',f'/apps/{aid}/inAppPurchasesV2',params={'limit':50})['data']:
+        a=x['attributes'];iid=x['id']
+        av=call('GET',f'/v2/inAppPurchases/{iid}/inAppPurchaseAvailability',params={'include':'availableTerritories','limit[availableTerritories]':200})
+        terr=len((av.get('data') or {}).get('relationships',{}).get('availableTerritories',{}).get('data',[]) or [])
+        newt=(av.get('data') or {}).get('attributes',{})
+        ps=call('GET',f'/v2/inAppPurchases/{iid}/iapPriceSchedule',params={'include':'manualPrices,baseTerritory'})
+        base=((ps.get('data') or {}).get('relationships',{}).get('baseTerritory',{}).get('data') or {}).get('id')
+        mp=len((ps.get('data') or {}).get('relationships',{}).get('manualPrices',{}).get('data',[]) or [])
+        print('IAPDIAG',a.get('productId'),a.get('state'),'type',a.get('inAppPurchaseType'),'familyShare',a.get('familySharable'),'territories',terr,newt,'base',base,'manualPrices',mp)
+    ag=call('GET',f'/apps/{aid}/appAvailabilityV2',params={'include':'territoryAvailabilities','limit[territoryAvailabilities]':5})
+    print('APPAVAIL',str(ag)[:300])
