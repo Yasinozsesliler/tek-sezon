@@ -115,7 +115,7 @@ def show():
         states = [(o.get('purchaseOptionId'), o.get('state')) for o in x.get('purchaseOptions', [])]
         tr = next((c['price'] for o in x.get('purchaseOptions', []) for c in o.get('regionalPricingAndAvailabilityConfigs', []) if c.get('regionCode') == 'TR'), None)
         us = next((c['price'] for o in x.get('purchaseOptions', []) for c in o.get('regionalPricingAndAvailabilityConfigs', []) if c.get('regionCode') == 'US'), None)
-        print('product', x['productId'], states, 'US', us and f"{us['units']}.{str(us.get('nanos',0))[:2]} {us['currencyCode']}", 'TR', tr and f"{tr['units']}.{str(tr.get('nanos',0))[:2]} {tr['currencyCode']}")
+        print('product', x['productId'], states, 'US', us and f"{us.get('units','0')}.{str(us.get('nanos',0))[:2]} {us['currencyCode']}", 'TR', tr and f"{tr.get('units','0')}.{str(tr.get('nanos',0))[:2]} {tr['currencyCode']}")
     if code >= 400 or not d.get('oneTimeProducts'):
         d2, _ = call('GET', '/inappproducts', quiet=True)
         for x in d2.get('inappproduct', []):

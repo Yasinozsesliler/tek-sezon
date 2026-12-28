@@ -49,7 +49,7 @@ PRODUCTS=[
   'loc':{'tr':('Hoş Geldin Paketi','500 EP, 5 Tekrar Bileti ve özel krampon.'),'en-US':('Welcome Pack','500 EP, 5 Retry Tickets and exclusive boots.')}},
  {'pid':'tek_sezon_cele_pack','name':'Sevinc Paketi','usd':'0.99','shot':'store/iap/cosmetics.png',
   'note':"Cosmetic: unlocks 5 new goal celebrations (samba, backflip, salute, hip-hop, knee). Main menu > EFSANE MAĞAZASI > GÖRÜNÜM tab > 'SEVİNÇ PAKETİ' card. Restore: Menu > Settings.",
-  'loc':{'tr':('Sevinç Paketi','5 yeni gol sevinci: samba, salto, selam, hip-hop, tek diz.'),'en-US':('Celebration Pack','5 new goal celebrations: samba, backflip, salute, hip-hop, knee.')}},
+  'loc':{'tr':('Sevinç Paketi','5 yeni gol sevinci: samba, salto, hip-hop ve dahası.'),'en-US':('Celebration Pack','5 new goal celebrations: samba, backflip and more.')}},
  {'pid':'tek_sezon_boots_pack','name':'Krampon Koleksiyonu','usd':'1.99','shot':'store/iap/cosmetics.png',
   'note':"Cosmetic: unlocks 5 new boot colours. Main menu > EFSANE MAĞAZASI > GÖRÜNÜM tab > 'KRAMPON KOLEKSİYONU' card. Restore: Menu > Settings.",
   'loc':{'tr':('Krampon Koleksiyonu','5 yeni krampon rengi.'),'en-US':('Boot Collection','5 new boot colours.')}},
