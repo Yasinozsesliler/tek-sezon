@@ -24,9 +24,18 @@ LOCALES = {
     'en-GB': ('en-US', 'en-US', 'en'),
 }
 SHORT = {  # en fazla 80 karakter
-    'tr': "Kendi futbolcunu yarat, kritik anları 3D oyna, Amatör Lig'den Avrupa'ya yüksel!",
-    'en': "Create your footballer, play key moments in 3D, rise from amateur to Europe!",
+    'tr': "Futbol oyunu 3D: futbolcunu yarat, gol kralı ol, Avrupa'ya transfer ol!",
+    'en': "3D soccer career game: create your player, score goals and become a legend!",
 }
+# Yayına alınmış ek diller (scripts/aso_apply.py ile): store/aso/<dil>/
+ASO = os.path.join(ROOT, 'store', 'aso')
+PLAY_LOC = {'es': ['es-ES', 'es-419', 'es-US'], 'pt': ['pt-BR'], 'de': ['de-DE'], 'fr': ['fr-FR'], 'it': ['it-IT'], 'id': ['id']}
+_pl = os.path.join(ASO, 'play_langs.txt')
+for _k in (open(_pl).read().split() if os.path.exists(_pl) else []):
+    _ios = open(os.path.join(ASO, _k, 'ios_locales.txt')).read().split()[0]
+    SHORT[_k] = open(os.path.join(ASO, _k, 'short_description.txt'), encoding='utf-8').read().strip()
+    for _p in PLAY_LOC[_k]:
+        LOCALES[_p] = (_ios, 'en-US', _k)
 MAX_PHONE = 8
 
 
@@ -70,6 +79,8 @@ def main():
         img = os.path.join(base, 'images')
         png_rgb(icon, os.path.join(img, 'icon.png'), size=(512, 512))
         feat = os.path.join(FEAT, f'feature_{sl}.png')
+        if not os.path.exists(feat):
+            feat = os.path.join(FEAT, 'feature_en.png')
         if os.path.exists(feat):
             png_rgb(feat, os.path.join(img, 'featureGraphic.png'), size=(1024, 500))
         # Telefon: Play en/boy oranı en fazla 2:1; 1290x2796 üstten 1290x2580'e kırpılır

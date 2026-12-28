@@ -1,0 +1,1 @@
+attaccante,giocatore,gol,rigore,punizione,campionato,coppa,manager,simulatore,sport,portiere,2026
