@@ -35,7 +35,7 @@ for _k in (open(_pl).read().split() if os.path.exists(_pl) else []):
     _ios = open(os.path.join(ASO, _k, 'ios_locales.txt')).read().split()[0]
     SHORT[_k] = open(os.path.join(ASO, _k, 'short_description.txt'), encoding='utf-8').read().strip()
     for _p in PLAY_LOC[_k]:
-        LOCALES[_p] = (_ios, 'en-US', _k)
+        LOCALES[_p] = (_ios, _ios, _k)
 MAX_PHONE = 8
 
 

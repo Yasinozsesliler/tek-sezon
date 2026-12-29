@@ -1,6 +1,2 @@
-Tek Sezon now speaks 8 languages!
-
-• New languages: Spanish, Portuguese, German, French, Italian and Indonesian. The game opens in your phone's language; pick any language in Settings.
-• Commentary, newspaper headlines and social media screens are translated too.
-• Menus and the bottom bar now fit the screen in every language.
-• Small bug fixes and improvements.
+• Translation improvements: in-match texts and fan comments now in every language.
+• Small bug fixes and performance improvements.

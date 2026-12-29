@@ -1,6 +1,2 @@
-Actualización de Tek Sezon
-
-• ¡Ahora en español!
-• Paredes, decisión de pase o tiro y tiros con efecto.
-• Repeticiones a cámara lenta, focos en el estadio y nuevas celebraciones.
-• Nuevos packs: Celebraciones, Botas, Guantes de portero y Pack Leyenda.
+• Mejoras de traducción: textos del partido y comentarios de la afición ya en todos los idiomas.
+• Pequeñas correcciones y mejoras de rendimiento.

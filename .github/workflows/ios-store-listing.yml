@@ -16,7 +16,7 @@ on:
       task:
         description: "listing = metin+görsel yükle; submit = incelemeye gönder; status = durum; release_pending = onaylı sürümü yayınla"
         type: choice
-        options: [listing, store_setup, submit, status, release_pending, iap, swap, price, cancel, reviews, iapdiag]
+        options: [listing, store_setup, submit, status, release_pending, iap, swap, price, cancel, reviews, iapdiag, preview]
         default: listing
 
 jobs:
@@ -43,7 +43,7 @@ jobs:
           if printf '%s' "$P8_RAW" | grep -q "BEGIN PRIVATE KEY"; then printf '%s\n' "$P8_RAW" | tr -d '\r' > "$KEYFILE"; else printf '%s' "$P8_RAW" | tr -d ' \r\n\t' | base64 --decode > "$KEYFILE"; fi
           openssl pkey -in "$KEYFILE" -noout
           ruby -rjson -e 'puts JSON.generate({key_id: ENV["ASC_KEY_ID"], issuer_id: ENV["ASC_ISSUER_ID"], key: File.read(ARGV[0]), in_house: false})' "$KEYFILE" > "$RUNNER_TEMP/keys/api_key.json"
-          for L in tr en-US; do mkdir -p "fastlane/screenshots/$L"; cp store/screenshots/$L/*.png "fastlane/screenshots/$L/"; done
+          for D in store/screenshots/*/; do L=$(basename "$D"); mkdir -p "fastlane/screenshots/$L"; cp "$D"*.png "fastlane/screenshots/$L/"; done
       - name: Upload listing
         if: inputs.task == 'listing'
         run: |
@@ -62,7 +62,7 @@ jobs:
         if: inputs.task != 'listing'
         run: |
           pip3 install -q pyjwt cryptography requests
-          if [ "${{ inputs.task }}" = "price" ]; then ASC_KEY_PATH="$RUNNER_TEMP/keys/key.p8" python3 scripts/asc_price.py "${{ inputs.version }}" "${{ inputs.build }}"; elif [ "${{ inputs.task }}" = "swap" ]; then ASC_KEY_PATH="$RUNNER_TEMP/keys/key.p8" python3 scripts/asc_swap.py "${{ inputs.version }}" "${{ inputs.build }}"; elif [ "${{ inputs.task }}" = "iap" ]; then ONLY="${{ inputs.version }}" ASC_KEY_PATH="$RUNNER_TEMP/keys/key.p8" python3 scripts/asc_iap.py; elif [ "${{ inputs.task }}" = "store_setup" ]; then ASC_KEY_PATH="$RUNNER_TEMP/keys/key.p8" python3 scripts/asc_store.py "${{ inputs.version }}"; else ASC_KEY_PATH="$RUNNER_TEMP/keys/key.p8" python3 scripts/asc.py "${{ inputs.task }}" "${{ inputs.version }}" "${{ inputs.build }}"; fi
+          if [ "${{ inputs.task }}" = "preview" ]; then ASC_KEY_PATH="$RUNNER_TEMP/keys/key.p8" python3 scripts/asc_preview.py "${{ inputs.version }}"; elif [ "${{ inputs.task }}" = "price" ]; then ASC_KEY_PATH="$RUNNER_TEMP/keys/key.p8" python3 scripts/asc_price.py "${{ inputs.version }}" "${{ inputs.build }}"; elif [ "${{ inputs.task }}" = "swap" ]; then ASC_KEY_PATH="$RUNNER_TEMP/keys/key.p8" python3 scripts/asc_swap.py "${{ inputs.version }}" "${{ inputs.build }}"; elif [ "${{ inputs.task }}" = "iap" ]; then ONLY="${{ inputs.version }}" ASC_KEY_PATH="$RUNNER_TEMP/keys/key.p8" python3 scripts/asc_iap.py; elif [ "${{ inputs.task }}" = "store_setup" ]; then ASC_KEY_PATH="$RUNNER_TEMP/keys/key.p8" python3 scripts/asc_store.py "${{ inputs.version }}"; else ASC_KEY_PATH="$RUNNER_TEMP/keys/key.p8" python3 scripts/asc.py "${{ inputs.task }}" "${{ inputs.version }}" "${{ inputs.build }}"; fi
       - name: Remove API key
         if: always()
         run: rm -rf "$RUNNER_TEMP/keys"

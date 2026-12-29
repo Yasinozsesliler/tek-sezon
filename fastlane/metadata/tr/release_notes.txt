@@ -1,6 +1,2 @@
-Tek Sezon artık 8 dilde!
-
-• Yeni diller: İspanyolca, Portekizce, Almanca, Fransızca, İtalyanca ve Endonezce. Oyun, telefonunun diline göre otomatik açılır; Ayarlar'dan istediğin dili seçebilirsin.
-• Spiker anlatımları, gazete manşetleri ve sosyal medya ekranları da çevrildi.
-• Menü ve alt bar tüm dillerde ekrana sığacak şekilde düzenlendi.
-• Küçük hata düzeltmeleri ve iyileştirmeler.
+• Çeviri iyileştirmeleri: maç içi yazılar ve taraftar yorumları artık tüm dillerde.
+• Küçük hata düzeltmeleri ve performans iyileştirmeleri.
