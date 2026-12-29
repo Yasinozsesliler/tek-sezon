@@ -708,7 +708,7 @@ html:has(.tm),html:has(.tm) body{overflow:hidden;height:100%}
 .c2-stage canvas{width:100%!important;display:block}.c2{overflow-x:hidden}.ct-p{user-select:none;-webkit-user-select:none}
 .c2-stage .st3{width:auto!important;max-width:none!important;border-radius:0!important;box-shadow:none!important;border:0!important;touch-action:pan-y}.c2-stage .camrot,.c2-stage .hud{display:none!important}
 .c2-top{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:10px;padding:10px 12px;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent);pointer-events:none}
-.c2-top>*{pointer-events:auto}.c2-top span{flex:1;font:700 13px Barlow;letter-spacing:.14em;text-transform:uppercase;color:#cfd6dd}
+.c2-top>*,.c2-top .c2-x,.c2-top .c2-m{pointer-events:auto}.c2-top span{flex:1;font:700 13px Barlow;letter-spacing:.14em;text-transform:uppercase;color:#cfd6dd}
 .c2-x{all:unset;cursor:pointer;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:rgba(0,0,0,.45);color:#fff}.c2-x svg{width:20px}
 .c2-m{all:unset;cursor:pointer;font:600 12px Barlow;color:#cfd6dd;padding:7px 10px;border:1px solid rgba(255,255,255,.25);border-radius:6px}
 .c2-id{position:absolute;left:14px;bottom:12px;display:flex;align-items:flex-end;gap:10px;pointer-events:none}
@@ -8239,7 +8239,7 @@ function tdTrialEnd(){FA('td_gate',{});const p=tdPos();
  go('tdBuy',()=>premiumView(()=>{if(MON.isPrem()){TDM.trialOver=false;tdSave();tdHub('Premium aktif. Kariyerin devam ediyor!')}else tdTrialEnd()},'coach'));go('tdMenu',()=>title())}
 
 /*TD-END*/
-document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#crbk,#crmn');if(t){keepDraft();if(t.id==='crbk'){if(draft&&draft.quick&&document.querySelector('.c2-tabs'))quickCreate();else leagueJourney(draft&&draft.s)}else title();return}if(e.target.closest&&e.target.closest('#tbm')){saveRun();S=null;title('Kariyerin kaydedildi.')}});window.__S=()=>S;window.__ev=s=>eval(s);
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#crbk,#crmn');if(t){keepDraft();if(t.id==='crbk'){if(draft&&draft.quick&&document.querySelector('.c2-tabs'))quickCreate();else if(draft&&draft.quick)title();else leagueJourney(draft&&draft.s)}else title();return}if(e.target.closest&&e.target.closest('#tbm')){saveRun();S=null;title('Kariyerin kaydedildi.')}});window.__S=()=>S;window.__ev=s=>eval(s);
 title();
 }
 
