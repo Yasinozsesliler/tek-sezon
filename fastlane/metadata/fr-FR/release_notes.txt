@@ -1,2 +1,3 @@
-• Traductions améliorées : textes du match et commentaires des fans dans toutes les langues.
-• Petites corrections et améliorations des performances.
+• NOUVEAU : carrière d'entraîneur (Premium). Gère le club : effectif, tactique, matchs en direct, transferts, centre de formation, coupes et Europe. 6 premiers matchs gratuits.
+• Boutons Retour et Menu principal corrigés à la création du joueur.
+• Petites corrections.

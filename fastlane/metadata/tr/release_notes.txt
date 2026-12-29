@@ -1,2 +1,3 @@
-• Çeviri iyileştirmeleri: maç içi yazılar ve taraftar yorumları artık tüm dillerde.
-• Küçük hata düzeltmeleri ve performans iyileştirmeleri.
+• YENİ: Teknik direktör kariyeri (Premium). Kulübü sen yönet: kadro, taktik, canlı maç, transfer pazarlığı, altyapı, kupalar ve Avrupa. İlk 6 maç ücretsiz.
+• Oyuncu yaratma ekranında Geri ve Ana menü butonları düzeltildi.
+• Küçük hata düzeltmeleri.

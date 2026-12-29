@@ -1,2 +1,3 @@
-• Mejoras de traducción: textos del partido y comentarios de la afición ya en todos los idiomas.
-• Pequeñas correcciones y mejoras de rendimiento.
+• NUEVO: Carrera de entrenador (Premium). Dirige el club: plantilla, táctica, partidos en directo, fichajes, cantera, copas y Europa. Los primeros 6 partidos, gratis.
+• Arreglados los botones Atrás y Menú principal en la creación de jugador.
+• Pequeñas correcciones.

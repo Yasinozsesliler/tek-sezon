@@ -1,2 +1,3 @@
-• Traduzioni migliorate: testi della partita e commenti dei tifosi ora in tutte le lingue.
-• Piccole correzioni e miglioramenti delle prestazioni.
+• NOVITÀ: Carriera da allenatore (Premium). Guida il club: rosa, tattica, partite dal vivo, trattative, vivaio, coppe ed Europa. Prime 6 partite gratis.
+• Sistemati i pulsanti Indietro e Menu principale nella creazione del giocatore.
+• Piccole correzioni.

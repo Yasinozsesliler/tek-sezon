@@ -1,2 +1,3 @@
-• Übersetzungen verbessert: Spieltexte und Fankommentare jetzt in allen Sprachen.
-• Kleine Fehlerbehebungen und Leistungsverbesserungen.
+• NEU: Trainerkarriere (Premium). Führe den Verein: Kader, Taktik, Live-Spiele, Transferverhandlungen, Jugend, Pokale und Europa. Die ersten 6 Spiele gratis.
+• Zurück- und Hauptmenü-Buttons bei der Spielererstellung repariert.
+• Kleine Fehlerbehebungen.

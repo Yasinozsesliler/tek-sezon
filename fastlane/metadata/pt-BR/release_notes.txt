@@ -1,2 +1,3 @@
-• Melhorias de tradução: textos da partida e comentários da torcida agora em todos os idiomas.
-• Pequenas correções e melhorias de desempenho.
+• NOVO: Carreira de técnico (Premium). Comande o clube: elenco, tática, jogos ao vivo, negociações, base, copas e Europa. Os 6 primeiros jogos são grátis.
+• Corrigidos os botões Voltar e Menu principal na criação de jogador.
+• Pequenas correções.
