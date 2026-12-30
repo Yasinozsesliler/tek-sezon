@@ -1,3 +1,3 @@
-• NEW: Manager career (Premium). Run the club: squad, tactics, live matches, transfer negotiations, youth academy, cups and Europe. First 6 matches free.
-• Fixed the Back and Main menu buttons on the player creation screen.
-• Small bug fixes.
+• Added a Premium app to your phone.
+• Free trial counter in the manager career.
+• Training screen improvements and small bug fixes.
